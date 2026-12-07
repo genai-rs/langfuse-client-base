@@ -376,6 +376,7 @@ class GenerateClientWorkflowTests(unittest.TestCase):
                         "VALIDATED_TREE_SHA": tree_sha,
                         "RUN_ID": "123",
                         "RUN_ATTEMPT": "1",
+                        "COMMIT_TYPE": "feat!",
                         "PATH": f"{mock_bin}{os.pathsep}{env['PATH']}",
                         "GIT_TERMINAL_PROMPT": "0",
                     }
@@ -412,6 +413,22 @@ class GenerateClientWorkflowTests(unittest.TestCase):
                 self.assertEqual(server.post_requests, 0)
                 branch = "automated/generate-client-123-1"
                 self.assertEqual(git("rev-parse", f"refs/heads/{branch}^{{tree}}"), tree_sha)
+                self.assertEqual(
+                    git("log", "-1", "--format=%s", branch),
+                    "feat!: update generated client",
+                )
+
+                # An unknown or missing commit type stops before committing.
+                for bad in ("", "fix", "feat!; rm -rf /"):
+                    rejected = subprocess.run(
+                        ["bash", "-e", "-c", push["run"]],
+                        cwd=repo,
+                        env={**env, "COMMIT_TYPE": bad},
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertNotEqual(rejected.returncode, 0)
+                    self.assertIn("unexpected commit type", rejected.stderr)
 
                 cleanup_env = env.copy()
                 cleanup_env["AUTH_DIR"] = str(auth_dir)
@@ -462,6 +479,7 @@ class GenerateClientWorkflowTests(unittest.TestCase):
                     "GITHUB_SERVER_URL": "https://github.com",
                     "GITHUB_REPOSITORY": "genai-rs/langfuse-client-base",
                     "GITHUB_RUN_ID": "123",
+                    "COMMIT_TYPE": "feat",
                     "GIT_TERMINAL_PROMPT": "0",
                 }
             )
@@ -475,7 +493,37 @@ class GenerateClientWorkflowTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             body = body_path.read_text(encoding="utf-8")
             self.assertIn("`generation-manifest.json` artifact", body)
+            self.assertIn("Commit type: `feat`", body)
             self.assertNotIn("command not found", result.stderr)
+
+    def test_commit_type_comes_from_the_public_api_diff_against_the_base(self):
+        validate = self.workflow["jobs"]["validate"]
+        self.assertEqual(
+            validate["outputs"]["commit_type"],
+            "${{ steps.api-report.outputs.commit_type }}",
+        )
+        names = [step["name"] for step in validate["steps"]]
+        classify = step_named(validate["steps"], "Classify the API change")
+        self.assertEqual(classify["id"], "api-report")
+        self.assertIn("scripts/check_public_api.sh HEAD", classify["run"])
+        self.assertIn("scripts/api_commit_type.py", classify["run"])
+        self.assertLess(
+            names.index("Save validated changes"), names.index("Classify the API change")
+        )
+        upload = step_named(
+            validate["steps"], "Upload validated changes and generation provenance"
+        )
+        self.assertIn("validation-output/public-api-diff.json", upload["with"]["path"])
+        self.assertLess(
+            names.index("Classify the API change"),
+            names.index("Upload validated changes and generation provenance"),
+        )
+        publish = self.workflow["jobs"]["publish"]["steps"]
+        for name in ("Push the exact validated tree", "Create PR for the validated candidate"):
+            self.assertEqual(
+                step_named(publish, name)["env"]["COMMIT_TYPE"],
+                "${{ needs.validate.outputs.commit_type }}",
+            )
 
     def test_app_token_and_writes_follow_read_only_preflight(self):
         publish = self.workflow["jobs"]["publish"]
