@@ -61,3 +61,18 @@ compatibility rules are reapplied on every generation, including when the downlo
 - `scripts/check_public_api.sh`: compares the public API with the latest release tag (see
   [CONTRIBUTING](../CONTRIBUTING.md#public-api-check)); a breaking release ships the census and a migration note in
   [`migration/`](../migration) (see [upgrading](upgrading.md)).
+
+## Nightly updates and versions
+
+The Generate Client workflow regenerates the client every night and, when anything changed, opens a PR. Its
+commit type comes from `scripts/api_commit_type.py`, which reads the public-API diff of the update against its
+base commit:
+
+- `feat!`: something public was removed or changed (a model, a function or its signature, a field or its type,
+  an enum variant or its payload, a trait impl, a derive).
+- `feat`: only additions, or other changes to the generated sources.
+- `chore`: no generated source changed.
+
+release-plz picks the next version from those commit types. When the spec changed, generation also records the
+Langfuse version and spec date in `[package.metadata.langfuse]`, and the release PR adds them to the version as
+build metadata (`0.27.0+langfuse.4.94.0.20261207`; see `scripts/langfuse_version.py`).

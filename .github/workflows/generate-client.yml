@@ -28,6 +28,7 @@ jobs:
       has_changes: ${{ steps.changes.outputs.has_changes }}
       validated_base_sha: ${{ steps.changes.outputs.base_sha }}
       validated_tree_sha: ${{ steps.changes.outputs.tree_sha }}
+      commit_type: ${{ steps.api-report.outputs.commit_type }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -90,6 +91,21 @@ jobs:
           printf '%s\n' "$base_sha" > validated-base.sha
           printf '%s\n' "$tree_sha" > validated-tree.sha
 
+      # release-plz bumps from commit types, so the commit type decides
+      # whether the update ships as a breaking release. Compare against the
+      # base commit: the type describes this update, not everything since the
+      # last release. See scripts/api_commit_type.py for the mapping.
+      - name: Classify the API change
+        id: api-report
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          ALLOW_API_CHANGES=1 scripts/check_public_api.sh HEAD
+          commit_type="$(python3 scripts/api_commit_type.py \
+            target/reports/public-api-diff.json)"
+          echo "commit_type=$commit_type" >> "$GITHUB_OUTPUT"
+          cp target/reports/public-api-diff.json \
+            validation-output/public-api-diff.json
+
       - name: Upload validated changes and generation provenance
         if: steps.changes.outputs.has_changes == 'true'
         uses: actions/upload-artifact@v7
@@ -100,6 +116,7 @@ jobs:
             validated-base.sha
             validated-tree.sha
             validation-output/generation-manifest.json
+            validation-output/public-api-diff.json
           if-no-files-found: error
           retention-days: 30
 
@@ -219,7 +236,12 @@ jobs:
           VALIDATED_TREE_SHA: ${{ needs.validate.outputs.validated_tree_sha }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
+          COMMIT_TYPE: ${{ needs.validate.outputs.commit_type }}
         run: |
+          case "$COMMIT_TYPE" in
+            'feat!'|feat|chore) ;;
+            *) echo "unexpected commit type: '$COMMIT_TYPE'" >&2; exit 1 ;;
+          esac
           main_sha="$(gh api \
             "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
           if [ "$main_sha" != "$VALIDATED_BASE_SHA" ]; then
@@ -233,7 +255,7 @@ jobs:
           git config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git commit -m 'chore: update generated client' \
+          git commit -m "$COMMIT_TYPE: update generated client" \
             -m 'from latest OpenAPI spec'
           test "$(git rev-parse 'HEAD^{tree}')" = "$VALIDATED_TREE_SHA"
           git push origin "$branch"
@@ -246,6 +268,7 @@ jobs:
           VALIDATED_BASE_SHA: ${{ needs.validate.outputs.validated_base_sha }}
           VALIDATED_TREE_SHA: ${{ needs.validate.outputs.validated_tree_sha }}
           VALIDATED_BRANCH: ${{ steps.publish-branch.outputs.branch }}
+          COMMIT_TYPE: ${{ needs.validate.outputs.commit_type }}
         run: |
           main_sha="$(gh api \
             "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
@@ -268,11 +291,16 @@ jobs:
           $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
           Generation provenance is attached as the
           \`generation-manifest.json\` artifact from that run.
+
+          Commit type: \`$COMMIT_TYPE\`, from the public-API diff against the
+          validated base (\`public-api-diff.json\` in the same artifact; see
+          \`scripts/api_commit_type.py\`). release-plz picks the version bump
+          from it.
           EOF
           if ! gh pr create \
             --base main \
             --head "$VALIDATED_BRANCH" \
-            --title 'chore: update generated client from latest OpenAPI spec' \
+            --title "$COMMIT_TYPE: update generated client from latest OpenAPI spec" \
             --body-file "$body_file"; then
             git push origin --delete "$VALIDATED_BRANCH"
             exit 1
