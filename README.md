@@ -60,9 +60,10 @@ println!("Langfuse {} is {}", health.version, health.status);
 
 The crate follows its own semver: a breaking change to the Rust API is a
 breaking release, whatever changed upstream. Each release also names the
-Langfuse version its API was generated from as build metadata, e.g.
-`0.27.0+langfuse.4.94.0`. Cargo ignores build metadata, so depend on the plain
-version (`langfuse-client-base = "0.27"`).
+Langfuse version and the date of the spec its API was generated from, as build
+metadata: `0.27.0+langfuse.4.94.0.20261207` was generated from the Langfuse
+4.94.0 spec of 7 December 2026. Cargo ignores build metadata, so depend on the
+plain version (`langfuse-client-base = "0.27"`).
 
 ## Documentation
 

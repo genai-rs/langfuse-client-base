@@ -1,8 +1,9 @@
-# Adds the Langfuse version the client was generated from to the release
-# version as semver build metadata, e.g. 0.27.0+langfuse.4.94.0.
+# Adds the Langfuse version and date of the spec the client was generated
+# from to the release version as semver build metadata, e.g.
+# 0.27.0+langfuse.4.94.0.20261207.
 #
 # release-plz picks the next version (from commits and its semver checks) and
-# opens the release PR; this workflow then appends +langfuse.X.Y.Z from
+# opens the release PR; this workflow then appends +langfuse.<version>.<date> from
 # [package.metadata.langfuse] in Cargo.toml. It runs on the release PR rather
 # than on main because release-plz orders versions including build metadata:
 # metadata added on main would look like a manual bump past the published

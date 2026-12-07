@@ -8,6 +8,7 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 BASE_CLIENT_DIR="$PROJECT_ROOT"
 OPENAPI_URL="https://cloud.langfuse.com/generated/api/openapi.yml"
 OPENAPI_FILE="$PROJECT_ROOT/openapi.yml"
+LANGFUSE_HEALTH_URL="https://cloud.langfuse.com/api/public/health"
 COMPATIBLE_OPENAPI_FILE="$PROJECT_ROOT/.openapi-generator/compatible.json"
 GENERATION_MANIFEST="$PROJECT_ROOT/.openapi-generator/generation-manifest.json"
 COMPATIBILITY_FILE="$SCRIPT_DIR/legacy_v3_compatibility.json"
@@ -67,12 +68,14 @@ if [ "$UPDATE_SPEC" = "true" ]; then
     # scripts/langfuse_version.py. Langfuse Cloud deploys almost daily, so it
     # is only re-recorded when the spec itself changed.
     echo "🏷️ Recording the Langfuse version..."
-    if [ "$SPEC_CHANGED" = "true" ]; then
-        python3 "$SCRIPT_DIR/langfuse_version.py" record --cargo "$PROJECT_ROOT/Cargo.toml"
-    else
-        python3 "$SCRIPT_DIR/langfuse_version.py" record --if-missing \
-            --cargo "$PROJECT_ROOT/Cargo.toml"
+    HEALTH_JSON="$(mktemp)"
+    curl -fsS -o "$HEALTH_JSON" "$LANGFUSE_HEALTH_URL"
+    RECORD_ARGS=(--cargo "$PROJECT_ROOT/Cargo.toml" --health-json "$HEALTH_JSON")
+    if [ "$SPEC_CHANGED" != "true" ]; then
+        RECORD_ARGS+=(--if-missing)
     fi
+    python3 "$SCRIPT_DIR/langfuse_version.py" record "${RECORD_ARGS[@]}"
+    rm -f "$HEALTH_JSON"
 else
     if [ ! -f "$OPENAPI_FILE" ]; then
         echo "❌ Local OpenAPI spec not found at $OPENAPI_FILE"

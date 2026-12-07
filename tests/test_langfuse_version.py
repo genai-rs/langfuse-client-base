@@ -38,28 +38,39 @@ CHANGELOG = """# Changelog
 
 class RecordTests(unittest.TestCase):
     def test_adds_section_and_keeps_package_version(self):
-        result = MODULE.record(CARGO, "4.94.0")
+        result = MODULE.record(CARGO, "4.94.0", "20261207")
         data = tomllib.loads(result)
         self.assertEqual(data["package"]["metadata"]["langfuse"]["version"], "4.94.0")
         self.assertEqual(data["package"]["version"], "0.26.1")
         self.assertEqual(data["dependencies"], {"serde": "1"})
 
     def test_updates_existing_section(self):
-        once = MODULE.record(CARGO, "4.94.0")
-        twice = MODULE.record(once, "4.95.1")
-        self.assertEqual(MODULE.recorded_version(twice), "4.95.1")
+        once = MODULE.record(CARGO, "4.94.0", "20261207")
+        twice = MODULE.record(once, "4.95.1", "20261207")
+        self.assertEqual(MODULE.recorded(twice), ("4.95.1", "20261207"))
         self.assertEqual(twice.count(MODULE.METADATA_SECTION), 1)
+
+    def test_rejects_unexpected_dates(self):
+        for bad in ["", "2026-12-07", "20261307", "2026120"]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                MODULE.record(CARGO, "4.94.0", bad)
+
+    def test_reads_version_from_health_response(self):
+        health = '{"status":"OK","version":"4.94.0"}'
+        self.assertEqual(MODULE.version_from_health(health), "4.94.0")
+        with self.assertRaises(ValueError):
+            MODULE.version_from_health('{"status":"OK","version":"v4"}')
 
     def test_rejects_unexpected_versions(self):
         for bad in ["", "v4.94.0", "4.94", "4.94.0-rc.1", "4.94.0\nx"]:
             with self.subTest(bad=bad), self.assertRaises(ValueError):
-                MODULE.record(CARGO, bad)
+                MODULE.record(CARGO, bad, "20261207")
 
     def test_repository_cargo_toml_is_supported(self):
         cargo = (ROOT / "Cargo.toml").read_text()
-        result = MODULE.stamp_cargo(MODULE.record(cargo, "4.94.0"))
+        result = MODULE.stamp_cargo(MODULE.record(cargo, "4.94.0", "20261207"))
         version = tomllib.loads(result)["package"]["version"]
-        self.assertRegex(version, r"^\d+\.\d+\.\d+\+langfuse\.4\.94\.0$")
+        self.assertRegex(version, r"^\d+\.\d+\.\d+\+langfuse\.4\.94\.0\.20261207$")
 
 
 class StampTests(unittest.TestCase):
@@ -68,24 +79,26 @@ class StampTests(unittest.TestCase):
         self.assertEqual(MODULE.stamp_cargo(CARGO), CARGO)
 
     def test_adds_build_metadata_to_release_version(self):
-        cargo = MODULE.record(CARGO, "4.94.0").replace('"0.26.1"', '"0.27.0"')
+        cargo = MODULE.record(CARGO, "4.94.0", "20261207").replace('"0.26.1"', '"0.27.0"')
         result = MODULE.stamp_cargo(cargo)
-        self.assertEqual(tomllib.loads(result)["package"]["version"], "0.27.0+langfuse.4.94.0")
+        self.assertEqual(tomllib.loads(result)["package"]["version"], "0.27.0+langfuse.4.94.0.20261207")
         # Only the [package] version changes.
-        self.assertEqual(MODULE.recorded_version(result), "4.94.0")
+        self.assertEqual(MODULE.recorded(result), ("4.94.0", "20261207"))
         self.assertIn('features = ["rustls"]', result)
 
     def test_replaces_previous_build_metadata(self):
         # After a release, main carries the old metadata; release-plz keeps it
         # on bump, so the release PR must swap in the newly recorded version.
-        cargo = MODULE.record(CARGO, "4.95.0").replace(
-            '"0.26.1"', '"0.26.2+langfuse.4.94.0"'
+        cargo = MODULE.record(CARGO, "4.95.0", "20261209").replace(
+            '"0.26.1"', '"0.26.2+langfuse.4.94.0.20261207"'
         )
         result = MODULE.stamp_cargo(cargo)
-        self.assertEqual(tomllib.loads(result)["package"]["version"], "0.26.2+langfuse.4.95.0")
+        self.assertEqual(
+            tomllib.loads(result)["package"]["version"], "0.26.2+langfuse.4.95.0.20261209"
+        )
 
     def test_is_idempotent(self):
-        cargo = MODULE.stamp_cargo(MODULE.record(CARGO, "4.94.0"))
+        cargo = MODULE.stamp_cargo(MODULE.record(CARGO, "4.94.0", "20261207"))
         self.assertEqual(MODULE.stamp_cargo(cargo), cargo)
 
     def test_changelog_entry_and_link_follow_the_stamped_version(self):

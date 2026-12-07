@@ -80,8 +80,8 @@ so the generator never writes them. Rust-specific fixes belong in the generator
 - GitHub Actions runs on every push and PR: build, clippy, tests (including the README doctests and the script
   tests), the public API check and the shared security workflow
 - release-plz creates automated release PRs; the Release Version Metadata workflow then adds the Langfuse
-  version recorded in `[package.metadata.langfuse]` as build metadata (`0.27.0+langfuse.4.94.0`). Generation
-  records that version when the spec changes. See `scripts/langfuse_version.py` for why it is not added on main
+  version and spec date recorded in `[package.metadata.langfuse]` as build metadata
+  (`0.27.0+langfuse.4.94.0.20261207`). Generation records both when the spec changes. See `scripts/langfuse_version.py` for why it is not added on main
 - Packages are published to crates.io on release
 
 ## Important Notes
