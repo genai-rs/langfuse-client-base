@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 
 import yaml
@@ -98,12 +99,26 @@ class CompatibleSpecTests(unittest.TestCase):
             root = Path(directory)
             shutil.copytree(ROOT / "scripts", root / "scripts")
             shutil.copyfile(ROOT / "openapi.yml", root / "openapi.yml")
+            shutil.copyfile(ROOT / "Cargo.toml", root / "Cargo.toml")
             mock_bin = root / "bin"
             mock_bin.mkdir()
             # Stop at the generator invocation: no generated files or Cargo
             # are needed to demonstrate that unchanged input is composed.
             for name, source in {
-                "curl": '#!/bin/sh\ncp "$UNCHANGED_SPEC" "$2"\n',
+                # Serves the unchanged spec, and a health response for the
+                # Langfuse version recording.
+                "curl": (
+                    '#!/bin/sh\n'
+                    'while [ $# -gt 0 ]; do\n'
+                    '  case "$1" in -o) out="$2"; shift ;; -*) ;; *) url="$1" ;; esac\n'
+                    '  shift\n'
+                    'done\n'
+                    'case "$url" in\n'
+                    '  */api/public/health)\n'
+                    '    echo \'{"status":"OK","version":"4.94.0"}\' > "$out" ;;\n'
+                    '  *) cp "$UNCHANGED_SPEC" "$out" ;;\n'
+                    'esac\n'
+                ),
                 "docker": '#!/bin/sh\nexit 42\n',
                 "python3": f'#!/bin/sh\nexec {shlex.quote(sys.executable)} "$@"\n',
             }.items():
@@ -122,6 +137,11 @@ class CompatibleSpecTests(unittest.TestCase):
                 (root / ".openapi-generator/compatible.json").read_text()
             )
             self.assertIn("/api/public/ingestion", composed["paths"])
+            # Nothing was recorded yet, so even an unchanged spec records it.
+            cargo = tomllib.loads((root / "Cargo.toml").read_text())
+            self.assertEqual(
+                cargo["package"]["metadata"]["langfuse"]["version"], "4.94.0"
+            )
 
 
 if __name__ == "__main__":
