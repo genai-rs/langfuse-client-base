@@ -36,9 +36,13 @@ class CompatibleSpecTests(unittest.TestCase):
     def test_every_local_reference_resolves(self):
         def visit(value):
             if isinstance(value, dict):
-                if "$ref" in value and value["$ref"].startswith("#/"):
+                # A schema's `properties` map may contain a field literally
+                # named "$ref" (e.g. SCIM's ScimGroupMember), whose value is a
+                # schema dict, not a reference string.
+                ref = value.get("$ref")
+                if isinstance(ref, str) and ref.startswith("#/"):
                     target = self.result
-                    for part in value["$ref"][2:].split("/"):
+                    for part in ref[2:].split("/"):
                         target = target[part.replace("~1", "/").replace("~0", "~")]
                 for child in value.values():
                     visit(child)
