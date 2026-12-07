@@ -1,0 +1,66 @@
+# Adds the Langfuse version the client was generated from to the release
+# version as semver build metadata, e.g. 0.27.0+langfuse.4.94.0.
+#
+# release-plz picks the next version (from commits and its semver checks) and
+# opens the release PR; this workflow then appends +langfuse.X.Y.Z from
+# [package.metadata.langfuse] in Cargo.toml. It runs on the release PR rather
+# than on main because release-plz orders versions including build metadata:
+# metadata added on main would look like a manual bump past the published
+# version. See scripts/langfuse_version.py.
+#
+# release-plz force-pushes the release PR whenever main moves; that
+# synchronize event runs this again. Commits by a [bot] account do not stop
+# release-plz from updating its PR.
+name: Release Version Metadata
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  stamp:
+    if: >-
+      startsWith(github.head_ref, 'automated/release-plz/') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-version-metadata-${{ github.head_ref }}
+      cancel-in-progress: true
+    steps:
+      # A push with the default token would not run CI on the release PR.
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Checkout release PR branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Add the Langfuse version as build metadata
+        run: |
+          python3 scripts/langfuse_version.py stamp \
+            --cargo Cargo.toml --changelog CHANGELOG.md
+
+      - name: Push the stamped version
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if git diff --quiet; then
+            echo "Release version already carries the Langfuse version."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: add the Langfuse version as build metadata"
+          git push origin "HEAD:refs/heads/$HEAD_REF"

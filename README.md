@@ -56,6 +56,14 @@ println!("Langfuse {} is {}", health.version, health.status);
 - **rustls or native TLS, and WebAssembly** (`wasm32-unknown-unknown`)
   ([platforms](https://github.com/genai-rs/langfuse-client-base/blob/main/guides/platforms.md)).
 
+## Versioning
+
+The crate follows its own semver: a breaking change to the Rust API is a
+breaking release, whatever changed upstream. Each release also names the
+Langfuse version its API was generated from as build metadata, e.g.
+`0.27.0+langfuse.4.94.0`. Cargo ignores build metadata, so depend on the plain
+version (`langfuse-client-base = "0.27"`).
+
 ## Documentation
 
 | Page | What it covers |

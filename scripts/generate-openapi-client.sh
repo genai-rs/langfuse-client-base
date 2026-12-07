@@ -26,6 +26,7 @@ TIMVW_RUST_VERSION="${TIMVW_RUST_VERSION:-0.39.0}"
 GENERATOR_IMAGE="${GENERATOR_IMAGE:-ghcr.io/timvw/openapi-generator-timvw-rust:${TIMVW_RUST_VERSION}-og${OPENAPI_GENERATOR_VERSION}}"
 GENERATOR_NAME="${GENERATOR_NAME:-timvw-rust}"
 UPSTREAM_REVISION="${UPSTREAM_REVISION:-}"
+SPEC_CHANGED=false
 
 echo "🔧 Generating Langfuse client from OpenAPI specification..."
 
@@ -54,9 +55,23 @@ if [ "$UPDATE_SPEC" = "true" ]; then
         else
             echo "📝 OpenAPI spec has changed, updating..."
             mv "$OPENAPI_FILE.new" "$OPENAPI_FILE"
+            SPEC_CHANGED=true
         fi
     else
         mv "$OPENAPI_FILE.new" "$OPENAPI_FILE"
+        SPEC_CHANGED=true
+    fi
+
+    # Record the Langfuse version this spec came from. Release PRs add it to
+    # the crate version as build metadata (+langfuse.X.Y.Z); see
+    # scripts/langfuse_version.py. Langfuse Cloud deploys almost daily, so it
+    # is only re-recorded when the spec itself changed.
+    echo "🏷️ Recording the Langfuse version..."
+    if [ "$SPEC_CHANGED" = "true" ]; then
+        python3 "$SCRIPT_DIR/langfuse_version.py" record --cargo "$PROJECT_ROOT/Cargo.toml"
+    else
+        python3 "$SCRIPT_DIR/langfuse_version.py" record --if-missing \
+            --cargo "$PROJECT_ROOT/Cargo.toml"
     fi
 else
     if [ ! -f "$OPENAPI_FILE" ]; then
