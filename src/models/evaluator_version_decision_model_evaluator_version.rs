@@ -33,7 +33,7 @@ pub struct EvaluatorVersionDecisionModelEvaluatorVersion {
     /// State keys available to the questions and evaluation-rule mappings.
     #[serde(rename = "variables")]
     pub variables: Vec<String>,
-    /// Default mapping from observation data to state keys.
+    /// Default mapping from observation or trace data to state keys.
     #[serde(rename = "variableMapping")]
     pub variable_mapping: Vec<models::PromptVariableMappingRead>,
     #[serde(rename = "modelConfig")]

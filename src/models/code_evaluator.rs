@@ -36,7 +36,7 @@ pub struct CodeEvaluator {
     /// Human-readable explanation when `status=paused`, otherwise `null`.
     #[serde(rename = "pausedMessage", default)]
     pub paused_message: Option<String>,
-    /// All modern and legacy evaluation-rule assignments in newest-assignment-first order. Rule-specific mappings are exposed as `variableMappingOverride`; inherited defaults are omitted.
+    /// All evaluation-rule assignments, including legacy ones, in newest-assignment-first order. Rule-specific mappings are exposed as `variableMappingOverride`; inherited defaults are omitted.
     #[serde(rename = "evaluationRuleAssignments")]
     pub evaluation_rule_assignments: Vec<models::EvaluationRuleAssignment>,
     /// Timestamp when the evaluator was created.

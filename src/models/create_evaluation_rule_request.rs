@@ -17,10 +17,12 @@ pub struct CreateEvaluationRuleRequest {
     /// Human-readable rule name. Names are not identifiers and do not need to be unique.
     #[serde(rename = "name")]
     pub name: String,
+    #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
+    pub target: Option<models::EvaluationRuleTarget>,
     /// Whether live execution should start immediately. Enabled rules require at least one evaluator assignment.
     #[serde(rename = "enabled")]
     pub enabled: bool,
-    /// Fraction of matching observations to evaluate. Omit this field to use the default of `1`, which evaluates every match. `null` is not accepted.
+    /// Fraction of matching observations, or traces for trace rules, to evaluate. Omit this field to use the default of `1`, which evaluates every match. `null` is not accepted.
     #[serde(
         rename = "sampling",
         default,
@@ -28,7 +30,7 @@ pub struct CreateEvaluationRuleRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub sampling: Option<Option<f64>>,
-    /// Conditions used to select observations. Defaults to an empty list, which matches every incoming observation.
+    /// Conditions used to select observations, or traces for trace rules. Defaults to an empty list, which matches every incoming observation, or every trace for trace rules.
     #[serde(
         rename = "filter",
         default,
@@ -49,6 +51,7 @@ impl CreateEvaluationRuleRequest {
     ) -> CreateEvaluationRuleRequest {
         CreateEvaluationRuleRequest {
             name,
+            target: None,
             enabled,
             sampling: None,
             filter: None,

@@ -38,7 +38,7 @@ pub struct UpdateDecisionModelEvaluatorRequest {
     pub questions: Vec<models::DecisionModelQuestion>,
     #[serde(rename = "modelConfig")]
     pub model_config: models::EvaluatorModelConfig,
-    /// Complete replacement mapping from observation data to state keys.
+    /// Complete replacement mapping from observation or trace data to state keys.
     #[serde(rename = "variableMapping")]
     pub variable_mapping: Vec<models::PromptVariableMappingInput>,
 }

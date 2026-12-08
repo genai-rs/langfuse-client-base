@@ -11,8 +11,8 @@
 
 use serde::{Deserialize, Serialize};
 
-/// PromptVariableMappingSource : Source field used to populate a prompt variable.  Use these values when mapping evaluator prompt variables to live data.  Source semantics: - `input`: the observation input payload - `output`: the observation output payload - `metadata`: the observation metadata object. Combine with `jsonPath` when you need one nested field instead of the whole object. - `tool_calls`: the tool calls recorded on the observation, as an array of `{id, name, arguments, type, index}` objects in the order the model emitted them. Combine with `jsonPath` (for example `$[*].name`) to select parts of each call. - `expected_output`: the experiment item's expected output when the observation belongs to an experiment. - `experiment_item_metadata`: the experiment item's metadata when the observation belongs to an experiment.
-/// Source field used to populate a prompt variable.  Use these values when mapping evaluator prompt variables to live data.  Source semantics: - `input`: the observation input payload - `output`: the observation output payload - `metadata`: the observation metadata object. Combine with `jsonPath` when you need one nested field instead of the whole object. - `tool_calls`: the tool calls recorded on the observation, as an array of `{id, name, arguments, type, index}` objects in the order the model emitted them. Combine with `jsonPath` (for example `$[*].name`) to select parts of each call. - `expected_output`: the experiment item's expected output when the observation belongs to an experiment. - `experiment_item_metadata`: the experiment item's metadata when the observation belongs to an experiment.
+/// PromptVariableMappingSource : Source field used to populate a prompt variable.  Use these values when mapping evaluator prompt variables to live data.  Source semantics: - `input`: the observation input payload - `output`: the observation output payload - `metadata`: the observation metadata object. Combine with `jsonPath` when you need one nested field instead of the whole object. - `tool_calls`: the tool calls recorded on the observation, as an array of `{id, name, arguments, type, index}` objects in the order the model emitted them. Combine with `jsonPath` (for example `$[*].name`) to select parts of each call. - `expected_output`: the experiment item's expected output when the observation belongs to an experiment. - `experiment_item_metadata`: the experiment item's metadata when the observation belongs to an experiment. - `threads`: the trace messages, for trace rules only. The value is a list of threads, each shaped `{messages: [{role, parts}]}`. Use `jsonPath` `$[0].messages` for the first thread's messages or `$[-1:].messages` for the last thread's. Negative indices such as `$[-1]` are rejected with `400`; use a slice instead.  Trace rules read only `threads`, and observation rules never read it, so an evaluator's default mapping uses either `threads` or the other sources, not both. Langfuse does not fill in a `threads` mapping for you: an `llm_as_judge` or `decision_model` evaluator used on a trace rule needs a `threads` default mapping or a rule-specific `threads` mapping.
+/// Source field used to populate a prompt variable.  Use these values when mapping evaluator prompt variables to live data.  Source semantics: - `input`: the observation input payload - `output`: the observation output payload - `metadata`: the observation metadata object. Combine with `jsonPath` when you need one nested field instead of the whole object. - `tool_calls`: the tool calls recorded on the observation, as an array of `{id, name, arguments, type, index}` objects in the order the model emitted them. Combine with `jsonPath` (for example `$[*].name`) to select parts of each call. - `expected_output`: the experiment item's expected output when the observation belongs to an experiment. - `experiment_item_metadata`: the experiment item's metadata when the observation belongs to an experiment. - `threads`: the trace messages, for trace rules only. The value is a list of threads, each shaped `{messages: [{role, parts}]}`. Use `jsonPath` `$[0].messages` for the first thread's messages or `$[-1:].messages` for the last thread's. Negative indices such as `$[-1]` are rejected with `400`; use a slice instead.  Trace rules read only `threads`, and observation rules never read it, so an evaluator's default mapping uses either `threads` or the other sources, not both. Langfuse does not fill in a `threads` mapping for you: an `llm_as_judge` or `decision_model` evaluator used on a trace rule needs a `threads` default mapping or a rule-specific `threads` mapping.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum PromptVariableMappingSource {
     #[serde(rename = "input")]
@@ -27,6 +27,8 @@ pub enum PromptVariableMappingSource {
     ExpectedOutput,
     #[serde(rename = "experiment_item_metadata")]
     ExperimentItemMetadata,
+    #[serde(rename = "threads")]
+    Threads,
 }
 
 impl std::fmt::Display for PromptVariableMappingSource {
@@ -38,6 +40,7 @@ impl std::fmt::Display for PromptVariableMappingSource {
             Self::ToolCalls => write!(f, "tool_calls"),
             Self::ExpectedOutput => write!(f, "expected_output"),
             Self::ExperimentItemMetadata => write!(f, "experiment_item_metadata"),
+            Self::Threads => write!(f, "threads"),
         }
     }
 }
@@ -62,6 +65,7 @@ impl ::std::str::FromStr for PromptVariableMappingSource {
             "tool_calls" => Ok(Self::ToolCalls),
             "expected_output" => Ok(Self::ExpectedOutput),
             "experiment_item_metadata" => Ok(Self::ExperimentItemMetadata),
+            "threads" => Ok(Self::Threads),
             _ => Err(crate::models::ParseEnumError::new(
                 "PromptVariableMappingSource",
                 value,

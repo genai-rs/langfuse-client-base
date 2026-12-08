@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **paused_at** | Option<**jiff::Timestamp**> | Timestamp when the evaluator was paused, otherwise `null`. | 
 **paused_reason** | Option<**String**> | Machine-readable reason when `status=paused`, otherwise `null`. | 
 **paused_message** | Option<**String**> | Human-readable explanation when `status=paused`, otherwise `null`. | 
-**evaluation_rule_assignments** | [**Vec<models::EvaluationRuleAssignment>**](EvaluationRuleAssignment.md) | All modern and legacy evaluation-rule assignments in newest-assignment-first order. Rule-specific mappings are exposed as `variableMappingOverride`; inherited defaults are omitted. | 
+**evaluation_rule_assignments** | [**Vec<models::EvaluationRuleAssignment>**](EvaluationRuleAssignment.md) | All evaluation-rule assignments, including legacy ones, in newest-assignment-first order. Rule-specific mappings are exposed as `variableMappingOverride`; inherited defaults are omitted. | 
 **created_at** | **jiff::Timestamp** | Timestamp when the evaluator was created. | 
 **updated_at** | **jiff::Timestamp** | Timestamp when the evaluator was last updated. | 
 **version_id** | **String** | Stable identifier of the latest evaluator version. | 

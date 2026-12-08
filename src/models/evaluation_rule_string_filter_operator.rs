@@ -23,6 +23,8 @@ pub enum EvaluationRuleStringFilterOperator {
     StartsWith,
     #[serde(rename = "ends with")]
     EndsWith,
+    #[serde(rename = "is not empty")]
+    IsNotEmpty,
 }
 
 impl std::fmt::Display for EvaluationRuleStringFilterOperator {
@@ -33,6 +35,7 @@ impl std::fmt::Display for EvaluationRuleStringFilterOperator {
             Self::DoesNotContain => write!(f, "does not contain"),
             Self::StartsWith => write!(f, "starts with"),
             Self::EndsWith => write!(f, "ends with"),
+            Self::IsNotEmpty => write!(f, "is not empty"),
         }
     }
 }
@@ -56,6 +59,7 @@ impl ::std::str::FromStr for EvaluationRuleStringFilterOperator {
             "does not contain" => Ok(Self::DoesNotContain),
             "starts with" => Ok(Self::StartsWith),
             "ends with" => Ok(Self::EndsWith),
+            "is not empty" => Ok(Self::IsNotEmpty),
             _ => Err(crate::models::ParseEnumError::new(
                 "EvaluationRuleStringFilterOperator",
                 value,
