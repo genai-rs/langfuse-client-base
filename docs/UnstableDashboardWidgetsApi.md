@@ -17,7 +17,7 @@ Method | HTTP request | Description
 > models::UnstableDashboardWidget unstable_dashboard_widgets_create(unstable_create_dashboard_widget_request, options)
 
 
-Create a dashboard widget (a standalone chart definition you place on any dashboard).  This endpoint creates the widget only; place it on a dashboard via `POST /dashboards/{dashboardId}/placements`.  Supported views are `observations`, `scores-numeric`, `scores-boolean`, and `scores-categorical`. The legacy `traces` view is not supported by this unstable API. Widgets are created as v2 internally.  `chartConfig` is optional and defaults to the plain config for `chartType`; when `chartConfig.type` is given it must match `chartType`.  Unstable API note: - This surface may evolve while dashboard/widget APIs are being finalized.
+Create a dashboard widget (a standalone chart definition you place on any dashboard).  This endpoint creates the widget only; place it on a dashboard via `POST /dashboards/{dashboardId}/placements`.  Supported views are `observations`, `scores-numeric`, `scores-boolean`, `scores-categorical`, and `billable-units`. The legacy `traces` view is not supported by this unstable API. Widgets are created as v2 internally.  `chartConfig` is optional and defaults to the plain config for `chartType`; when `chartConfig.type` is given it must match `chartType`.  Unstable API note: - This surface may evolve while dashboard/widget APIs are being finalized.
 
 ### Parameters
 
@@ -82,7 +82,7 @@ unstable_dashboard_widgets_delete().configuration(&configuration).widget_id(..).
 
 ## unstable_dashboard_widgets_get
 
-> models::UnstableDashboardWidget unstable_dashboard_widgets_get(widget_id, options)
+> models::UnstableDashboardWidgetRead unstable_dashboard_widgets_get(widget_id, options)
 
 
 Get a dashboard widget by id.  The response may use `view: traces` for legacy widgets.
@@ -100,7 +100,7 @@ unstable_dashboard_widgets_get().configuration(&configuration).widget_id(..).opt
 
 ### Return type
 
-[**models::UnstableDashboardWidget**](UnstableDashboardWidget.md)
+[**models::UnstableDashboardWidgetRead**](UnstableDashboardWidgetRead.md)
 
 ### Authorization
 

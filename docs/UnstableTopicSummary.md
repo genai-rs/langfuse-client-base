@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **state** | [**models::UnstableTopicSummaryState**](UnstableTopicSummaryState.md) |  | 
 **summary** | Option<**String**> | Set when `state` is `complete`. | [optional]
 **summary_truncated** | **bool** |  | 
-**processed_at** | **jiff::Timestamp** |  | 
+**created_at** | **jiff::Timestamp** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
