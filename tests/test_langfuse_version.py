@@ -120,5 +120,50 @@ class StampTests(unittest.TestCase):
         self.assertNotIn("4.94.0", twice)
 
 
+
+class ReleasePrTextTests(unittest.TestCase):
+    BODY = (
+        "## langfuse-client-base 0.27.0+langfuse.4.94.0.20261207 → 0.27.1+langfuse.4.94.0.20261207\n"
+        "[since v0.27.0+langfuse.4.94.0.20261207](https://x/compare/v0.27.0+langfuse.4.94.0.20261207...HEAD)\n"
+        "## [0.27.1+langfuse.4.94.0.20261207](https://x/compare/v0.27.0+langfuse.4.94.0.20261207"
+        "...v0.27.1+langfuse.4.94.0.20261207) - 2026-12-09\n"
+    )
+
+    def test_old_metadata_is_replaced_in_title_and_body(self):
+        new = "0.27.1+langfuse.4.95.0.20261209"
+        title, body = MODULE.release_pr_text(
+            "chore: release version 0.27.1+langfuse.4.94.0.20261207", self.BODY, new
+        )
+        self.assertEqual(title, f"chore: release version {new}")
+        self.assertIn(f"→ {new}\n", body)
+        self.assertIn(f"## [{new}](", body)
+        self.assertIn(f"...v{new})", body)
+        # The previous release keeps its own metadata.
+        self.assertEqual(body.count("0.27.0+langfuse.4.94.0.20261207"), 4)
+
+    def test_plain_version_gets_metadata_but_not_inside_other_versions(self):
+        new = "0.27.0+langfuse.4.94.0.20261207"
+        body = "0.26.1 → 0.27.0\n[0.27.0](https://x/compare/v0.26.1...v0.27.0)\n10.27.0 0.27.0.1 0.27.0+x\n"
+        title, result = MODULE.release_pr_text("chore: release version 0.27.0", body, new)
+        self.assertEqual(title, f"chore: release version {new}")
+        self.assertIn(f"0.26.1 → {new}\n", result)
+        self.assertIn(f"...v{new})", result)
+        self.assertIn("10.27.0 0.27.0.1 0.27.0+x", result)
+
+    def test_unchanged_when_already_stamped_or_another_version(self):
+        stamped = "chore: release version 0.27.0+langfuse.4.94.0.20261207"
+        self.assertEqual(
+            MODULE.release_pr_text(stamped, "b", "0.27.0+langfuse.4.94.0.20261207"), (stamped, "b")
+        )
+        other = "chore: release version 0.28.0"
+        self.assertEqual(MODULE.release_pr_text(other, "b", "0.27.0+langfuse.4.94.0.20261207"), (other, "b"))
+        self.assertEqual(MODULE.release_pr_text("chore: deps", "b", "0.27.0+x"), ("chore: deps", "b"))
+
+    def test_workflow_updates_the_release_pr_text(self):
+        workflow = (ROOT / ".github/workflows/release-version-metadata.yml").read_text()
+        self.assertIn("langfuse_version.py pr-text", workflow)
+        self.assertIn("permission-pull-requests: write", workflow)
+
+
 if __name__ == "__main__":
     unittest.main()
