@@ -40,6 +40,7 @@ jobs:
           client-id: ${{ secrets.BOT_APP_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
           permission-contents: write
+          permission-pull-requests: write
 
       - name: Checkout release PR branch
         uses: actions/checkout@v7
@@ -65,3 +66,21 @@ jobs:
             "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "chore: add the Langfuse version as build metadata"
           git push origin "HEAD:refs/heads/$HEAD_REF"
+
+      # release-plz names the PR after the version it chose, which still carries
+      # the previous release's metadata; show the stamped version instead. It
+      # runs on every event, since release-plz renames the PR when it updates it.
+      - name: Show the stamped version in the release PR
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          pr_json="$RUNNER_TEMP/release-pr.json"
+          new_json="$RUNNER_TEMP/release-pr-new.json"
+          gh api "repos/$REPO/pulls/$PR_NUMBER" --jq '{title, body}' > "$pr_json"
+          python3 scripts/langfuse_version.py pr-text \
+            --cargo Cargo.toml --pr-json "$pr_json" --output "$new_json"
+          if [ -f "$new_json" ]; then
+            gh api -X PATCH "repos/$REPO/pulls/$PR_NUMBER" --input "$new_json" --jq .title
+          fi

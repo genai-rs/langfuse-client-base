@@ -161,6 +161,30 @@ def stamp_changelog(changelog_text: str, version: str) -> str:
     return changelog_text[: match.start()] + replacement + changelog_text[match.end():]
 
 
+RELEASE_TITLE_RE = re.compile(r"release version (?P<version>\S+)\s*$")
+
+
+def release_pr_text(title: str, body: str, version: str) -> tuple[str, str]:
+    """Show the stamped version in the release PR's title and body.
+
+    release-plz names the PR after the version it chose, which carries the
+    previous release's build metadata (main keeps it, and release-plz keeps it
+    on bump): ``chore: release version 0.27.1+langfuse.4.94.0.20261207``. Only
+    that exact version string is replaced, so the previous version in the body
+    (``0.27.0+langfuse...``) stays as it is.
+    """
+    match = RELEASE_TITLE_RE.search(title)
+    if match is None:
+        return title, body
+    chosen = match["version"]
+    if chosen.split("+", 1)[0] != version.split("+", 1)[0] or chosen == version:
+        return title, body
+    # Whole versions only: not 10.27.1, 0.27.1.1 or the base of 0.27.1+meta;
+    # a leading `v` (tags) and a following `...` (compare ranges) are fine.
+    pattern = re.compile(rf"(?<![0-9.]){re.escape(chosen)}(?![0-9A-Za-z+]|\.[0-9A-Za-z])")
+    return pattern.sub(version, title), pattern.sub(version, body or "")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -188,8 +212,24 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--cargo", type=Path, required=True)
     st.add_argument("--changelog", type=Path)
 
+    pr = sub.add_parser("pr-text", help="put the stamped version in the release PR's title and body")
+    pr.add_argument("--cargo", type=Path, required=True)
+    pr.add_argument("--pr-json", type=Path, required=True, help='{"title": ..., "body": ...}')
+    pr.add_argument("--output", type=Path, required=True, help="written only when something changes")
+
     args = parser.parse_args(argv)
     cargo_text = args.cargo.read_text()
+
+    if args.command == "pr-text":
+        current = tomllib.loads(cargo_text)["package"]["version"]
+        pr_data = json.loads(args.pr_json.read_text())
+        title, body = release_pr_text(pr_data["title"], pr_data.get("body") or "", current)
+        if (title, body) == (pr_data["title"], pr_data.get("body") or ""):
+            print(f"Release PR already shows {current}")
+            return 0
+        args.output.write_text(json.dumps({"title": title, "body": body}))
+        print(f"Release PR title: {title}")
+        return 0
 
     if args.command == "record":
         if args.if_missing and recorded(cargo_text) is not None:
