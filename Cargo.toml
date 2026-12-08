@@ -57,3 +57,10 @@ pedantic = "allow"
 restriction = "allow"
 nursery = "allow"
 cargo = "allow"
+
+# The Langfuse version and date of the spec the client was last generated
+# from; written by scripts/langfuse_version.py and added to release versions
+# as build metadata (+langfuse.<version>.<spec-date>).
+[package.metadata.langfuse]
+version = "4.94.0"
+spec-date = "20261208"

@@ -8,6 +8,7 @@
 | ScoresNumeric | scores-numeric |
 | ScoresBoolean | scores-boolean |
 | ScoresCategorical | scores-categorical |
+| BillableUnits | billable-units |
 | Traces | traces |
 
 

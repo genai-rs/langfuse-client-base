@@ -51,7 +51,7 @@ models_create().configuration(&configuration).create_model_request(..).options(&
 > models_delete(id, options)
 
 
-Delete a model. Cannot delete models managed by Langfuse. You can create your own definition with the same modelName to override the definition though.
+Delete a project-owned model. Cannot delete organization models (returns 403) or models managed by Langfuse. You can create your own definition with the same modelName to override the definition though.
 
 ### Parameters
 
@@ -116,7 +116,7 @@ models_get().configuration(&configuration).id(..).options(&options).call().await
 
 ## models_list
 
-> models::PaginatedModels models_list(page, limit, options)
+> models::PaginatedModels models_list(page, limit, scope, options)
 
 
 Get all models
@@ -127,6 +127,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **page** | Option<**i64**> | page number, starts at 1 |  |
 **limit** | Option<**i64**> | limit of items per page |  |
+**scope** | Option<[**ModelScope**](ModelScope.md)> | Filter models by scope (`PROJECT`, `ORGANIZATION`, or `LANGFUSE`). Returns all visible scopes when omitted. |  |
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
 
 ```rust,ignore
@@ -154,7 +155,7 @@ models_list().configuration(&configuration).options(&options).call().await
 > models::Model models_upsert(id, create_model_request, options)
 
 
-Create or replace a project-owned model using its id. Built-in models cannot be modified.
+Create or replace a project-owned model using its id. Organization and built-in models cannot be modified; targeting an organization model returns 403.
 
 ### Parameters
 

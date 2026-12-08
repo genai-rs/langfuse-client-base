@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**window** | [**models::UnstableTopicWindow**](UnstableTopicWindow.md) |  | 
+**window** | Option<[**models::UnstableTopicWindow**](UnstableTopicWindow.md)> |  | [optional]
 **data** | [**Vec<models::UnstableTopic>**](UnstableTopic.md) |  | 
 **facets** | [**Vec<models::UnstableTopicFacetCounts>**](UnstableTopicFacetCounts.md) |  | 
 **meta** | [**models::UtilsMetaResponse**](UtilsMetaResponse.md) |  | 
