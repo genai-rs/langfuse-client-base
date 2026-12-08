@@ -305,6 +305,8 @@ pub mod evaluation_rule_string_filter_operator;
 pub use self::evaluation_rule_string_filter_operator::EvaluationRuleStringFilterOperator;
 pub mod evaluation_rule_string_object_filter_operator;
 pub use self::evaluation_rule_string_object_filter_operator::EvaluationRuleStringObjectFilterOperator;
+pub mod evaluation_rule_target;
+pub use self::evaluation_rule_target::EvaluationRuleTarget;
 pub mod evaluation_rules_page;
 pub use self::evaluation_rules_page::EvaluationRulesPage;
 pub mod evaluator;

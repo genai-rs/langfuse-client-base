@@ -12,7 +12,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EvaluationRule : Live evaluation rule for incoming observations.  A rule determines which evaluators should be used, which observations should trigger scoring, how often scoring should run, and which observation fields should populate prompt variables.
+/// EvaluationRule : Live evaluation rule for incoming observations or traces.  A rule determines which evaluators should be used, which observations or traces should trigger scoring, how often scoring should run, and which fields should populate prompt variables.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 pub struct EvaluationRule {
     /// Stable evaluation-rule identifier.
@@ -21,12 +21,20 @@ pub struct EvaluationRule {
     /// Human-readable rule name. This is independent from evaluator names and does not need to be unique.
     #[serde(rename = "name")]
     pub name: String,
+    /// What the rule evaluates. One of: - `observation`: each matching observation, including experiment observations. - `trace`: the messages of each matching trace, read through the `threads` mapping source. - `legacy_trace`: a legacy trace rule. Read-only apart from deactivation and deletion. - `legacy_dataset`: a legacy dataset rule. Read-only apart from deactivation and deletion.
+    #[serde(
+        rename = "target",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target: Option<Option<String>>,
     #[serde(rename = "createdBy")]
     pub created_by: models::Creator,
     /// Whether live execution is enabled for this rule.
     #[serde(rename = "enabled")]
     pub enabled: bool,
-    /// Fraction of matching observations that should be evaluated.  Must be between `0` and `1`. - `1` evaluates every matching observation. - `0.25` evaluates approximately 25% of matching observations.
+    /// Fraction of matching observations, or traces for trace rules, that should be evaluated.  Must be between `0` and `1`. - `1` evaluates every match. - `0.25` evaluates approximately 25% of matches.
     #[serde(rename = "sampling")]
     pub sampling: f64,
     /// List of stored filter conditions returned verbatim. Filters with a `key` use the keyed response shape; all others use the base shape. These response shapes are not broken down by internal filter type. An empty list matches every incoming object.
@@ -44,7 +52,7 @@ pub struct EvaluationRule {
 }
 
 impl EvaluationRule {
-    /// Live evaluation rule for incoming observations.  A rule determines which evaluators should be used, which observations should trigger scoring, how often scoring should run, and which observation fields should populate prompt variables.
+    /// Live evaluation rule for incoming observations or traces.  A rule determines which evaluators should be used, which observations or traces should trigger scoring, how often scoring should run, and which fields should populate prompt variables.
     pub fn new(
         id: String,
         name: String,
@@ -59,6 +67,7 @@ impl EvaluationRule {
         EvaluationRule {
             id,
             name,
+            target: None,
             created_by,
             enabled,
             sampling,

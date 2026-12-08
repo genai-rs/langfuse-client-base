@@ -31,7 +31,7 @@ pub struct UpdateEvaluationRuleRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub enabled: Option<Option<bool>>,
-    /// New fraction of matching observations to evaluate. Omit to keep the current value.
+    /// New fraction of matching observations, or traces for trace rules, to evaluate. Omit to keep the current value.
     #[serde(
         rename = "sampling",
         default,
@@ -39,7 +39,7 @@ pub struct UpdateEvaluationRuleRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub sampling: Option<Option<f64>>,
-    /// Complete replacement filter list. An empty list matches every incoming observation.
+    /// Complete replacement filter list. An empty list matches every incoming observation, or every trace for trace rules.
     #[serde(
         rename = "filter",
         default,

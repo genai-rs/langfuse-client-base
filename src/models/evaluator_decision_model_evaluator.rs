@@ -36,7 +36,7 @@ pub struct EvaluatorDecisionModelEvaluator {
     /// Human-readable explanation when `status=paused`, otherwise `null`.
     #[serde(rename = "pausedMessage", default)]
     pub paused_message: Option<String>,
-    /// All modern and legacy evaluation-rule assignments in newest-assignment-first order. Rule-specific mappings are exposed as `variableMappingOverride`; inherited defaults are omitted.
+    /// All evaluation-rule assignments, including legacy ones, in newest-assignment-first order. Rule-specific mappings are exposed as `variableMappingOverride`; inherited defaults are omitted.
     #[serde(rename = "evaluationRuleAssignments")]
     pub evaluation_rule_assignments: Vec<models::EvaluationRuleAssignment>,
     /// Timestamp when the evaluator was created.
@@ -64,7 +64,7 @@ pub struct EvaluatorDecisionModelEvaluator {
     /// State keys available to the questions and evaluation-rule mappings.
     #[serde(rename = "variables")]
     pub variables: Vec<String>,
-    /// Default mapping from observation data to state keys for the latest version.
+    /// Default mapping from observation or trace data to state keys for the latest version.
     #[serde(rename = "variableMapping")]
     pub variable_mapping: Vec<models::PromptVariableMappingRead>,
     #[serde(rename = "modelConfig")]

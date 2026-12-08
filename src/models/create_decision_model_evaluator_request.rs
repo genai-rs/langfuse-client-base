@@ -33,7 +33,7 @@ pub struct CreateDecisionModelEvaluatorRequest {
     pub questions: Vec<models::DecisionModelQuestion>,
     #[serde(rename = "modelConfig")]
     pub model_config: models::EvaluatorModelConfig,
-    /// At least one mapping from observation data to a state key. Each `variable` is a state key that starts with a letter or underscore and contains only letters, digits, and underscores.
+    /// At least one mapping from observation or trace data to a state key. Each `variable` is a state key that starts with a letter or underscore and contains only letters, digits, and underscores.
     #[serde(rename = "variableMapping")]
     pub variable_mapping: Vec<models::PromptVariableMappingInput>,
 }
