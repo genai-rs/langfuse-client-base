@@ -270,7 +270,8 @@ class GenerateClientWorkflowTests(unittest.TestCase):
         preflight = step_named(publish["steps"], "Check main and existing generated PR")["run"]
         self.assertIn("validated_base_sha", preflight)
         self.assertIn("main_sha", preflight)
-        self.assertIn("skip=true", preflight)
+        self.assertIn("skip=$skip", preflight)
+        self.assertIn("superseded=", preflight)
         commit = step_named(publish["steps"], "Push the exact validated tree")["run"]
         self.assertIn("git rev-parse 'HEAD^{tree}'", commit)
         self.assertIn("VALIDATED_TREE_SHA", commit)
@@ -481,6 +482,7 @@ class GenerateClientWorkflowTests(unittest.TestCase):
                     "GITHUB_RUN_ID": "123",
                     "COMMIT_TYPE": "feat",
                     "GIT_TERMINAL_PROMPT": "0",
+                    "GITHUB_OUTPUT": str(root / "github-output"),
                 }
             )
             result = subprocess.run(
@@ -495,6 +497,90 @@ class GenerateClientWorkflowTests(unittest.TestCase):
             self.assertIn("`generation-manifest.json` artifact", body)
             self.assertIn("Commit type: `feat`", body)
             self.assertNotIn("command not found", result.stderr)
+
+    def run_preflight(self, open_prs, trees):
+        """Run the preflight with a mock gh: open_prs are (number, head_ref, head_sha)."""
+        publish_steps = self.workflow["jobs"]["publish"]["steps"]
+        preflight = step_named(publish_steps, "Check main and existing generated PR")
+        run = preflight["run"].replace(
+            "${{ needs.validate.outputs.validated_base_sha }}", "base-sha"
+        ).replace("${{ needs.validate.outputs.validated_tree_sha }}", "tree-new")
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            mock_bin = root / "mock-bin"
+            mock_bin.mkdir()
+            listing = "".join(
+                f"{number} {sha}\n"
+                for number, ref, sha in open_prs
+                if ref.startswith("automated/generate-client")
+            )
+            (root / "listing").write_text(listing)
+            cases = "".join(f'  *"/git/commits/{sha}"*) echo {tree} ;;\n' for sha, tree in trees.items())
+            gh = mock_bin / "gh"
+            gh.write_text(
+                "#!/bin/bash\n"
+                'if [ "$1" = pr ] && [ "$2" = list ]; then cat "$LISTING"; exit 0; fi\n'
+                'if [ "$1" = api ]; then case "$2" in\n'
+                '  *"/git/ref/heads/main"*) echo base-sha ;;\n'
+                f"{cases}"
+                "  *) exit 1 ;;\n"
+                "esac; exit 0; fi\nexit 1\n"
+            )
+            gh.chmod(0o700)
+            output = root / "github-output"
+            env = os.environ.copy()
+            env.update(
+                {
+                    "PATH": f"{mock_bin}{os.pathsep}{env['PATH']}",
+                    "LISTING": str(root / "listing"),
+                    "GITHUB_OUTPUT": str(output),
+                    "GITHUB_REPOSITORY": "genai-rs/langfuse-client-base",
+                }
+            )
+            result = subprocess.run(
+                ["bash", "-e", "-c", run], cwd=root, env=env, capture_output=True, text=True
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return dict(line.split("=", 1) for line in output.read_text().splitlines())
+
+    def test_stale_generated_prs_are_superseded_not_blocking(self):
+        outputs = self.run_preflight(
+            [
+                (319, "automated/generate-client-1-1", "sha-old"),
+                (320, "automated/generate-client-2-1", "sha-older"),
+                (318, "automated/release-plz/x", "sha-release"),
+            ],
+            {"sha-old": "tree-old", "sha-older": "tree-older"},
+        )
+        self.assertEqual(outputs, {"skip": "false", "superseded": "319 320"})
+
+    def test_generated_pr_with_the_same_tree_is_kept(self):
+        outputs = self.run_preflight(
+            [
+                (319, "automated/generate-client-1-1", "sha-old"),
+                (324, "automated/generate-client-2-1", "sha-same"),
+            ],
+            {"sha-old": "tree-old", "sha-same": "tree-new"},
+        )
+        self.assertEqual(outputs, {"skip": "true", "superseded": ""})
+
+    def test_without_open_generated_pr_nothing_is_superseded(self):
+        outputs = self.run_preflight([(318, "automated/release-plz/x", "sha")], {})
+        self.assertEqual(outputs, {"skip": "false", "superseded": ""})
+
+    def test_superseded_prs_are_closed_only_after_the_new_pr_exists(self):
+        steps = self.workflow["jobs"]["publish"]["steps"]
+        names = [step["name"] for step in steps]
+        self.assertLess(
+            names.index("Create PR for the validated candidate"),
+            names.index("Close superseded generated PRs"),
+        )
+        close = step_named(steps, "Close superseded generated PRs")
+        self.assertIn("steps.create-pr.outputs.url != ''", close["if"])
+        self.assertIn("automated/generate-client*", close["run"])
+        self.assertIn("gh pr close", close["run"])
+        self.assertEqual(close["env"]["GH_TOKEN"], "${{ steps.app-token.outputs.token }}")
+        self.assertIn('echo "url=$pr_url"', step_named(steps, "Create PR for the validated candidate")["run"])
 
     def test_commit_type_comes_from_the_public_api_diff_against_the_base(self):
         validate = self.workflow["jobs"]["validate"]
