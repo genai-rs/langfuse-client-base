@@ -172,15 +172,35 @@ jobs:
             echo "main advanced after validation; rerun generation" >&2
             exit 1
           fi
-          existing="$(gh pr list --base main --state open --json headRefName |
-            jq '[.[] | select(.headRefName | startswith(
-              "automated/generate-client"))] | length')"
-          if [ "$existing" != "0" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "An automated generation PR is already open; skipping."
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+          # An open generated PR with exactly this tree is up to date: skip.
+          # Any other open generated PR is stale (older spec or older main);
+          # the new PR supersedes it, and it is closed once that PR exists.
+          # Candidates are never rebased or force-pushed, so a newer
+          # generation always arrives as a new PR.
+          validated_tree_sha="${{ needs.validate.outputs.validated_tree_sha }}"
+          # Listed first, so a failed listing fails the step (fail closed).
+          generated="$(gh pr list --base main --state open \
+            --json number,headRefName,headRefOid \
+            --jq '.[] | select(.headRefName | startswith("automated/generate-client"))
+              | "\(.number) \(.headRefOid)"')"
+          skip=false
+          superseded=""
+          while read -r number head_sha; do
+            [ -n "$number" ] || continue
+            tree_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$head_sha" \
+              --jq '.tree.sha')"
+            if [ "$tree_sha" = "$validated_tree_sha" ]; then
+              skip=true
+              echo "Generated PR #$number already has this candidate; skipping."
+            else
+              superseded="$superseded $number"
+            fi
+          done <<< "$generated"
+          if [ "$skip" = true ]; then
+            superseded=""
           fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+          echo "superseded=${superseded# }" >> "$GITHUB_OUTPUT"
 
       # Mint a scoped write token only after validation and identity checks.
       - name: Create GitHub App token
@@ -262,6 +282,7 @@ jobs:
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
 
       - name: Create PR for the validated candidate
+        id: create-pr
         if: steps.preflight.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -297,14 +318,40 @@ jobs:
           \`scripts/api_commit_type.py\`). release-plz picks the version bump
           from it.
           EOF
-          if ! gh pr create \
+          if ! pr_url="$(gh pr create \
             --base main \
             --head "$VALIDATED_BRANCH" \
             --title "$COMMIT_TYPE: update generated client from latest OpenAPI spec" \
-            --body-file "$body_file"; then
+            --body-file "$body_file")"; then
             git push origin --delete "$VALIDATED_BRANCH"
             exit 1
           fi
+          echo "url=$pr_url" >> "$GITHUB_OUTPUT"
+
+      # Only after the new PR exists, so a failed run never leaves main
+      # without an open generated PR it had before.
+      - name: Close superseded generated PRs
+        if: >-
+          steps.preflight.outputs.skip != 'true' &&
+          steps.preflight.outputs.superseded != '' &&
+          steps.create-pr.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SUPERSEDED: ${{ steps.preflight.outputs.superseded }}
+          NEW_PR_URL: ${{ steps.create-pr.outputs.url }}
+        run: |
+          for number in $SUPERSEDED; do
+            case "$number" in
+              *[!0-9]*|'') echo "unexpected PR number: '$number'" >&2; exit 1 ;;
+            esac
+            head_ref="$(gh pr view "$number" --json headRefName --jq '.headRefName')"
+            case "$head_ref" in
+              automated/generate-client*) ;;
+              *) echo "PR #$number is not a generated PR ($head_ref)" >&2; exit 1 ;;
+            esac
+            gh pr comment "$number" --body "Superseded by $NEW_PR_URL, generated from the current spec on the current main."
+            gh pr close "$number" --delete-branch
+          done
 
       - name: Remove temporary Git authentication helper
         if: always() && steps.git-auth.outputs.auth_dir != ''
