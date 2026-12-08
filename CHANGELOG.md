@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.27.0](https://github.com/genai-rs/langfuse-client-base/compare/v0.26.1...v0.27.0) - 2026-12-08
+
+### Added
+
+- [**breaking**] update generated client
+- derive the nightly commit type from the public-API diff
+- add the spec date to the Langfuse build metadata
+- add the Langfuse version to releases as build metadata
+
+### Other
+
+- show the stamped version in the release PR's title and body
+- remove stray spec copy committed by accident
+- ignore non-string $ref keys when resolving spec references
+- update generated client
+
 ## [0.26.1](https://github.com/genai-rs/langfuse-client-base/compare/v0.26.0...v0.26.1) - 2026-11-19
 
 ### Fixed
