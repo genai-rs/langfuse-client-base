@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.28.0+langfuse.4.94.0.20261208](https://github.com/genai-rs/langfuse-client-base/compare/v0.27.0+langfuse.4.94.0.20261208...v0.28.0+langfuse.4.94.0.20261208) - 2026-12-19
+
+### Added
+
+- [**breaking**] update generated client
+
 ## [0.27.0+langfuse.4.94.0.20261208](https://github.com/genai-rs/langfuse-client-base/compare/v0.26.1...v0.27.0+langfuse.4.94.0.20261208) - 2026-12-08
 
 ### Added
