@@ -94,12 +94,22 @@ class CompatibleSpecTests(unittest.TestCase):
         self.assertEqual(MODULE.prepare_spec(self.result, self.compatibility), self.result)
         self.assertEqual(json.dumps(self.upstream), original)
 
-    def test_unchanged_download_still_reaches_generator(self):
+    # Hermetic inputs for the generation script: the repository's Cargo.toml
+    # records whatever Langfuse version the last generation saw (and in CI the
+    # nightly has just re-recorded it from Langfuse Cloud before this suite
+    # runs again), so the test uses its own manifest and a health version that
+    # no real Langfuse release reports.
+    MOCK_LANGFUSE_VERSION = "0.0.1"
+    UNRECORDED_CARGO = '[package]\nname = "langfuse-client-base"\nversion = "0.1.0"\n'
+
+    def run_unchanged_download(self, cargo_text):
+        """Run the generation script on an unchanged download, stopping at
+        the generator, and return the resulting Cargo.toml."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             shutil.copytree(ROOT / "scripts", root / "scripts")
             shutil.copyfile(ROOT / "openapi.yml", root / "openapi.yml")
-            shutil.copyfile(ROOT / "Cargo.toml", root / "Cargo.toml")
+            (root / "Cargo.toml").write_text(cargo_text)
             mock_bin = root / "bin"
             mock_bin.mkdir()
             # Stop at the generator invocation: no generated files or Cargo
@@ -115,7 +125,7 @@ class CompatibleSpecTests(unittest.TestCase):
                     'done\n'
                     'case "$url" in\n'
                     '  */api/public/health)\n'
-                    '    echo \'{"status":"OK","version":"4.94.0"}\' > "$out" ;;\n'
+                    '    printf \'{"status":"OK","version":"%s"}\\n\' "$MOCK_LANGFUSE_VERSION" > "$out" ;;\n'
                     '  *) cp "$UNCHANGED_SPEC" "$out" ;;\n'
                     'esac\n'
                 ),
@@ -129,6 +139,7 @@ class CompatibleSpecTests(unittest.TestCase):
                 ["bash", str(root / "scripts/generate-openapi-client.sh")],
                 env={**os.environ, "UPDATE_SPEC": "true",
                      "UNCHANGED_SPEC": str(root / "openapi.yml"),
+                     "MOCK_LANGFUSE_VERSION": self.MOCK_LANGFUSE_VERSION,
                      "PATH": str(mock_bin) + os.pathsep + os.environ["PATH"]},
                 capture_output=True, text=True,
             )
@@ -137,12 +148,27 @@ class CompatibleSpecTests(unittest.TestCase):
                 (root / ".openapi-generator/compatible.json").read_text()
             )
             self.assertIn("/api/public/ingestion", composed["paths"])
-            # Nothing was recorded yet, so even an unchanged spec records it.
-            cargo = tomllib.loads((root / "Cargo.toml").read_text())
-            self.assertEqual(
-                cargo["package"]["metadata"]["langfuse"]["version"], "4.94.0"
-            )
+            return tomllib.loads((root / "Cargo.toml").read_text())
 
+    def test_unchanged_download_still_reaches_generator(self):
+        cargo = self.run_unchanged_download(self.UNRECORDED_CARGO)
+        # Nothing was recorded yet, so even an unchanged spec records it.
+        self.assertEqual(
+            cargo["package"]["metadata"]["langfuse"]["version"],
+            self.MOCK_LANGFUSE_VERSION,
+        )
+
+    def test_unchanged_download_keeps_the_recorded_langfuse_version(self):
+        cargo = self.run_unchanged_download(
+            self.UNRECORDED_CARGO
+            + '\n[package.metadata.langfuse]\nversion = "1.2.3"\nspec-date = "20260101"\n'
+        )
+        # The spec did not change, so Langfuse Cloud's newer deploy is not
+        # recorded over the version the spec came from.
+        self.assertEqual(
+            cargo["package"]["metadata"]["langfuse"],
+            {"version": "1.2.3", "spec-date": "20260101"},
+        )
 
 if __name__ == "__main__":
     unittest.main()
