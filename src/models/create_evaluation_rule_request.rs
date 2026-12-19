@@ -2,7 +2,7 @@
 /*
  * Langfuse API
  *
- * ## Real-time data  The only real-time path to get tracing data is to ingest via OpenTelemetry (`POST /api/public/otel/v1/traces`) and retrieve via Observations API v2 (`GET /api/public/v2/observations`) and Metrics API v2 (`GET /api/public/v2/metrics`). Other public API write and read endpoints can delay data by about 10 minutes. Direct OpenTelemetry exporters must send the `x-langfuse-ingestion-version: 4` header; current Python and JS SDKs already do. See the [Public API docs](https://langfuse.com/docs/api-and-data-platform/features/public-api) and [real-time ingestion](https://langfuse.com/integrations/native/opentelemetry.md#real-time-ingestion).  ## Authentication  Authenticate with the API using [Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication), get API keys in the project settings:  - username: Langfuse Public Key - password: Langfuse Secret Key  ## Exports  - OpenAPI spec: https://cloud.langfuse.com/generated/api/openapi.yml - Self-hosted deployments: interactive API reference at `/api/docs` and OpenAPI spec at `/api/openapi.yaml`
+ * ## Real-time data  The only real-time path to get tracing data is to ingest via OpenTelemetry (`POST /api/public/otel/v1/traces`) and retrieve via Observations API v2 (`GET /api/public/v2/observations`) and Metrics API v2 (`GET /api/public/v2/metrics`). Other public API write and read endpoints can delay data by about 10 minutes. Direct OpenTelemetry exporters must send the `x-langfuse-ingestion-version: 4` header; current Python and JS SDKs already do. See the [Public API docs](https://langfuse.com/docs/api-and-data-platform/features/public-api) and [real-time ingestion](https://langfuse.com/integrations/native/opentelemetry.md#real-time-ingestion).  ## Authentication  Authenticate with the API using [Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication), get API keys in the project settings:  - username: Langfuse Project Id - password: Langfuse Secret Key  ## Exports  - OpenAPI spec: https://cloud.langfuse.com/generated/api/openapi.yml - Self-hosted deployments: interactive API reference at `/api/docs` and OpenAPI spec at `/api/openapi.yaml`
  *
  * The version of the OpenAPI document: 4
  *
@@ -17,10 +17,12 @@ pub struct CreateEvaluationRuleRequest {
     /// Human-readable rule name. Names are not identifiers and do not need to be unique.
     #[serde(rename = "name")]
     pub name: String,
+    #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
+    pub target: Option<models::EvaluationRuleTarget>,
     /// Whether live execution should start immediately. Enabled rules require at least one evaluator assignment.
     #[serde(rename = "enabled")]
     pub enabled: bool,
-    /// Fraction of matching observations to evaluate. Omit this field to use the default of `1`, which evaluates every match. `null` is not accepted.
+    /// Fraction of matching observations, or traces for trace rules, to evaluate. Omit this field to use the default of `1`, which evaluates every match. `null` is not accepted.
     #[serde(
         rename = "sampling",
         default,
@@ -28,7 +30,7 @@ pub struct CreateEvaluationRuleRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub sampling: Option<Option<f64>>,
-    /// Conditions used to select observations. Defaults to an empty list, which matches every incoming observation.
+    /// Conditions used to select observations, or traces for trace rules. Defaults to an empty list, which matches every incoming observation, or every trace for trace rules.
     #[serde(
         rename = "filter",
         default,
@@ -49,6 +51,7 @@ impl CreateEvaluationRuleRequest {
     ) -> CreateEvaluationRuleRequest {
         CreateEvaluationRuleRequest {
             name,
+            target: None,
             enabled,
             sampling: None,
             filter: None,

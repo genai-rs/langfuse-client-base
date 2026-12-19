@@ -4,6 +4,9 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**unstable_topics_create_facet**](UnstableTopicsApi.md#unstable_topics_create_facet) | **POST** /api/public/unstable/topic-facets | 
+[**unstable_topics_create_map**](UnstableTopicsApi.md#unstable_topics_create_map) | **POST** /api/public/unstable/topic-maps | 
+[**unstable_topics_delete_map**](UnstableTopicsApi.md#unstable_topics_delete_map) | **DELETE** /api/public/unstable/topic-maps/{mapId} | 
 [**unstable_topics_get**](UnstableTopicsApi.md#unstable_topics_get) | **GET** /api/public/unstable/topics/{topicStableId} | 
 [**unstable_topics_get_facet**](UnstableTopicsApi.md#unstable_topics_get_facet) | **GET** /api/public/unstable/topic-facets/{facetId} | 
 [**unstable_topics_get_map**](UnstableTopicsApi.md#unstable_topics_get_map) | **GET** /api/public/unstable/topic-maps/{mapId} | 
@@ -12,7 +15,114 @@ Method | HTTP request | Description
 [**unstable_topics_list_facets**](UnstableTopicsApi.md#unstable_topics_list_facets) | **GET** /api/public/unstable/topic-facets | 
 [**unstable_topics_list_maps**](UnstableTopicsApi.md#unstable_topics_list_maps) | **GET** /api/public/unstable/topic-maps | 
 [**unstable_topics_list_summaries**](UnstableTopicsApi.md#unstable_topics_list_summaries) | **GET** /api/public/unstable/topic-summaries | 
+[**unstable_topics_preview_map**](UnstableTopicsApi.md#unstable_topics_preview_map) | **POST** /api/public/unstable/topic-map-previews | 
+[**unstable_topics_refresh_map**](UnstableTopicsApi.md#unstable_topics_refresh_map) | **POST** /api/public/unstable/topic-maps/{mapId}/refresh | 
+[**unstable_topics_update_facet**](UnstableTopicsApi.md#unstable_topics_update_facet) | **PATCH** /api/public/unstable/topic-facets/{facetId} | 
+[**unstable_topics_update_map**](UnstableTopicsApi.md#unstable_topics_update_map) | **PATCH** /api/public/unstable/topic-maps/{mapId} | 
 
+
+
+## unstable_topics_create_facet
+
+> models::UnstableTopicFacetDetail unstable_topics_create_facet(unstable_create_topic_facet_request, options)
+
+
+Unstable: Topics is in public beta. The shape may change without notice.  Create a custom facet without attaching it to a live map or processing traces. To find unattached facets in the list, pass `active=false`. Requires `topics:read` and `topics:CUD` in a configured Topics project.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**unstable_create_topic_facet_request** | [**UnstableCreateTopicFacetRequest**](UnstableCreateTopicFacetRequest.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+unstable_topics_create_facet().configuration(&configuration).unstable_create_topic_facet_request(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::UnstableTopicFacetDetail**](UnstableTopicFacetDetail.md)
+
+### Authorization
+
+[BasicAuth](../README.md#BasicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## unstable_topics_create_map
+
+> models::UnstableTopicMapDetail unstable_topics_create_map(unstable_create_topic_map_request, options)
+
+
+Unstable: Topics is in public beta. The shape may change without notice.  Create a live map for future traces without backfilling, or a one-off snapshot over a fixed window. Live maps follow the latest facet versions; snapshots pin saved versions and reuse summaries by default. Processing traces and naming topics may incur model charges. Requires Topics setup. Do not mix live and snapshot fields. Requires `topics:read` and `topics:CUD`. A project-wide pause allows snapshots without resuming automatic intake. A provider block rejects snapshots with 409 `conflict`.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**unstable_create_topic_map_request** | [**UnstableCreateTopicMapRequest**](UnstableCreateTopicMapRequest.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+unstable_topics_create_map().configuration(&configuration).unstable_create_topic_map_request(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::UnstableTopicMapDetail**](UnstableTopicMapDetail.md)
+
+### Authorization
+
+[BasicAuth](../README.md#BasicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## unstable_topics_delete_map
+
+> models::UnstableDeleteTopicMapResponse unstable_topics_delete_map(map_id, unstable_delete_topic_map_request, options)
+
+
+Unstable: Topics is in public beta. The shape may change without notice.  Delete a live map or snapshot and its runs. Shared summaries, source traces and past charges are unaffected. Returns 409 if the map is busy, the snapshot queue state cannot be verified, or `ifRevision` is stale. Requires `topics:read` and `topics:CUD`.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**map_id** | **String** |  | [required] |
+**unstable_delete_topic_map_request** | [**UnstableDeleteTopicMapRequest**](UnstableDeleteTopicMapRequest.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+unstable_topics_delete_map().configuration(&configuration).map_id(..).unstable_delete_topic_map_request(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::UnstableDeleteTopicMapResponse**](UnstableDeleteTopicMapResponse.md)
+
+### Authorization
+
+[BasicAuth](../README.md#BasicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## unstable_topics_get
@@ -56,10 +166,10 @@ unstable_topics_get().configuration(&configuration).topic_stable_id(..).options(
 
 ## unstable_topics_get_facet
 
-> models::UnstableTopicFacet unstable_topics_get_facet(facet_id, options)
+> models::UnstableTopicFacetDetail unstable_topics_get_facet(facet_id, options)
 
 
-Unstable: Topics is in public beta. The shape may change without notice.  Get one Topics facet by id, including inactive facets.
+Unstable: Topics is in public beta. The shape may change without notice.  Get one Topics facet by id, including inactive facets. Check `liveMapIds` before editing and pass `revision` as `ifRevision` to update it. Requires `topics:read` in the selected project.
 
 ### Parameters
 
@@ -74,7 +184,7 @@ unstable_topics_get_facet().configuration(&configuration).facet_id(..).options(&
 
 ### Return type
 
-[**models::UnstableTopicFacet**](UnstableTopicFacet.md)
+[**models::UnstableTopicFacetDetail**](UnstableTopicFacetDetail.md)
 
 ### Authorization
 
@@ -90,16 +200,17 @@ unstable_topics_get_facet().configuration(&configuration).facet_id(..).options(&
 
 ## unstable_topics_get_map
 
-> models::UnstableTopicMap unstable_topics_get_map(map_id, options)
+> models::UnstableTopicMapDetail unstable_topics_get_map(map_id, refresh_request_id, options)
 
 
-Unstable: Topics is in public beta. The shape may change without notice.  Get one topic map by id (`live_<id>` for a live map or `snapshot_<id>` for a snapshot).
+Unstable: Topics is in public beta. The shape may change without notice.  Get one topic map by id (`live_<id>` for a live map or `snapshot_<id>` for a snapshot). Use its `revision` for edits or deletion. Live maps also report manual refresh availability. Poll snapshot detail for the latest status, including interrupted jobs reported as `failed`. Requires `topics:read` in the selected project.
 
 ### Parameters
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **map_id** | **String** |  | [required] |
+**refresh_request_id** | Option<**String**> | Report attempts for a manual refresh accepted on this map with the same API key within 24 hours. Unknown requests return 404. |  |
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
 
 ```rust,ignore
@@ -108,7 +219,7 @@ unstable_topics_get_map().configuration(&configuration).map_id(..).options(&opti
 
 ### Return type
 
-[**models::UnstableTopicMap**](UnstableTopicMap.md)
+[**models::UnstableTopicMapDetail**](UnstableTopicMapDetail.md)
 
 ### Authorization
 
@@ -337,6 +448,145 @@ unstable_topics_list_summaries().configuration(&configuration).options(&options)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## unstable_topics_preview_map
+
+> models::UnstablePreviewTopicMapResponse unstable_topics_preview_map(unstable_preview_topic_map_request, options)
+
+
+Unstable: Topics is in public beta. The shape may change without notice.  Estimate matching and sampled trace counts without saving a map or calling a model. Set `sampleLimit` to return real sampled trace references. Supply saved facet versions to estimate how many sampled traces already have a reusable summary. Totals and coverage are estimates. A preview does not reserve traces or change which traces a map processes. If the query exceeds resource limits, narrow the time window or add filters and retry. Requires `topics:read`, `traces:read` and a configured Topics project.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**unstable_preview_topic_map_request** | [**UnstablePreviewTopicMapRequest**](UnstablePreviewTopicMapRequest.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+unstable_topics_preview_map().configuration(&configuration).unstable_preview_topic_map_request(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::UnstablePreviewTopicMapResponse**](UnstablePreviewTopicMapResponse.md)
+
+### Authorization
+
+[BasicAuth](../README.md#BasicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## unstable_topics_refresh_map
+
+> models::UnstableRefreshTopicMapResponse unstable_topics_refresh_map(map_id, unstable_refresh_topic_map_request, options)
+
+
+Unstable: Topics is in public beta. The shape may change without notice.  Start a new clustering run for each facet of a live map using existing summaries and embeddings. Naming topics may incur model charges. A 202 response means accepted, not published. Poll the map for serving run ids. Returns 409 if busy or 429 during the 15-minute refresh cooldown. Requires `topics:read` and `topics:CUD`. An enabled map may be refreshed while project-wide processing is paused, unless the provider is blocked.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**map_id** | **String** |  | [required] |
+**unstable_refresh_topic_map_request** | [**UnstableRefreshTopicMapRequest**](UnstableRefreshTopicMapRequest.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+unstable_topics_refresh_map().configuration(&configuration).map_id(..).unstable_refresh_topic_map_request(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::UnstableRefreshTopicMapResponse**](UnstableRefreshTopicMapResponse.md)
+
+### Authorization
+
+[BasicAuth](../README.md#BasicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## unstable_topics_update_facet
+
+> models::UnstableTopicFacetDetail unstable_topics_update_facet(facet_id, unstable_update_topic_facet_request, options)
+
+
+Unstable: Topics is in public beta. The shape may change without notice.  Change a facet's prompt, label definition or output configuration. Prompt and label changes create a new version for future traces on every connected live map, without backfill. Snapshots keep their pinned versions. Clustering and display settings do not create a version. Built-in definitions cannot be edited. A stale `ifRevision` returns 409. Requires `topics:read` and `topics:CUD` in a configured Topics project.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**facet_id** | **String** |  | [required] |
+**unstable_update_topic_facet_request** | [**UnstableUpdateTopicFacetRequest**](UnstableUpdateTopicFacetRequest.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+unstable_topics_update_facet().configuration(&configuration).facet_id(..).unstable_update_topic_facet_request(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::UnstableTopicFacetDetail**](UnstableTopicFacetDetail.md)
+
+### Authorization
+
+[BasicAuth](../README.md#BasicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## unstable_topics_update_map
+
+> models::UnstableTopicMapDetail unstable_topics_update_map(map_id, unstable_update_topic_map_request, options)
+
+
+Unstable: Topics is in public beta. The shape may change without notice.  Update a live map. Omitted fields stay unchanged; supplied lists replace the entire list. Disabling the map retains its results. A stale `ifRevision` returns 409. Snapshots cannot be edited. Requires `topics:read` and `topics:CUD`.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**map_id** | **String** |  | [required] |
+**unstable_update_topic_map_request** | [**UnstableUpdateTopicMapRequest**](UnstableUpdateTopicMapRequest.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+unstable_topics_update_map().configuration(&configuration).map_id(..).unstable_update_topic_map_request(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::UnstableTopicMapDetail**](UnstableTopicMapDetail.md)
+
+### Authorization
+
+[BasicAuth](../README.md#BasicAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
