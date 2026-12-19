@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **r#type** | **String** | Evaluator type. | 
 **questions** | [**Vec<models::DecisionModelQuestion>**](DecisionModelQuestion.md) | Typed questions answered during evaluation. | 
 **variables** | **Vec<String>** | State keys available to the questions and evaluation-rule mappings. | 
-**variable_mapping** | [**Vec<models::PromptVariableMappingRead>**](PromptVariableMappingRead.md) | Default mapping from observation data to state keys. | 
+**variable_mapping** | [**Vec<models::PromptVariableMappingRead>**](PromptVariableMappingRead.md) | Default mapping from observation or trace data to state keys. | 
 **model_config** | [**models::EvaluatorModelConfig**](EvaluatorModelConfig.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

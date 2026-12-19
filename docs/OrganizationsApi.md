@@ -119,7 +119,7 @@ organizations_get_organization_api_keys().configuration(&configuration).options(
 
 ## organizations_get_organization_memberships
 
-> models::MembershipsResponse organizations_get_organization_memberships(options)
+> models::MembershipsResponse organizations_get_organization_memberships(email, options)
 
 
 Get all memberships for the organization associated with the API key (requires organization-scoped API key)
@@ -128,6 +128,7 @@ Get all memberships for the organization associated with the API key (requires o
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**email** | Option<**String**> | Only return the membership of the user with this email (case-insensitive). Returns an empty list if no member of the organization matches. |  |
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
 
 ```rust,ignore

@@ -2,7 +2,7 @@
 /*
  * Langfuse API
  *
- * ## Real-time data  The only real-time path to get tracing data is to ingest via OpenTelemetry (`POST /api/public/otel/v1/traces`) and retrieve via Observations API v2 (`GET /api/public/v2/observations`) and Metrics API v2 (`GET /api/public/v2/metrics`). Other public API write and read endpoints can delay data by about 10 minutes. Direct OpenTelemetry exporters must send the `x-langfuse-ingestion-version: 4` header; current Python and JS SDKs already do. See the [Public API docs](https://langfuse.com/docs/api-and-data-platform/features/public-api) and [real-time ingestion](https://langfuse.com/integrations/native/opentelemetry.md#real-time-ingestion).  ## Authentication  Authenticate with the API using [Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication), get API keys in the project settings:  - username: Langfuse Public Key - password: Langfuse Secret Key  ## Exports  - OpenAPI spec: https://cloud.langfuse.com/generated/api/openapi.yml - Self-hosted deployments: interactive API reference at `/api/docs` and OpenAPI spec at `/api/openapi.yaml`
+ * ## Real-time data  The only real-time path to get tracing data is to ingest via OpenTelemetry (`POST /api/public/otel/v1/traces`) and retrieve via Observations API v2 (`GET /api/public/v2/observations`) and Metrics API v2 (`GET /api/public/v2/metrics`). Other public API write and read endpoints can delay data by about 10 minutes. Direct OpenTelemetry exporters must send the `x-langfuse-ingestion-version: 4` header; current Python and JS SDKs already do. See the [Public API docs](https://langfuse.com/docs/api-and-data-platform/features/public-api) and [real-time ingestion](https://langfuse.com/integrations/native/opentelemetry.md#real-time-ingestion).  ## Authentication  Authenticate with the API using [Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication), get API keys in the project settings:  - username: Langfuse Project Id - password: Langfuse Secret Key  ## Exports  - OpenAPI spec: https://cloud.langfuse.com/generated/api/openapi.yml - Self-hosted deployments: interactive API reference at `/api/docs` and OpenAPI spec at `/api/openapi.yaml`
  *
  * The version of the OpenAPI document: 4
  *
@@ -12,7 +12,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// UnstableDashboardWidgetChartConfig : Chart-specific widget configuration.  `type` must match the top-level `chartType`. `row_limit` applies to total-value charts and pivot tables. `bins` applies to histograms. `defaultSort` applies to pivot tables.
+/// UnstableDashboardWidgetChartConfig : Chart-specific widget configuration.  `type` must match the top-level `chartType`. `row_limit` applies to total-value charts and pivot tables. `bins` applies to histograms. `defaultSort` applies to pivot tables. `thresholds` applies to number tiles. Each entry is a chart threshold: a raw metric value, an operator, a Tailwind palette colour, and an optional label. A strict operator leaves an equal value in the less severe band. Missing measurements stay neutral.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 pub struct UnstableDashboardWidgetChartConfig {
     #[serde(rename = "type")]
@@ -40,10 +40,17 @@ pub struct UnstableDashboardWidgetChartConfig {
     pub bins: Option<Option<i64>>,
     #[serde(rename = "defaultSort", skip_serializing_if = "Option::is_none")]
     pub default_sort: Option<models::UnstableDashboardWidgetDefaultSort>,
+    #[serde(
+        rename = "thresholds",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub thresholds: Option<Option<Vec<models::UnstableDashboardWidgetChartThreshold>>>,
 }
 
 impl UnstableDashboardWidgetChartConfig {
-    /// Chart-specific widget configuration.  `type` must match the top-level `chartType`. `row_limit` applies to total-value charts and pivot tables. `bins` applies to histograms. `defaultSort` applies to pivot tables.
+    /// Chart-specific widget configuration.  `type` must match the top-level `chartType`. `row_limit` applies to total-value charts and pivot tables. `bins` applies to histograms. `defaultSort` applies to pivot tables. `thresholds` applies to number tiles. Each entry is a chart threshold: a raw metric value, an operator, a Tailwind palette colour, and an optional label. A strict operator leaves an equal value in the less severe band. Missing measurements stay neutral.
     pub fn new(
         r#type: models::UnstableDashboardWidgetChartType,
     ) -> UnstableDashboardWidgetChartConfig {
@@ -53,6 +60,7 @@ impl UnstableDashboardWidgetChartConfig {
             show_value_labels: None,
             bins: None,
             default_sort: None,
+            thresholds: None,
         }
     }
 }

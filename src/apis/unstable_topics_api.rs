@@ -2,7 +2,7 @@
 /*
  * Langfuse API
  *
- * ## Real-time data  The only real-time path to get tracing data is to ingest via OpenTelemetry (`POST /api/public/otel/v1/traces`) and retrieve via Observations API v2 (`GET /api/public/v2/observations`) and Metrics API v2 (`GET /api/public/v2/metrics`). Other public API write and read endpoints can delay data by about 10 minutes. Direct OpenTelemetry exporters must send the `x-langfuse-ingestion-version: 4` header; current Python and JS SDKs already do. See the [Public API docs](https://langfuse.com/docs/api-and-data-platform/features/public-api) and [real-time ingestion](https://langfuse.com/integrations/native/opentelemetry.md#real-time-ingestion).  ## Authentication  Authenticate with the API using [Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication), get API keys in the project settings:  - username: Langfuse Public Key - password: Langfuse Secret Key  ## Exports  - OpenAPI spec: https://cloud.langfuse.com/generated/api/openapi.yml - Self-hosted deployments: interactive API reference at `/api/docs` and OpenAPI spec at `/api/openapi.yaml`
+ * ## Real-time data  The only real-time path to get tracing data is to ingest via OpenTelemetry (`POST /api/public/otel/v1/traces`) and retrieve via Observations API v2 (`GET /api/public/v2/observations`) and Metrics API v2 (`GET /api/public/v2/metrics`). Other public API write and read endpoints can delay data by about 10 minutes. Direct OpenTelemetry exporters must send the `x-langfuse-ingestion-version: 4` header; current Python and JS SDKs already do. See the [Public API docs](https://langfuse.com/docs/api-and-data-platform/features/public-api) and [real-time ingestion](https://langfuse.com/integrations/native/opentelemetry.md#real-time-ingestion).  ## Authentication  Authenticate with the API using [Basic Auth](https://en.wikipedia.org/wiki/Basic_access_authentication), get API keys in the project settings:  - username: Langfuse Project Id - password: Langfuse Secret Key  ## Exports  - OpenAPI spec: https://cloud.langfuse.com/generated/api/openapi.yml - Self-hosted deployments: interactive API reference at `/api/docs` and OpenAPI spec at `/api/openapi.yaml`
  *
  * The version of the OpenAPI document: 4
  *
@@ -13,6 +13,51 @@ use super::{configuration, ContentType, Error};
 use crate::{apis::ResponseContent, models};
 use serde::{de::Error as _, Deserialize, Serialize};
 use timvw_rust_runtime;
+
+/// struct for typed errors of method [`unstable_topics_create_facet`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnstableTopicsCreateFacetError {
+    Status400(serde_json::Value),
+    Status401(serde_json::Value),
+    Status403(serde_json::Value),
+    Status404(serde_json::Value),
+    Status405(serde_json::Value),
+    Status409(models::UnstablePublicApiError),
+    Status429(models::UnstablePublicApiError),
+    Status500(models::UnstablePublicApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`unstable_topics_create_map`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnstableTopicsCreateMapError {
+    Status400(serde_json::Value),
+    Status401(serde_json::Value),
+    Status403(serde_json::Value),
+    Status404(serde_json::Value),
+    Status405(serde_json::Value),
+    Status409(models::UnstablePublicApiError),
+    Status429(models::UnstablePublicApiError),
+    Status500(models::UnstablePublicApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`unstable_topics_delete_map`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnstableTopicsDeleteMapError {
+    Status400(serde_json::Value),
+    Status401(serde_json::Value),
+    Status403(serde_json::Value),
+    Status404(serde_json::Value),
+    Status405(serde_json::Value),
+    Status409(models::UnstablePublicApiError),
+    Status429(models::UnstablePublicApiError),
+    Status500(models::UnstablePublicApiError),
+    UnknownValue(serde_json::Value),
+}
 
 /// struct for typed errors of method [`unstable_topics_get`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -124,6 +169,363 @@ pub enum UnstableTopicsListSummariesError {
     Status429(models::UnstablePublicApiError),
     Status500(models::UnstablePublicApiError),
     UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`unstable_topics_preview_map`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnstableTopicsPreviewMapError {
+    Status400(serde_json::Value),
+    Status401(serde_json::Value),
+    Status403(serde_json::Value),
+    Status404(serde_json::Value),
+    Status405(serde_json::Value),
+    Status409(models::UnstablePublicApiError),
+    Status429(models::UnstablePublicApiError),
+    Status500(models::UnstablePublicApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`unstable_topics_refresh_map`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnstableTopicsRefreshMapError {
+    Status400(serde_json::Value),
+    Status401(serde_json::Value),
+    Status403(serde_json::Value),
+    Status404(serde_json::Value),
+    Status405(serde_json::Value),
+    Status409(models::UnstablePublicApiError),
+    Status429(models::UnstablePublicApiError),
+    Status500(models::UnstablePublicApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`unstable_topics_update_facet`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnstableTopicsUpdateFacetError {
+    Status400(serde_json::Value),
+    Status401(serde_json::Value),
+    Status403(serde_json::Value),
+    Status404(serde_json::Value),
+    Status405(serde_json::Value),
+    Status409(models::UnstablePublicApiError),
+    Status429(models::UnstablePublicApiError),
+    Status500(models::UnstablePublicApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`unstable_topics_update_map`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnstableTopicsUpdateMapError {
+    Status400(serde_json::Value),
+    Status401(serde_json::Value),
+    Status403(serde_json::Value),
+    Status404(serde_json::Value),
+    Status405(serde_json::Value),
+    Status409(models::UnstablePublicApiError),
+    Status429(models::UnstablePublicApiError),
+    Status500(models::UnstablePublicApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// Unstable: Topics is in public beta. The shape may change without notice.  Create a custom facet without attaching it to a live map or processing traces. To find unattached facets in the list, pass `active=false`. Requires `topics:read` and `topics:CUD` in a configured Topics project.
+#[bon::builder]
+pub async fn unstable_topics_create_facet(
+    configuration: &configuration::Configuration,
+    unstable_create_topic_facet_request: &models::UnstableCreateTopicFacetRequest,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::UnstableTopicFacetDetail, Error<UnstableTopicsCreateFacetError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_unstable_create_topic_facet_request = unstable_create_topic_facet_request;
+
+    let uri_str = format!(
+        "{}/api/public/unstable/topic-facets",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref auth_conf) = configuration.basic_auth {
+        req_builder = req_builder.basic_auth(
+            &auth_conf.0,
+            auth_conf
+                .1
+                .as_ref()
+                .map(timvw_rust_runtime::ExposeSecret::expose_secret),
+        );
+    };
+    req_builder = req_builder.json(p_body_unstable_create_topic_facet_request);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableTopicFacetDetail`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableTopicFacetDetail`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UnstableTopicsCreateFacetError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateFacetError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateFacetError::Status401),
+            403 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateFacetError::Status403),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateFacetError::Status404),
+            405 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateFacetError::Status405),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateFacetError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateFacetError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateFacetError::Status500),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateFacetError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+/// Unstable: Topics is in public beta. The shape may change without notice.  Create a live map for future traces without backfilling, or a one-off snapshot over a fixed window. Live maps follow the latest facet versions; snapshots pin saved versions and reuse summaries by default. Processing traces and naming topics may incur model charges. Requires Topics setup. Do not mix live and snapshot fields. Requires `topics:read` and `topics:CUD`. A project-wide pause allows snapshots without resuming automatic intake. A provider block rejects snapshots with 409 `conflict`.
+#[bon::builder]
+pub async fn unstable_topics_create_map(
+    configuration: &configuration::Configuration,
+    unstable_create_topic_map_request: &models::UnstableCreateTopicMapRequest,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::UnstableTopicMapDetail, Error<UnstableTopicsCreateMapError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_unstable_create_topic_map_request = unstable_create_topic_map_request;
+
+    let uri_str = format!("{}/api/public/unstable/topic-maps", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref auth_conf) = configuration.basic_auth {
+        req_builder = req_builder.basic_auth(
+            &auth_conf.0,
+            auth_conf
+                .1
+                .as_ref()
+                .map(timvw_rust_runtime::ExposeSecret::expose_secret),
+        );
+    };
+    req_builder = req_builder.json(p_body_unstable_create_topic_map_request);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableTopicMapDetail`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableTopicMapDetail`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UnstableTopicsCreateMapError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateMapError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateMapError::Status401),
+            403 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateMapError::Status403),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateMapError::Status404),
+            405 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateMapError::Status405),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateMapError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateMapError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateMapError::Status500),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsCreateMapError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+/// Unstable: Topics is in public beta. The shape may change without notice.  Delete a live map or snapshot and its runs. Shared summaries, source traces and past charges are unaffected. Returns 409 if the map is busy, the snapshot queue state cannot be verified, or `ifRevision` is stale. Requires `topics:read` and `topics:CUD`.
+#[bon::builder]
+pub async fn unstable_topics_delete_map(
+    configuration: &configuration::Configuration,
+    map_id: &str,
+    unstable_delete_topic_map_request: &models::UnstableDeleteTopicMapRequest,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::UnstableDeleteTopicMapResponse, Error<UnstableTopicsDeleteMapError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_map_id = map_id;
+    let p_body_unstable_delete_topic_map_request = unstable_delete_topic_map_request;
+
+    let uri_str = format!(
+        "{}/api/public/unstable/topic-maps/{mapId}",
+        configuration.base_path,
+        mapId = crate::apis::urlencode(p_path_map_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref auth_conf) = configuration.basic_auth {
+        req_builder = req_builder.basic_auth(
+            &auth_conf.0,
+            auth_conf
+                .1
+                .as_ref()
+                .map(timvw_rust_runtime::ExposeSecret::expose_secret),
+        );
+    };
+    req_builder = req_builder.json(p_body_unstable_delete_topic_map_request);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableDeleteTopicMapResponse`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableDeleteTopicMapResponse`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UnstableTopicsDeleteMapError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsDeleteMapError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsDeleteMapError::Status401),
+            403 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsDeleteMapError::Status403),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsDeleteMapError::Status404),
+            405 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsDeleteMapError::Status405),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsDeleteMapError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsDeleteMapError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsDeleteMapError::Status500),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsDeleteMapError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
 }
 
 /// Unstable: Topics is in public beta. The shape may change without notice.  Get one topic by its stable id. Retired topics are not found. When no map filter is passed, searches live maps first and falls back to snapshots.
@@ -247,13 +649,13 @@ pub async fn unstable_topics_get(
     }
 }
 
-/// Unstable: Topics is in public beta. The shape may change without notice.  Get one Topics facet by id, including inactive facets.
+/// Unstable: Topics is in public beta. The shape may change without notice.  Get one Topics facet by id, including inactive facets. Check `liveMapIds` before editing and pass `revision` as `ifRevision` to update it. Requires `topics:read` in the selected project.
 #[bon::builder]
 pub async fn unstable_topics_get_facet(
     configuration: &configuration::Configuration,
     facet_id: &str,
     options: Option<&timvw_rust_runtime::RequestOptions>,
-) -> Result<models::UnstableTopicFacet, Error<UnstableTopicsGetFacetError>> {
+) -> Result<models::UnstableTopicFacetDetail, Error<UnstableTopicsGetFacetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_facet_id = facet_id;
 
@@ -299,8 +701,8 @@ pub async fn unstable_topics_get_facet(
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableTopicFacet`"))),
-            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableTopicFacet`")))),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableTopicFacetDetail`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableTopicFacetDetail`")))),
         }
     } else {
         let headers = resp.headers().clone();
@@ -343,15 +745,17 @@ pub async fn unstable_topics_get_facet(
     }
 }
 
-/// Unstable: Topics is in public beta. The shape may change without notice.  Get one topic map by id (`live_<id>` for a live map or `snapshot_<id>` for a snapshot).
+/// Unstable: Topics is in public beta. The shape may change without notice.  Get one topic map by id (`live_<id>` for a live map or `snapshot_<id>` for a snapshot). Use its `revision` for edits or deletion. Live maps also report manual refresh availability. Poll snapshot detail for the latest status, including interrupted jobs reported as `failed`. Requires `topics:read` in the selected project.
 #[bon::builder]
 pub async fn unstable_topics_get_map(
     configuration: &configuration::Configuration,
     map_id: &str,
+    refresh_request_id: Option<&str>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
-) -> Result<models::UnstableTopicMap, Error<UnstableTopicsGetMapError>> {
+) -> Result<models::UnstableTopicMapDetail, Error<UnstableTopicsGetMapError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_map_id = map_id;
+    let p_query_refresh_request_id = refresh_request_id;
 
     let uri_str = format!(
         "{}/api/public/unstable/topic-maps/{mapId}",
@@ -362,6 +766,9 @@ pub async fn unstable_topics_get_map(
         .client
         .request(timvw_rust_runtime::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_refresh_request_id {
+        req_builder = req_builder.query(&[("refreshRequestId", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder =
             req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
@@ -395,8 +802,8 @@ pub async fn unstable_topics_get_map(
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableTopicMap`"))),
-            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableTopicMap`")))),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableTopicMapDetail`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableTopicMapDetail`")))),
         }
     } else {
         let headers = resp.headers().clone();
@@ -1163,6 +1570,411 @@ pub async fn unstable_topics_list_summaries(
             serde_json::from_str(&content)
                 .ok()
                 .map(UnstableTopicsListSummariesError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+/// Unstable: Topics is in public beta. The shape may change without notice.  Estimate matching and sampled trace counts without saving a map or calling a model. Set `sampleLimit` to return real sampled trace references. Supply saved facet versions to estimate how many sampled traces already have a reusable summary. Totals and coverage are estimates. A preview does not reserve traces or change which traces a map processes. If the query exceeds resource limits, narrow the time window or add filters and retry. Requires `topics:read`, `traces:read` and a configured Topics project.
+#[bon::builder]
+pub async fn unstable_topics_preview_map(
+    configuration: &configuration::Configuration,
+    unstable_preview_topic_map_request: &models::UnstablePreviewTopicMapRequest,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::UnstablePreviewTopicMapResponse, Error<UnstableTopicsPreviewMapError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_unstable_preview_topic_map_request = unstable_preview_topic_map_request;
+
+    let uri_str = format!(
+        "{}/api/public/unstable/topic-map-previews",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref auth_conf) = configuration.basic_auth {
+        req_builder = req_builder.basic_auth(
+            &auth_conf.0,
+            auth_conf
+                .1
+                .as_ref()
+                .map(timvw_rust_runtime::ExposeSecret::expose_secret),
+        );
+    };
+    req_builder = req_builder.json(p_body_unstable_preview_topic_map_request);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstablePreviewTopicMapResponse`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstablePreviewTopicMapResponse`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UnstableTopicsPreviewMapError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsPreviewMapError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsPreviewMapError::Status401),
+            403 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsPreviewMapError::Status403),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsPreviewMapError::Status404),
+            405 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsPreviewMapError::Status405),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsPreviewMapError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsPreviewMapError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsPreviewMapError::Status500),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsPreviewMapError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+/// Unstable: Topics is in public beta. The shape may change without notice.  Start a new clustering run for each facet of a live map using existing summaries and embeddings. Naming topics may incur model charges. A 202 response means accepted, not published. Poll the map for serving run ids. Returns 409 if busy or 429 during the 15-minute refresh cooldown. Requires `topics:read` and `topics:CUD`. An enabled map may be refreshed while project-wide processing is paused, unless the provider is blocked.
+#[bon::builder]
+pub async fn unstable_topics_refresh_map(
+    configuration: &configuration::Configuration,
+    map_id: &str,
+    unstable_refresh_topic_map_request: &models::UnstableRefreshTopicMapRequest,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::UnstableRefreshTopicMapResponse, Error<UnstableTopicsRefreshMapError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_map_id = map_id;
+    let p_body_unstable_refresh_topic_map_request = unstable_refresh_topic_map_request;
+
+    let uri_str = format!(
+        "{}/api/public/unstable/topic-maps/{mapId}/refresh",
+        configuration.base_path,
+        mapId = crate::apis::urlencode(p_path_map_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref auth_conf) = configuration.basic_auth {
+        req_builder = req_builder.basic_auth(
+            &auth_conf.0,
+            auth_conf
+                .1
+                .as_ref()
+                .map(timvw_rust_runtime::ExposeSecret::expose_secret),
+        );
+    };
+    req_builder = req_builder.json(p_body_unstable_refresh_topic_map_request);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableRefreshTopicMapResponse`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableRefreshTopicMapResponse`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UnstableTopicsRefreshMapError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsRefreshMapError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsRefreshMapError::Status401),
+            403 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsRefreshMapError::Status403),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsRefreshMapError::Status404),
+            405 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsRefreshMapError::Status405),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsRefreshMapError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsRefreshMapError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsRefreshMapError::Status500),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsRefreshMapError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+/// Unstable: Topics is in public beta. The shape may change without notice.  Change a facet's prompt, label definition or output configuration. Prompt and label changes create a new version for future traces on every connected live map, without backfill. Snapshots keep their pinned versions. Clustering and display settings do not create a version. Built-in definitions cannot be edited. A stale `ifRevision` returns 409. Requires `topics:read` and `topics:CUD` in a configured Topics project.
+#[bon::builder]
+pub async fn unstable_topics_update_facet(
+    configuration: &configuration::Configuration,
+    facet_id: &str,
+    unstable_update_topic_facet_request: &models::UnstableUpdateTopicFacetRequest,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::UnstableTopicFacetDetail, Error<UnstableTopicsUpdateFacetError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_facet_id = facet_id;
+    let p_body_unstable_update_topic_facet_request = unstable_update_topic_facet_request;
+
+    let uri_str = format!(
+        "{}/api/public/unstable/topic-facets/{facetId}",
+        configuration.base_path,
+        facetId = crate::apis::urlencode(p_path_facet_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::PATCH, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref auth_conf) = configuration.basic_auth {
+        req_builder = req_builder.basic_auth(
+            &auth_conf.0,
+            auth_conf
+                .1
+                .as_ref()
+                .map(timvw_rust_runtime::ExposeSecret::expose_secret),
+        );
+    };
+    req_builder = req_builder.json(p_body_unstable_update_topic_facet_request);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableTopicFacetDetail`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableTopicFacetDetail`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UnstableTopicsUpdateFacetError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateFacetError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateFacetError::Status401),
+            403 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateFacetError::Status403),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateFacetError::Status404),
+            405 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateFacetError::Status405),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateFacetError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateFacetError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateFacetError::Status500),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateFacetError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+/// Unstable: Topics is in public beta. The shape may change without notice.  Update a live map. Omitted fields stay unchanged; supplied lists replace the entire list. Disabling the map retains its results. A stale `ifRevision` returns 409. Snapshots cannot be edited. Requires `topics:read` and `topics:CUD`.
+#[bon::builder]
+pub async fn unstable_topics_update_map(
+    configuration: &configuration::Configuration,
+    map_id: &str,
+    unstable_update_topic_map_request: &models::UnstableUpdateTopicMapRequest,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::UnstableTopicMapDetail, Error<UnstableTopicsUpdateMapError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_map_id = map_id;
+    let p_body_unstable_update_topic_map_request = unstable_update_topic_map_request;
+
+    let uri_str = format!(
+        "{}/api/public/unstable/topic-maps/{mapId}",
+        configuration.base_path,
+        mapId = crate::apis::urlencode(p_path_map_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::PATCH, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref auth_conf) = configuration.basic_auth {
+        req_builder = req_builder.basic_auth(
+            &auth_conf.0,
+            auth_conf
+                .1
+                .as_ref()
+                .map(timvw_rust_runtime::ExposeSecret::expose_secret),
+        );
+    };
+    req_builder = req_builder.json(p_body_unstable_update_topic_map_request);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UnstableTopicMapDetail`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UnstableTopicMapDetail`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UnstableTopicsUpdateMapError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateMapError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateMapError::Status401),
+            403 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateMapError::Status403),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateMapError::Status404),
+            405 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateMapError::Status405),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateMapError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateMapError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateMapError::Status500),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UnstableTopicsUpdateMapError::UnknownValue)
         });
         Err(Error::ResponseError(Box::new(ResponseContent {
             status,

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **note** | Option<**String**> | Deprecated alias for name. Contains the same value as name. | [optional]
 **public_key** | **String** |  | 
 **display_secret_key** | **String** |  | 
+**role** | Option<**String**> | Permission set assigned to the API key, such as APPLICATION or LEGACY_PROJECT_API_KEY. Null if the key does not have exactly one permission set. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
