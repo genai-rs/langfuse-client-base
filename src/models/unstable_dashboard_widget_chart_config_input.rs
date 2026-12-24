@@ -47,6 +47,8 @@ pub struct UnstableDashboardWidgetChartConfigInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub thresholds: Option<Option<Vec<models::UnstableDashboardWidgetChartThreshold>>>,
+    #[serde(rename = "yScale", skip_serializing_if = "Option::is_none")]
+    pub y_scale: Option<models::UnstableDashboardWidgetYScale>,
 }
 
 impl UnstableDashboardWidgetChartConfigInput {
@@ -59,6 +61,7 @@ impl UnstableDashboardWidgetChartConfigInput {
             bins: None,
             default_sort: None,
             thresholds: None,
+            y_scale: None,
         }
     }
 }
