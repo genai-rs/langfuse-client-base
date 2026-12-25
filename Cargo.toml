@@ -62,5 +62,5 @@ cargo = "allow"
 # from; written by scripts/langfuse_version.py and added to release versions
 # as build metadata (+langfuse.<version>.<spec-date>).
 [package.metadata.langfuse]
-version = "4.101.0"
-spec-date = "20261219"
+version = "4.105.0"
+spec-date = "20261225"
