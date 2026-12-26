@@ -12,7 +12,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// UnstableDashboardWidgetChartConfig : Chart-specific widget configuration.  `type` must match the top-level `chartType`. `row_limit` applies to total-value charts and pivot tables. `bins` applies to histograms. `defaultSort` applies to pivot tables. `thresholds` applies to number tiles. Each entry is a chart threshold: a raw metric value, an operator, a Tailwind palette colour, and an optional label. A strict operator leaves an equal value in the less severe band. Missing measurements stay neutral.
+/// UnstableDashboardWidgetChartConfig : Chart-specific widget configuration.  `type` must match the top-level `chartType`. `row_limit` applies to total-value charts and pivot tables. `bins` applies to histograms. `defaultSort` applies to pivot tables. `thresholds` applies to number tiles. Each entry is a chart threshold: a raw metric value, an operator, a Tailwind palette colour, and an optional label. A strict operator leaves an equal value in the less severe band. Missing measurements stay neutral. `yScale` applies to line, area, and vertical bar charts. Absent means linear. Log draws a symmetric log axis so wide ranges stay readable.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 pub struct UnstableDashboardWidgetChartConfig {
     #[serde(rename = "type")]
@@ -47,10 +47,12 @@ pub struct UnstableDashboardWidgetChartConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub thresholds: Option<Option<Vec<models::UnstableDashboardWidgetChartThreshold>>>,
+    #[serde(rename = "yScale", skip_serializing_if = "Option::is_none")]
+    pub y_scale: Option<models::UnstableDashboardWidgetYScale>,
 }
 
 impl UnstableDashboardWidgetChartConfig {
-    /// Chart-specific widget configuration.  `type` must match the top-level `chartType`. `row_limit` applies to total-value charts and pivot tables. `bins` applies to histograms. `defaultSort` applies to pivot tables. `thresholds` applies to number tiles. Each entry is a chart threshold: a raw metric value, an operator, a Tailwind palette colour, and an optional label. A strict operator leaves an equal value in the less severe band. Missing measurements stay neutral.
+    /// Chart-specific widget configuration.  `type` must match the top-level `chartType`. `row_limit` applies to total-value charts and pivot tables. `bins` applies to histograms. `defaultSort` applies to pivot tables. `thresholds` applies to number tiles. Each entry is a chart threshold: a raw metric value, an operator, a Tailwind palette colour, and an optional label. A strict operator leaves an equal value in the less severe band. Missing measurements stay neutral. `yScale` applies to line, area, and vertical bar charts. Absent means linear. Log draws a symmetric log axis so wide ranges stay readable.
     pub fn new(
         r#type: models::UnstableDashboardWidgetChartType,
     ) -> UnstableDashboardWidgetChartConfig {
@@ -61,6 +63,7 @@ impl UnstableDashboardWidgetChartConfig {
             bins: None,
             default_sort: None,
             thresholds: None,
+            y_scale: None,
         }
     }
 }
