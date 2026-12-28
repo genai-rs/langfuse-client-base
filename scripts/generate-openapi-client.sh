@@ -16,7 +16,7 @@ COMPATIBILITY_FILE="$SCRIPT_DIR/legacy_v3_compatibility.json"
 # Environment variables
 UPDATE_SPEC="${UPDATE_SPEC:-false}"
 # Keep in sync with openapitools.json. You can override via env.
-OPENAPI_GENERATOR_VERSION="${OPENAPI_GENERATOR_VERSION:-7.27.0}"
+OPENAPI_GENERATOR_VERSION="${OPENAPI_GENERATOR_VERSION:-7.29.0}"
 # Custom generator (timvw-rust, an openapi-generator plugin with its own Rust layer and templates; see
 # https://github.com/timvw/openapi-generator-timvw-rust). Every Rust-specific
 # fix lives in the generator: this script only prepares the spec and formats
