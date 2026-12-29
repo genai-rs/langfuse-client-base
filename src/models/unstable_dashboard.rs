@@ -29,6 +29,9 @@ pub struct UnstableDashboard {
     /// Dashboard-level filters applied to all widgets on the dashboard.
     #[serde(rename = "filters")]
     pub filters: Vec<models::UnstableDashboardWidgetFilter>,
+    /// The time range the dashboard opens on when its URL has no `dateRange`. `null` when the dashboard has no saved range.
+    #[serde(rename = "defaultDateRange", default)]
+    pub default_date_range: Option<String>,
 }
 
 impl UnstableDashboard {
@@ -40,6 +43,7 @@ impl UnstableDashboard {
         description: String,
         definition: models::UnstableDashboardDefinition,
         filters: Vec<models::UnstableDashboardWidgetFilter>,
+        default_date_range: Option<String>,
     ) -> UnstableDashboard {
         UnstableDashboard {
             id,
@@ -49,6 +53,7 @@ impl UnstableDashboard {
             description,
             definition,
             filters,
+            default_date_range,
         }
     }
 }

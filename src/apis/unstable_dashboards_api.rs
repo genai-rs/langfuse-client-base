@@ -717,7 +717,7 @@ pub async fn unstable_dashboards_list(
     }
 }
 
-/// Update a dashboard's name, description, definition, or filters.
+/// Update a dashboard's name, description, definition, filters, or default time range.
 #[bon::builder]
 pub async fn unstable_dashboards_update(
     configuration: &configuration::Configuration,
