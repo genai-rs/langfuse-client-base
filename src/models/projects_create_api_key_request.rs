@@ -38,7 +38,7 @@ pub struct ProjectsCreateApiKeyRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub expires_at: Option<Option<jiff::Timestamp>>,
-    /// Optional permission set for the API key, one of ADMIN, MEMBER, VIEWER, APPLICATION, or SCORES_INGEST. Rejected unless role selection is enabled on the deployment. Omit or set to null for the default project API key permissions (LEGACY_PROJECT_API_KEY).
+    /// Optional permission set for the API key, one of ADMIN, MEMBER, VIEWER, APPLICATION, or SCORES_INGEST. Omit or set to null for the default project API key permissions (LEGACY_PROJECT_API_KEY).
     #[serde(
         rename = "role",
         default,

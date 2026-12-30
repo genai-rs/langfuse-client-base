@@ -37,6 +37,14 @@ pub struct UnstableUpdateDashboardRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub filters: Option<Option<Vec<models::UnstableDashboardWidgetFilter>>>,
+    /// The time range the dashboard opens on when its URL has no `dateRange`: a rolling preset (`5m`, `30m`, `1h`, `3h`, `1d`, `7d`, `30d`, `90d`, `1y`) or a fixed `<fromMs>-<toMs>` in Unix milliseconds. Omit to keep the saved range; `null` removes it.
+    #[serde(
+        rename = "defaultDateRange",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_date_range: Option<Option<String>>,
 }
 
 impl UnstableUpdateDashboardRequest {
@@ -46,6 +54,7 @@ impl UnstableUpdateDashboardRequest {
             description: None,
             definition: None,
             filters: None,
+            default_date_range: None,
         }
     }
 }
