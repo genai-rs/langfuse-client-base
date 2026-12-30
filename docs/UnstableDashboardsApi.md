@@ -227,7 +227,7 @@ unstable_dashboards_list().configuration(&configuration).options(&options).call(
 > models::UnstableDashboard unstable_dashboards_update(dashboard_id, unstable_update_dashboard_request, options)
 
 
-Update a dashboard's name, description, definition, or filters.
+Update a dashboard's name, description, definition, filters, or default time range.
 
 ### Parameters
 

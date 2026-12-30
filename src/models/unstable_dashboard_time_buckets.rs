@@ -17,6 +17,14 @@ pub enum UnstableDashboardTimeBuckets {
     Auto,
     #[serde(rename = "dashboard")]
     Dashboard,
+    #[serde(rename = "hour")]
+    Hour,
+    #[serde(rename = "day")]
+    Day,
+    #[serde(rename = "week")]
+    Week,
+    #[serde(rename = "month")]
+    Month,
 
     /// A value this client does not know. It is not kept: this serializes as `"unknown"`, which the API does not list.
     #[serde(rename = "unknown", other)]
@@ -28,6 +36,10 @@ impl std::fmt::Display for UnstableDashboardTimeBuckets {
         match self {
             Self::Auto => write!(f, "auto"),
             Self::Dashboard => write!(f, "dashboard"),
+            Self::Hour => write!(f, "hour"),
+            Self::Day => write!(f, "day"),
+            Self::Week => write!(f, "week"),
+            Self::Month => write!(f, "month"),
             Self::Unknown => write!(f, "unknown"),
         }
     }
@@ -49,6 +61,10 @@ impl ::std::str::FromStr for UnstableDashboardTimeBuckets {
         match value {
             "auto" => Ok(Self::Auto),
             "dashboard" => Ok(Self::Dashboard),
+            "hour" => Ok(Self::Hour),
+            "day" => Ok(Self::Day),
+            "week" => Ok(Self::Week),
+            "month" => Ok(Self::Month),
             _ => Err(crate::models::ParseEnumError::new(
                 "UnstableDashboardTimeBuckets",
                 value,
