@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.29.0+langfuse.4.101.0.20261219](https://github.com/genai-rs/langfuse-client-base/compare/v0.28.0+langfuse.4.101.0.20261219...v0.29.0+langfuse.4.101.0.20261219) - 2026-12-31
+
+### Added
+
+- [**breaking**] update generated client
+
+### Other
+
+- *(deps)* Update rust minor updates
+- *(deps)* Update rust patch updates
+- *(deps)* Update Rust crate timvw-rust-runtime to ^0.4.2
+
 ## [0.28.0+langfuse.4.101.0.20261219](https://github.com/genai-rs/langfuse-client-base/compare/v0.27.0+langfuse.4.94.0.20261208...v0.28.0+langfuse.4.101.0.20261219) - 2026-12-19
 
 ### Added
