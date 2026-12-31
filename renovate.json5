@@ -18,21 +18,9 @@
     'docs/**',
   ],
   customManagers: [
-    {
-      customType: 'regex',
-      description: 'Update OpenAPI Generator Docker tag',
-      managerFilePatterns: [
-        '/^scripts/generate-openapi-client\\.sh$/',
-        '/^openapitools\\.json$/',
-      ],
-      matchStrings: [
-        'OPENAPI_GENERATOR_VERSION="\\${OPENAPI_GENERATOR_VERSION:-(?<currentValue>[\\d\\.]+)}"',
-        '"version":\\s*"(?<currentValue>[\\d\\.]+)"',
-      ],
-      datasourceTemplate: 'docker',
-      depNameTemplate: 'openapitools/openapi-generator-cli',
-      versioningTemplate: 'docker',
-    },
+    // OPENAPI_GENERATOR_VERSION and openapitools.json are not updated here: the
+    // timvw-rust images exist only for the openapi-generator versions that
+    // project builds, so the version is bumped by hand once there is an image.
     {
       customType: 'regex',
       description: 'Update the timvw-rust generator version',
@@ -42,7 +30,8 @@
       matchStrings: [
         'TIMVW_RUST_VERSION="\\${TIMVW_RUST_VERSION:-(?<currentValue>[\\d\\.]+)}"',
       ],
-      datasourceTemplate: 'github-releases',
+      // Generator versions are v* tags; the GitHub releases are only the runtime's.
+      datasourceTemplate: 'github-tags',
       depNameTemplate: 'timvw/openapi-generator-timvw-rust',
       extractVersionTemplate: '^v(?<version>.*)$',
     },
@@ -60,31 +49,6 @@
         'core',
       ],
       automerge: true,
-    },
-    {
-      description: 'OpenAPI Generator updates - manual review',
-      matchPackageNames: [
-        'openapitools/openapi-generator-cli',
-      ],
-      labels: [
-        'dependencies',
-        'openapi-generator',
-      ],
-      automerge: false,
-      assignees: [
-        'timvw',
-      ],
-      schedule: [
-        'after 2am and before 6am on monday',
-      ],
-      prBodyNotes: [
-        '⚠️ **OpenAPI Generator Update**',
-        'This updates the OpenAPI Generator version used to generate the client code.',
-        'After merging, you may need to regenerate the client with:',
-        '```bash',
-        './scripts/generate-openapi-client.sh',
-        '```',
-      ],
     },
   ],
 }
