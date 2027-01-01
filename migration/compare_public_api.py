@@ -127,7 +127,8 @@ def derive_attributes(root):
     out = {}
     for rel, path in files(root).items():
         text = path.read_text()
-        for match in re.finditer(r"#\[derive\(([^)]*)\)\]\s*pub\s+(?:struct|enum)\s+(\w+)", text, re.S):
+        # Other attributes, such as #[builder(...)] or #[serde(...)], can stand between the derive and the type.
+        for match in re.finditer(r"#\[derive\(([^)]*)\)\]\s*(?:#\[[^\]]*\]\s*)*pub\s+(?:struct|enum)\s+(\w+)", text, re.S):
             derives = sorted(x.strip() for x in match.group(1).split(",") if x.strip())
             out[(rel, match.group(2))] = derives
     return out
