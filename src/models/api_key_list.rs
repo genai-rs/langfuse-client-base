@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// ApiKeyList : List of API keys for a project
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = api_key_list_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ApiKeyList {
     #[serde(rename = "apiKeys")]
     pub api_keys: Vec<models::ApiKeySummary>,
@@ -23,6 +24,17 @@ impl ApiKeyList {
     /// List of API keys for a project
     pub fn new(api_keys: Vec<models::ApiKeySummary>) -> ApiKeyList {
         ApiKeyList { api_keys }
+    }
+}
+
+impl<S: api_key_list_builder::State> ApiKeyListBuilder<S>
+where
+    S::ApiKeys: api_key_list_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ApiKeyList {
+        self.build_internal()
     }
 }
 

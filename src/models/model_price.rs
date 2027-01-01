@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = model_price_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ModelPrice {
     #[serde(rename = "price")]
     pub price: f64,
@@ -20,6 +21,17 @@ pub struct ModelPrice {
 impl ModelPrice {
     pub fn new(price: f64) -> ModelPrice {
         ModelPrice { price }
+    }
+}
+
+impl<S: model_price_builder::State> ModelPriceBuilder<S>
+where
+    S::Price: model_price_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ModelPrice {
+        self.build_internal()
     }
 }
 

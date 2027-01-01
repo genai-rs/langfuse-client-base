@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = prompt_version_update_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PromptVersionUpdateRequest {
     /// New labels for the prompt version. Labels are unique across versions. The \"latest\" label is reserved and managed by Langfuse. A version can have at most 4000 labels.
     #[serde(
@@ -37,6 +38,14 @@ impl PromptVersionUpdateRequest {
             new_labels: None,
             remove_labels: None,
         }
+    }
+}
+
+impl<S: prompt_version_update_request_builder::State> PromptVersionUpdateRequestBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PromptVersionUpdateRequest {
+        self.build_internal()
     }
 }
 

@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// PricingTierInput : Input schema for creating a pricing tier. The tier ID will be automatically generated server-side.  When creating a model with pricing tiers: - Exactly one tier must have isDefault=true (the fallback tier) - The default tier must have priority=0 and conditions=[] - All tier names and priorities must be unique within the model - Each tier must define at least one price  See PricingTier for detailed information about how tiers work and why they're useful.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = pricing_tier_input_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PricingTierInput {
     /// Name of the pricing tier for display and identification purposes.  Must be unique within the model. Common patterns: \"Standard\", \"High Volume Tier\", \"Extended Context\"
     #[serde(rename = "name")]
@@ -52,6 +53,20 @@ impl PricingTierInput {
             conditions,
             prices,
         }
+    }
+}
+
+impl<S: pricing_tier_input_builder::State> PricingTierInputBuilder<S>
+where
+    S::Name: pricing_tier_input_builder::IsSet,
+    S::Priority: pricing_tier_input_builder::IsSet,
+    S::Conditions: pricing_tier_input_builder::IsSet,
+    S::Prices: pricing_tier_input_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PricingTierInput {
+        self.build_internal()
     }
 }
 

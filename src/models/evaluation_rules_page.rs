@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluation_rules_page_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluationRulesPage {
     /// Evaluation rules for this page.
     #[serde(rename = "data")]
@@ -24,6 +25,18 @@ pub struct EvaluationRulesPage {
 impl EvaluationRulesPage {
     pub fn new(data: Vec<models::EvaluationRule>, meta: models::CursorMeta) -> EvaluationRulesPage {
         EvaluationRulesPage { data, meta }
+    }
+}
+
+impl<S: evaluation_rules_page_builder::State> EvaluationRulesPageBuilder<S>
+where
+    S::Data: evaluation_rules_page_builder::IsSet,
+    S::Meta: evaluation_rules_page_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluationRulesPage {
+        self.build_internal()
     }
 }
 

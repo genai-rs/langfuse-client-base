@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_result_list_meta_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicResultListMeta {
     /// Pass as `cursor` to fetch the next page. Null on the last page.
     #[serde(
@@ -37,6 +38,14 @@ impl UnstableTopicResultListMeta {
             cursor: None,
             comment: None,
         }
+    }
+}
+
+impl<S: unstable_topic_result_list_meta_builder::State> UnstableTopicResultListMetaBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicResultListMeta {
+        self.build_internal()
     }
 }
 

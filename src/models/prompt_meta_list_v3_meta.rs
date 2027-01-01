@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = prompt_meta_list_v3_meta_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PromptMetaListV3Meta {
     /// Opaque cursor for the next page. Omitted when there is no next page.
     #[serde(
@@ -31,6 +32,17 @@ impl PromptMetaListV3Meta {
             cursor: None,
             limit,
         }
+    }
+}
+
+impl<S: prompt_meta_list_v3_meta_builder::State> PromptMetaListV3MetaBuilder<S>
+where
+    S::Limit: prompt_meta_list_v3_meta_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PromptMetaListV3Meta {
+        self.build_internal()
     }
 }
 

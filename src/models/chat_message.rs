@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = chat_message_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ChatMessage {
     #[serde(rename = "role")]
     pub role: String,
@@ -29,6 +30,18 @@ impl ChatMessage {
             content,
             r#type: None,
         }
+    }
+}
+
+impl<S: chat_message_builder::State> ChatMessageBuilder<S>
+where
+    S::Role: chat_message_builder::IsSet,
+    S::Content: chat_message_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ChatMessage {
+        self.build_internal()
     }
 }
 

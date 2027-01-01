@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = service_provider_config_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ServiceProviderConfig {
     #[serde(rename = "schemas")]
     pub schemas: Vec<String>,
@@ -61,6 +62,26 @@ impl ServiceProviderConfig {
             authentication_schemes,
             meta,
         }
+    }
+}
+
+impl<S: service_provider_config_builder::State> ServiceProviderConfigBuilder<S>
+where
+    S::Schemas: service_provider_config_builder::IsSet,
+    S::DocumentationUri: service_provider_config_builder::IsSet,
+    S::Patch: service_provider_config_builder::IsSet,
+    S::Bulk: service_provider_config_builder::IsSet,
+    S::Filter: service_provider_config_builder::IsSet,
+    S::ChangePassword: service_provider_config_builder::IsSet,
+    S::Sort: service_provider_config_builder::IsSet,
+    S::Etag: service_provider_config_builder::IsSet,
+    S::AuthenticationSchemes: service_provider_config_builder::IsSet,
+    S::Meta: service_provider_config_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ServiceProviderConfig {
+        self.build_internal()
     }
 }
 

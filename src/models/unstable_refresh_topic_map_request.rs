@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_refresh_topic_map_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableRefreshTopicMapRequest {
     /// Use 1–128 letters (A–Z, a–z), digits, underscores or hyphens. Reuse this id with the same payload, project, API key and operation within 24 hours to replay a request. A different payload returns 409.
     #[serde(rename = "requestId")]
@@ -21,6 +22,17 @@ pub struct UnstableRefreshTopicMapRequest {
 impl UnstableRefreshTopicMapRequest {
     pub fn new(request_id: String) -> UnstableRefreshTopicMapRequest {
         UnstableRefreshTopicMapRequest { request_id }
+    }
+}
+
+impl<S: unstable_refresh_topic_map_request_builder::State> UnstableRefreshTopicMapRequestBuilder<S>
+where
+    S::RequestId: unstable_refresh_topic_map_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableRefreshTopicMapRequest {
+        self.build_internal()
     }
 }
 

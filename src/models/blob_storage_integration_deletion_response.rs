@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = blob_storage_integration_deletion_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BlobStorageIntegrationDeletionResponse {
     #[serde(rename = "message")]
     pub message: String,
@@ -20,6 +21,18 @@ pub struct BlobStorageIntegrationDeletionResponse {
 impl BlobStorageIntegrationDeletionResponse {
     pub fn new(message: String) -> BlobStorageIntegrationDeletionResponse {
         BlobStorageIntegrationDeletionResponse { message }
+    }
+}
+
+impl<S: blob_storage_integration_deletion_response_builder::State>
+    BlobStorageIntegrationDeletionResponseBuilder<S>
+where
+    S::Message: blob_storage_integration_deletion_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> BlobStorageIntegrationDeletionResponse {
+        self.build_internal()
     }
 }
 

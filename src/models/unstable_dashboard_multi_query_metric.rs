@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_multi_query_metric_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardMultiQueryMetric {
     /// At most 64 characters, starting with a letter and containing only letters, digits and underscores.
     #[serde(rename = "id")]
@@ -42,6 +43,20 @@ impl UnstableDashboardMultiQueryMetric {
             measure,
             aggregation,
         }
+    }
+}
+
+impl<S: unstable_dashboard_multi_query_metric_builder::State>
+    UnstableDashboardMultiQueryMetricBuilder<S>
+where
+    S::Id: unstable_dashboard_multi_query_metric_builder::IsSet,
+    S::Measure: unstable_dashboard_multi_query_metric_builder::IsSet,
+    S::Aggregation: unstable_dashboard_multi_query_metric_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardMultiQueryMetric {
+        self.build_internal()
     }
 }
 

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = delete_skill_version_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DeleteSkillVersionResponse {
     #[serde(rename = "deleted")]
     pub deleted: bool,
@@ -20,6 +21,17 @@ pub struct DeleteSkillVersionResponse {
 impl DeleteSkillVersionResponse {
     pub fn new(deleted: bool) -> DeleteSkillVersionResponse {
         DeleteSkillVersionResponse { deleted }
+    }
+}
+
+impl<S: delete_skill_version_response_builder::State> DeleteSkillVersionResponseBuilder<S>
+where
+    S::Deleted: delete_skill_version_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DeleteSkillVersionResponse {
+        self.build_internal()
     }
 }
 

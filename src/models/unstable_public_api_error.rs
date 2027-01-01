@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstablePublicApiError : Standard error envelope for unstable public API endpoints.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_public_api_error_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstablePublicApiError {
     /// Human-readable description of the failure.
     #[serde(rename = "message")]
@@ -35,6 +36,18 @@ impl UnstablePublicApiError {
             code,
             details: None,
         }
+    }
+}
+
+impl<S: unstable_public_api_error_builder::State> UnstablePublicApiErrorBuilder<S>
+where
+    S::Message: unstable_public_api_error_builder::IsSet,
+    S::Code: unstable_public_api_error_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstablePublicApiError {
+        self.build_internal()
     }
 }
 

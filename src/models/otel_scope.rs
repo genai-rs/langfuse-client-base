@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// OtelScope : Instrumentation scope information
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = otel_scope_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OtelScope {
     /// Instrumentation scope name
     #[serde(
@@ -49,6 +50,14 @@ impl OtelScope {
             version: None,
             attributes: None,
         }
+    }
+}
+
+impl<S: otel_scope_builder::State> OtelScopeBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OtelScope {
+        self.build_internal()
     }
 }
 

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = filter_config_builder, finish_fn(vis = "", name = build_internal))]
 pub struct FilterConfig {
     #[serde(rename = "supported")]
     pub supported: bool,
@@ -25,6 +26,18 @@ impl FilterConfig {
             supported,
             max_results,
         }
+    }
+}
+
+impl<S: filter_config_builder::State> FilterConfigBuilder<S>
+where
+    S::Supported: filter_config_builder::IsSet,
+    S::MaxResults: filter_config_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> FilterConfig {
+        self.build_internal()
     }
 }
 

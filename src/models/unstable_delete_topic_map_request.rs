@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_delete_topic_map_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDeleteTopicMapRequest {
     #[serde(rename = "ifRevision")]
     pub if_revision: String,
@@ -26,6 +27,18 @@ impl UnstableDeleteTopicMapRequest {
             if_revision,
             confirm,
         }
+    }
+}
+
+impl<S: unstable_delete_topic_map_request_builder::State> UnstableDeleteTopicMapRequestBuilder<S>
+where
+    S::IfRevision: unstable_delete_topic_map_request_builder::IsSet,
+    S::Confirm: unstable_delete_topic_map_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDeleteTopicMapRequest {
+        self.build_internal()
     }
 }
 

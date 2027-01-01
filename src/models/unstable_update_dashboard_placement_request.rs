@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_update_dashboard_placement_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableUpdateDashboardPlacementRequest {
     /// Grid column (12-column grid).
     #[serde(
@@ -55,6 +56,16 @@ impl UnstableUpdateDashboardPlacementRequest {
             width: None,
             height: None,
         }
+    }
+}
+
+impl<S: unstable_update_dashboard_placement_request_builder::State>
+    UnstableUpdateDashboardPlacementRequestBuilder<S>
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableUpdateDashboardPlacementRequest {
+        self.build_internal()
     }
 }
 

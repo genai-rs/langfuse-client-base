@@ -99,7 +99,7 @@ pub enum ProjectsUpdateError {
 }
 
 /// Create a new project (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = projects_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn projects_create(
     configuration: &configuration::Configuration,
     projects_create_request: &models::ProjectsCreateRequest,
@@ -185,8 +185,21 @@ pub async fn projects_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: projects_create_builder::State> ProjectsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: projects_create_builder::IsSet,
+    S::ProjectsCreateRequest: projects_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Project, Error<ProjectsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Create a new API key for a project (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = projects_create_api_key_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn projects_create_api_key(
     configuration: &configuration::Configuration,
     project_id: &str,
@@ -278,8 +291,22 @@ pub async fn projects_create_api_key(
     }
 }
 
+#[allow(deprecated)]
+impl<S: projects_create_api_key_builder::State> ProjectsCreateApiKeyBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: projects_create_api_key_builder::IsSet,
+    S::ProjectId: projects_create_api_key_builder::IsSet,
+    S::ProjectsCreateApiKeyRequest: projects_create_api_key_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ApiKeyResponse, Error<ProjectsCreateApiKeyError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete a project by ID (requires organization-scoped API key). Project deletion is processed asynchronously. Deleting the AI Gateway ingestion project turns off the AI Gateway for the organization until another ingestion project is selected.
-#[bon::builder]
+#[bon::builder(state_mod = projects_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn projects_delete(
     configuration: &configuration::Configuration,
     project_id: &str,
@@ -368,8 +395,21 @@ pub async fn projects_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: projects_delete_builder::State> ProjectsDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: projects_delete_builder::IsSet,
+    S::ProjectId: projects_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ProjectDeletionResponse, Error<ProjectsDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete an API key for a project (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = projects_delete_api_key_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn projects_delete_api_key(
     configuration: &configuration::Configuration,
     project_id: &str,
@@ -461,8 +501,24 @@ pub async fn projects_delete_api_key(
     }
 }
 
+#[allow(deprecated)]
+impl<S: projects_delete_api_key_builder::State> ProjectsDeleteApiKeyBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: projects_delete_api_key_builder::IsSet,
+    S::ProjectId: projects_delete_api_key_builder::IsSet,
+    S::ApiKeyId: projects_delete_api_key_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::ApiKeyDeletionResponse, Error<ProjectsDeleteApiKeyError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get Project associated with API key (requires project-scoped API key). You can use GET /api/public/organizations/projects to get all projects with an organization-scoped key.
-#[bon::builder]
+#[bon::builder(state_mod = projects_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn projects_get(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -543,8 +599,20 @@ pub async fn projects_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: projects_get_builder::State> ProjectsGetBuilder<'_, '_, S>
+where
+    S::Configuration: projects_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Projects, Error<ProjectsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get all API keys for a project (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = projects_get_api_keys_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn projects_get_api_keys(
     configuration: &configuration::Configuration,
     project_id: &str,
@@ -633,8 +701,21 @@ pub async fn projects_get_api_keys(
     }
 }
 
+#[allow(deprecated)]
+impl<S: projects_get_api_keys_builder::State> ProjectsGetApiKeysBuilder<'_, '_, '_, S>
+where
+    S::Configuration: projects_get_api_keys_builder::IsSet,
+    S::ProjectId: projects_get_api_keys_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ApiKeyList, Error<ProjectsGetApiKeysError>> {
+        self.call_internal().await
+    }
+}
+
 /// Update a project by ID (requires organization-scoped API key).
-#[bon::builder]
+#[bon::builder(state_mod = projects_update_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn projects_update(
     configuration: &configuration::Configuration,
     project_id: &str,
@@ -723,5 +804,19 @@ pub async fn projects_update(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: projects_update_builder::State> ProjectsUpdateBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: projects_update_builder::IsSet,
+    S::ProjectId: projects_update_builder::IsSet,
+    S::ProjectsUpdateRequest: projects_update_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Project, Error<ProjectsUpdateError>> {
+        self.call_internal().await
     }
 }

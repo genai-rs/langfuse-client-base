@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = traces_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Traces {
     #[serde(rename = "data")]
     pub data: Vec<models::TraceWithDetails>,
@@ -29,6 +30,18 @@ impl Traces {
             meta,
             _deprecation: None,
         }
+    }
+}
+
+impl<S: traces_builder::State> TracesBuilder<S>
+where
+    S::Data: traces_builder::IsSet,
+    S::Meta: traces_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Traces {
+        self.build_internal()
     }
 }
 

@@ -63,7 +63,7 @@ pub enum DatasetItemsListError {
 }
 
 /// Create a dataset item
-#[bon::builder]
+#[bon::builder(state_mod = dataset_items_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn dataset_items_create(
     configuration: &configuration::Configuration,
     create_dataset_item_request: &models::CreateDatasetItemRequest,
@@ -149,8 +149,21 @@ pub async fn dataset_items_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: dataset_items_create_builder::State> DatasetItemsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: dataset_items_create_builder::IsSet,
+    S::CreateDatasetItemRequest: dataset_items_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::DatasetItem, Error<DatasetItemsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete a dataset item and all its run items. This action is irreversible.
-#[bon::builder]
+#[bon::builder(state_mod = dataset_items_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn dataset_items_delete(
     configuration: &configuration::Configuration,
     id: &str,
@@ -239,8 +252,23 @@ pub async fn dataset_items_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: dataset_items_delete_builder::State> DatasetItemsDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: dataset_items_delete_builder::IsSet,
+    S::Id: dataset_items_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeleteDatasetItemResponse, Error<DatasetItemsDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a dataset item
-#[bon::builder]
+#[bon::builder(state_mod = dataset_items_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn dataset_items_get(
     configuration: &configuration::Configuration,
     id: &str,
@@ -329,8 +357,21 @@ pub async fn dataset_items_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: dataset_items_get_builder::State> DatasetItemsGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: dataset_items_get_builder::IsSet,
+    S::Id: dataset_items_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::DatasetItem, Error<DatasetItemsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get dataset items. Optionally specify a version to get the items as they existed at that point in time. Note: If version parameter is provided, datasetName must also be provided.
-#[bon::builder]
+#[bon::builder(state_mod = dataset_items_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn dataset_items_list(
     configuration: &configuration::Configuration,
     dataset_name: Option<&str>,
@@ -440,5 +481,17 @@ pub async fn dataset_items_list(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: dataset_items_list_builder::State> DatasetItemsListBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: dataset_items_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::PaginatedDatasetItems, Error<DatasetItemsListError>> {
+        self.call_internal().await
     }
 }

@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// DecisionModelChoiceCriterion : One allowed answer of a `choice` question.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = decision_model_choice_criterion_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DecisionModelChoiceCriterion {
     /// Answer value stored as the categorical score value. Must be unique within the question.
     #[serde(rename = "value")]
@@ -29,6 +30,17 @@ impl DecisionModelChoiceCriterion {
             value,
             description: None,
         }
+    }
+}
+
+impl<S: decision_model_choice_criterion_builder::State> DecisionModelChoiceCriterionBuilder<S>
+where
+    S::Value: decision_model_choice_criterion_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DecisionModelChoiceCriterion {
+        self.build_internal()
     }
 }
 

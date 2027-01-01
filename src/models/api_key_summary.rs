@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// ApiKeySummary : Summary of an API key
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = api_key_summary_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ApiKeySummary {
     #[serde(rename = "id")]
     pub id: String,
@@ -83,6 +84,20 @@ impl ApiKeySummary {
             display_secret_key,
             role: None,
         }
+    }
+}
+
+impl<S: api_key_summary_builder::State> ApiKeySummaryBuilder<S>
+where
+    S::Id: api_key_summary_builder::IsSet,
+    S::CreatedAt: api_key_summary_builder::IsSet,
+    S::PublicKey: api_key_summary_builder::IsSet,
+    S::DisplaySecretKey: api_key_summary_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ApiKeySummary {
+        self.build_internal()
     }
 }
 

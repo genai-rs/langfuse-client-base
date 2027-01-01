@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_list_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidgetList {
     #[serde(rename = "data")]
     pub data: Vec<models::UnstableDashboardWidgetRead>,
@@ -26,6 +27,18 @@ impl UnstableDashboardWidgetList {
         meta: models::UtilsMetaResponse,
     ) -> UnstableDashboardWidgetList {
         UnstableDashboardWidgetList { data, meta }
+    }
+}
+
+impl<S: unstable_dashboard_widget_list_builder::State> UnstableDashboardWidgetListBuilder<S>
+where
+    S::Data: unstable_dashboard_widget_list_builder::IsSet,
+    S::Meta: unstable_dashboard_widget_list_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidgetList {
+        self.build_internal()
     }
 }
 

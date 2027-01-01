@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = score_v3_boolean_score_v3_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScoreV3BooleanScoreV3 {
     #[serde(rename = "id")]
     pub id: String,
@@ -111,6 +112,26 @@ impl ScoreV3BooleanScoreV3 {
             value,
             data_type,
         }
+    }
+}
+
+impl<S: score_v3_boolean_score_v3_builder::State> ScoreV3BooleanScoreV3Builder<S>
+where
+    S::Id: score_v3_boolean_score_v3_builder::IsSet,
+    S::ProjectId: score_v3_boolean_score_v3_builder::IsSet,
+    S::Name: score_v3_boolean_score_v3_builder::IsSet,
+    S::Source: score_v3_boolean_score_v3_builder::IsSet,
+    S::Timestamp: score_v3_boolean_score_v3_builder::IsSet,
+    S::Environment: score_v3_boolean_score_v3_builder::IsSet,
+    S::CreatedAt: score_v3_boolean_score_v3_builder::IsSet,
+    S::UpdatedAt: score_v3_boolean_score_v3_builder::IsSet,
+    S::Value: score_v3_boolean_score_v3_builder::IsSet,
+    S::DataType: score_v3_boolean_score_v3_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScoreV3BooleanScoreV3 {
+        self.build_internal()
     }
 }
 

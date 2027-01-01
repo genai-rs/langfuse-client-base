@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluator_output_definition_base_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluatorOutputDefinitionBase {
     /// Optional instructions for deriving the reasoning returned with the score.
     #[serde(
@@ -37,6 +38,14 @@ impl EvaluatorOutputDefinitionBase {
             score_reasoning_instructions: None,
             score_value_instructions: None,
         }
+    }
+}
+
+impl<S: evaluator_output_definition_base_builder::State> EvaluatorOutputDefinitionBaseBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluatorOutputDefinitionBase {
+        self.build_internal()
     }
 }
 

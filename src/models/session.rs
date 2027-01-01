@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = session_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Session {
     #[serde(rename = "id")]
     pub id: String,
@@ -37,6 +38,20 @@ impl Session {
             project_id,
             environment,
         }
+    }
+}
+
+impl<S: session_builder::State> SessionBuilder<S>
+where
+    S::Id: session_builder::IsSet,
+    S::CreatedAt: session_builder::IsSet,
+    S::ProjectId: session_builder::IsSet,
+    S::Environment: session_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Session {
+        self.build_internal()
     }
 }
 

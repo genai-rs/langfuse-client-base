@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = authentication_scheme_builder, finish_fn(vis = "", name = build_internal))]
 pub struct AuthenticationScheme {
     #[serde(rename = "name")]
     pub name: String,
@@ -40,6 +41,21 @@ impl AuthenticationScheme {
             r#type,
             primary,
         }
+    }
+}
+
+impl<S: authentication_scheme_builder::State> AuthenticationSchemeBuilder<S>
+where
+    S::Name: authentication_scheme_builder::IsSet,
+    S::Description: authentication_scheme_builder::IsSet,
+    S::SpecUri: authentication_scheme_builder::IsSet,
+    S::Type: authentication_scheme_builder::IsSet,
+    S::Primary: authentication_scheme_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> AuthenticationScheme {
+        self.build_internal()
     }
 }
 

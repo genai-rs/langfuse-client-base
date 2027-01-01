@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_delete_topic_map_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDeleteTopicMapResponse {
     #[serde(rename = "id")]
     pub id: String,
@@ -20,6 +21,17 @@ pub struct UnstableDeleteTopicMapResponse {
 impl UnstableDeleteTopicMapResponse {
     pub fn new(id: String) -> UnstableDeleteTopicMapResponse {
         UnstableDeleteTopicMapResponse { id }
+    }
+}
+
+impl<S: unstable_delete_topic_map_response_builder::State> UnstableDeleteTopicMapResponseBuilder<S>
+where
+    S::Id: unstable_delete_topic_map_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDeleteTopicMapResponse {
+        self.build_internal()
     }
 }
 

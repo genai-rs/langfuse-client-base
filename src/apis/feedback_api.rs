@@ -28,7 +28,7 @@ pub enum FeedbackSubmitError {
 }
 
 /// Submit explicit user-approved feedback about Langfuse skills, MCP tools, CLI, docs, or public API. Do not include secrets, credentials, customer data, trace payloads, or unrelated use-case details.  Not available in the HIPAA cloud region.
-#[bon::builder]
+#[bon::builder(state_mod = feedback_submit_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn feedback_submit(
     configuration: &configuration::Configuration,
     submit_feedback_request: &models::SubmitFeedbackRequest,
@@ -112,5 +112,18 @@ pub async fn feedback_submit(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: feedback_submit_builder::State> FeedbackSubmitBuilder<'_, '_, '_, S>
+where
+    S::Configuration: feedback_submit_builder::IsSet,
+    S::SubmitFeedbackRequest: feedback_submit_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::SubmitFeedbackResponse, Error<FeedbackSubmitError>> {
+        self.call_internal().await
     }
 }

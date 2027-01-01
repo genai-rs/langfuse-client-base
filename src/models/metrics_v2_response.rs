@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = metrics_v2_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct MetricsV2Response {
     /// The metrics data. Each item in the list contains the metric values and dimensions requested in the query. Format varies based on the query parameters. Histograms will return an array with [lower, upper, height] tuples.
     #[serde(rename = "data")]
@@ -23,6 +24,17 @@ impl MetricsV2Response {
         data: Vec<std::collections::HashMap<String, serde_json::Value>>,
     ) -> MetricsV2Response {
         MetricsV2Response { data }
+    }
+}
+
+impl<S: metrics_v2_response_builder::State> MetricsV2ResponseBuilder<S>
+where
+    S::Data: metrics_v2_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> MetricsV2Response {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// CursorMeta : Cursor pagination metadata.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = cursor_meta_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CursorMeta {
     /// Opaque cursor for the next page. Omitted when there is no next page.
     #[serde(
@@ -28,6 +29,14 @@ impl CursorMeta {
     /// Cursor pagination metadata.
     pub fn new() -> CursorMeta {
         CursorMeta { cursor: None }
+    }
+}
+
+impl<S: cursor_meta_builder::State> CursorMetaBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CursorMeta {
+        self.build_internal()
     }
 }
 

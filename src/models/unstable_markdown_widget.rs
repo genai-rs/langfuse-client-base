@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_markdown_widget_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableMarkdownWidget {
     #[serde(rename = "schemaVersion")]
     pub schema_version: models::UnstableWidgetSchemaVersion,
@@ -33,6 +34,19 @@ impl UnstableMarkdownWidget {
             kind,
             config,
         }
+    }
+}
+
+impl<S: unstable_markdown_widget_builder::State> UnstableMarkdownWidgetBuilder<S>
+where
+    S::SchemaVersion: unstable_markdown_widget_builder::IsSet,
+    S::Kind: unstable_markdown_widget_builder::IsSet,
+    S::Config: unstable_markdown_widget_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableMarkdownWidget {
+        self.build_internal()
     }
 }
 

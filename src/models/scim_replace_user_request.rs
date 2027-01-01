@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_replace_user_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimReplaceUserRequest {
     /// Must include `urn:ietf:params:scim:schemas:core:2.0:User`
     #[serde(rename = "schemas")]
@@ -41,6 +42,17 @@ impl ScimReplaceUserRequest {
             active: None,
             roles: None,
         }
+    }
+}
+
+impl<S: scim_replace_user_request_builder::State> ScimReplaceUserRequestBuilder<S>
+where
+    S::Schemas: scim_replace_user_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimReplaceUserRequest {
+        self.build_internal()
     }
 }
 

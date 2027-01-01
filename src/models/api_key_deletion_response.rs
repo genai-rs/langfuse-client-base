@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// ApiKeyDeletionResponse : Response for API key deletion
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = api_key_deletion_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ApiKeyDeletionResponse {
     #[serde(rename = "success")]
     pub success: bool,
@@ -22,6 +23,17 @@ impl ApiKeyDeletionResponse {
     /// Response for API key deletion
     pub fn new(success: bool) -> ApiKeyDeletionResponse {
         ApiKeyDeletionResponse { success }
+    }
+}
+
+impl<S: api_key_deletion_response_builder::State> ApiKeyDeletionResponseBuilder<S>
+where
+    S::Success: api_key_deletion_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ApiKeyDeletionResponse {
+        self.build_internal()
     }
 }
 

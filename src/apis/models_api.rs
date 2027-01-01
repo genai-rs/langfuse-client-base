@@ -75,7 +75,7 @@ pub enum ModelsUpsertError {
 }
 
 /// Create a model
-#[bon::builder]
+#[bon::builder(state_mod = models_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn models_create(
     configuration: &configuration::Configuration,
     create_model_request: &models::CreateModelRequest,
@@ -161,8 +161,21 @@ pub async fn models_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: models_create_builder::State> ModelsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: models_create_builder::IsSet,
+    S::CreateModelRequest: models_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Model, Error<ModelsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete a project-owned model. Cannot delete organization models (returns 403) or models managed by Langfuse. You can create your own definition with the same modelName to override the definition though.
-#[bon::builder]
+#[bon::builder(state_mod = models_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn models_delete(
     configuration: &configuration::Configuration,
     id: &str,
@@ -240,8 +253,21 @@ pub async fn models_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: models_delete_builder::State> ModelsDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: models_delete_builder::IsSet,
+    S::Id: models_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<(), Error<ModelsDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a model
-#[bon::builder]
+#[bon::builder(state_mod = models_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn models_get(
     configuration: &configuration::Configuration,
     id: &str,
@@ -330,8 +356,21 @@ pub async fn models_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: models_get_builder::State> ModelsGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: models_get_builder::IsSet,
+    S::Id: models_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Model, Error<ModelsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get all models
-#[bon::builder]
+#[bon::builder(state_mod = models_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn models_list(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -429,8 +468,20 @@ pub async fn models_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: models_list_builder::State> ModelsListBuilder<'_, '_, S>
+where
+    S::Configuration: models_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::PaginatedModels, Error<ModelsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// Create or replace a project-owned model using its id. Organization and built-in models cannot be modified; targeting an organization model returns 403.
-#[bon::builder]
+#[bon::builder(state_mod = models_upsert_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn models_upsert(
     configuration: &configuration::Configuration,
     id: &str,
@@ -519,5 +570,19 @@ pub async fn models_upsert(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: models_upsert_builder::State> ModelsUpsertBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: models_upsert_builder::IsSet,
+    S::Id: models_upsert_builder::IsSet,
+    S::CreateModelRequest: models_upsert_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Model, Error<ModelsUpsertError>> {
+        self.call_internal().await
     }
 }

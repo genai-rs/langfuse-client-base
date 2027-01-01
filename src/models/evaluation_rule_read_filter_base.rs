@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// EvaluationRuleReadFilterBase : Stored filter returned verbatim by evaluation-rule read endpoints.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluation_rule_read_filter_base_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluationRuleReadFilterBase {
     /// Stored filter type. This is not broken down into separate public response types.
     #[serde(rename = "type")]
@@ -40,6 +41,19 @@ impl EvaluationRuleReadFilterBase {
             operator,
             value: None,
         }
+    }
+}
+
+impl<S: evaluation_rule_read_filter_base_builder::State> EvaluationRuleReadFilterBaseBuilder<S>
+where
+    S::Type: evaluation_rule_read_filter_base_builder::IsSet,
+    S::Column: evaluation_rule_read_filter_base_builder::IsSet,
+    S::Operator: evaluation_rule_read_filter_base_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluationRuleReadFilterBase {
+        self.build_internal()
     }
 }
 

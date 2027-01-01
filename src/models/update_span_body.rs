@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = update_span_body_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpdateSpanBody {
     #[serde(
         rename = "traceId",
@@ -114,6 +115,17 @@ impl UpdateSpanBody {
             id,
             end_time: None,
         }
+    }
+}
+
+impl<S: update_span_body_builder::State> UpdateSpanBodyBuilder<S>
+where
+    S::Id: update_span_body_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpdateSpanBody {
+        self.build_internal()
     }
 }
 

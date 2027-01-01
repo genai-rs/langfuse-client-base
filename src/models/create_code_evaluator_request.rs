@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_code_evaluator_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateCodeEvaluatorRequest {
     /// Human-readable evaluator name. Names are not identifiers and do not need to be unique.
     #[serde(rename = "name")]
@@ -49,6 +50,20 @@ impl CreateCodeEvaluatorRequest {
             source_code,
             source_code_language,
         }
+    }
+}
+
+impl<S: create_code_evaluator_request_builder::State> CreateCodeEvaluatorRequestBuilder<S>
+where
+    S::Name: create_code_evaluator_request_builder::IsSet,
+    S::Type: create_code_evaluator_request_builder::IsSet,
+    S::SourceCode: create_code_evaluator_request_builder::IsSet,
+    S::SourceCodeLanguage: create_code_evaluator_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateCodeEvaluatorRequest {
+        self.build_internal()
     }
 }
 

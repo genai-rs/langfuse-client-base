@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = llm_as_judge_evaluator_builder, finish_fn(vis = "", name = build_internal))]
 pub struct LlmAsJudgeEvaluator {
     /// Stable identifier of this evaluator across all versions.
     #[serde(rename = "id")]
@@ -121,6 +122,32 @@ impl LlmAsJudgeEvaluator {
             model_config,
             output_definition,
         }
+    }
+}
+
+impl<S: llm_as_judge_evaluator_builder::State> LlmAsJudgeEvaluatorBuilder<S>
+where
+    S::Id: llm_as_judge_evaluator_builder::IsSet,
+    S::Name: llm_as_judge_evaluator_builder::IsSet,
+    S::CreatedBy: llm_as_judge_evaluator_builder::IsSet,
+    S::Status: llm_as_judge_evaluator_builder::IsSet,
+    S::EvaluationRuleAssignments: llm_as_judge_evaluator_builder::IsSet,
+    S::CreatedAt: llm_as_judge_evaluator_builder::IsSet,
+    S::UpdatedAt: llm_as_judge_evaluator_builder::IsSet,
+    S::VersionId: llm_as_judge_evaluator_builder::IsSet,
+    S::Version: llm_as_judge_evaluator_builder::IsSet,
+    S::VersionCreatedAt: llm_as_judge_evaluator_builder::IsSet,
+    S::VersionCreatedBy: llm_as_judge_evaluator_builder::IsSet,
+    S::Type: llm_as_judge_evaluator_builder::IsSet,
+    S::Prompt: llm_as_judge_evaluator_builder::IsSet,
+    S::Variables: llm_as_judge_evaluator_builder::IsSet,
+    S::ModelConfig: llm_as_judge_evaluator_builder::IsSet,
+    S::OutputDefinition: llm_as_judge_evaluator_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> LlmAsJudgeEvaluator {
+        self.build_internal()
     }
 }
 

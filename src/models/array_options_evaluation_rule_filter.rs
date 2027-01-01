@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = array_options_evaluation_rule_filter_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ArrayOptionsEvaluationRuleFilter {
     /// Column to filter on.
     #[serde(rename = "column")]
@@ -35,6 +36,20 @@ impl ArrayOptionsEvaluationRuleFilter {
             operator,
             value,
         }
+    }
+}
+
+impl<S: array_options_evaluation_rule_filter_builder::State>
+    ArrayOptionsEvaluationRuleFilterBuilder<S>
+where
+    S::Column: array_options_evaluation_rule_filter_builder::IsSet,
+    S::Operator: array_options_evaluation_rule_filter_builder::IsSet,
+    S::Value: array_options_evaluation_rule_filter_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ArrayOptionsEvaluationRuleFilter {
+        self.build_internal()
     }
 }
 

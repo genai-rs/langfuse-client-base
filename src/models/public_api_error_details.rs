@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// PublicApiErrorDetails : Optional structured context for validation and rate-limit errors.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = public_api_error_details_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PublicApiErrorDetails {
     /// Validation issues for an invalid request body or query.
     #[serde(
@@ -67,6 +68,14 @@ impl PublicApiErrorDetails {
             remaining: None,
             reset_at: None,
         }
+    }
+}
+
+impl<S: public_api_error_details_builder::State> PublicApiErrorDetailsBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PublicApiErrorDetails {
+        self.build_internal()
     }
 }
 

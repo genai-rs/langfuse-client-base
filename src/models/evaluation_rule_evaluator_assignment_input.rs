@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluation_rule_evaluator_assignment_input_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluationRuleEvaluatorAssignmentInput {
     /// Stable evaluator identifier. The rule automatically uses that evaluator's latest version.
     #[serde(rename = "evaluatorId")]
@@ -33,6 +34,18 @@ impl EvaluationRuleEvaluatorAssignmentInput {
             evaluator_id,
             variable_mapping: None,
         }
+    }
+}
+
+impl<S: evaluation_rule_evaluator_assignment_input_builder::State>
+    EvaluationRuleEvaluatorAssignmentInputBuilder<S>
+where
+    S::EvaluatorId: evaluation_rule_evaluator_assignment_input_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluationRuleEvaluatorAssignmentInput {
+        self.build_internal()
     }
 }
 

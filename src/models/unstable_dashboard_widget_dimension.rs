@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_dimension_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidgetDimension {
     #[serde(rename = "field")]
     pub field: String,
@@ -20,6 +21,18 @@ pub struct UnstableDashboardWidgetDimension {
 impl UnstableDashboardWidgetDimension {
     pub fn new(field: String) -> UnstableDashboardWidgetDimension {
         UnstableDashboardWidgetDimension { field }
+    }
+}
+
+impl<S: unstable_dashboard_widget_dimension_builder::State>
+    UnstableDashboardWidgetDimensionBuilder<S>
+where
+    S::Field: unstable_dashboard_widget_dimension_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidgetDimension {
+        self.build_internal()
     }
 }
 

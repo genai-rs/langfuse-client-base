@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_delete_dashboard_placement_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDeleteDashboardPlacementResponse {
     #[serde(rename = "message")]
     pub message: String,
@@ -20,6 +21,18 @@ pub struct UnstableDeleteDashboardPlacementResponse {
 impl UnstableDeleteDashboardPlacementResponse {
     pub fn new(message: String) -> UnstableDeleteDashboardPlacementResponse {
         UnstableDeleteDashboardPlacementResponse { message }
+    }
+}
+
+impl<S: unstable_delete_dashboard_placement_response_builder::State>
+    UnstableDeleteDashboardPlacementResponseBuilder<S>
+where
+    S::Message: unstable_delete_dashboard_placement_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDeleteDashboardPlacementResponse {
+        self.build_internal()
     }
 }
 

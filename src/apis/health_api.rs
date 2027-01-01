@@ -28,7 +28,7 @@ pub enum HealthHealthError {
 }
 
 /// Check health of API and database
-#[bon::builder]
+#[bon::builder(state_mod = health_health_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn health_health(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -98,5 +98,17 @@ pub async fn health_health(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: health_health_builder::State> HealthHealthBuilder<'_, '_, S>
+where
+    S::Configuration: health_health_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::HealthResponse, Error<HealthHealthError>> {
+        self.call_internal().await
     }
 }

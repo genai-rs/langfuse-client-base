@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = get_scores_response_data_numeric_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GetScoresResponseDataNumeric {
     #[serde(rename = "id")]
     pub id: String,
@@ -123,6 +124,24 @@ impl GetScoresResponseDataNumeric {
             value,
             trace: None,
         }
+    }
+}
+
+impl<S: get_scores_response_data_numeric_builder::State> GetScoresResponseDataNumericBuilder<S>
+where
+    S::Id: get_scores_response_data_numeric_builder::IsSet,
+    S::Name: get_scores_response_data_numeric_builder::IsSet,
+    S::Source: get_scores_response_data_numeric_builder::IsSet,
+    S::Timestamp: get_scores_response_data_numeric_builder::IsSet,
+    S::CreatedAt: get_scores_response_data_numeric_builder::IsSet,
+    S::UpdatedAt: get_scores_response_data_numeric_builder::IsSet,
+    S::Environment: get_scores_response_data_numeric_builder::IsSet,
+    S::Value: get_scores_response_data_numeric_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> GetScoresResponseDataNumeric {
+        self.build_internal()
     }
 }
 

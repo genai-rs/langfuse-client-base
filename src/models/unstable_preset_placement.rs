@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_preset_placement_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstablePresetPlacement {
     #[serde(rename = "id")]
     pub id: String,
@@ -44,6 +45,22 @@ impl UnstablePresetPlacement {
             width,
             height,
         }
+    }
+}
+
+impl<S: unstable_preset_placement_builder::State> UnstablePresetPlacementBuilder<S>
+where
+    S::Id: unstable_preset_placement_builder::IsSet,
+    S::PresetId: unstable_preset_placement_builder::IsSet,
+    S::X: unstable_preset_placement_builder::IsSet,
+    S::Y: unstable_preset_placement_builder::IsSet,
+    S::Width: unstable_preset_placement_builder::IsSet,
+    S::Height: unstable_preset_placement_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstablePresetPlacement {
+        self.build_internal()
     }
 }
 

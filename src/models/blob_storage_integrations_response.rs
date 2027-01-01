@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = blob_storage_integrations_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BlobStorageIntegrationsResponse {
     #[serde(rename = "data")]
     pub data: Vec<models::BlobStorageIntegrationResponse>,
@@ -23,6 +24,17 @@ impl BlobStorageIntegrationsResponse {
         data: Vec<models::BlobStorageIntegrationResponse>,
     ) -> BlobStorageIntegrationsResponse {
         BlobStorageIntegrationsResponse { data }
+    }
+}
+
+impl<S: blob_storage_integrations_response_builder::State> BlobStorageIntegrationsResponseBuilder<S>
+where
+    S::Data: blob_storage_integrations_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> BlobStorageIntegrationsResponse {
+        self.build_internal()
     }
 }
 

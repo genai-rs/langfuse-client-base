@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluator_base_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluatorBase {
     /// Stable identifier of this evaluator across all versions.
     #[serde(rename = "id")]
@@ -93,6 +94,27 @@ impl EvaluatorBase {
             version_created_at,
             version_created_by,
         }
+    }
+}
+
+impl<S: evaluator_base_builder::State> EvaluatorBaseBuilder<S>
+where
+    S::Id: evaluator_base_builder::IsSet,
+    S::Name: evaluator_base_builder::IsSet,
+    S::CreatedBy: evaluator_base_builder::IsSet,
+    S::Status: evaluator_base_builder::IsSet,
+    S::EvaluationRuleAssignments: evaluator_base_builder::IsSet,
+    S::CreatedAt: evaluator_base_builder::IsSet,
+    S::UpdatedAt: evaluator_base_builder::IsSet,
+    S::VersionId: evaluator_base_builder::IsSet,
+    S::Version: evaluator_base_builder::IsSet,
+    S::VersionCreatedAt: evaluator_base_builder::IsSet,
+    S::VersionCreatedBy: evaluator_base_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluatorBase {
+        self.build_internal()
     }
 }
 

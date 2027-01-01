@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = paginated_sessions_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PaginatedSessions {
     #[serde(rename = "data")]
     pub data: Vec<models::Session>,
@@ -29,6 +30,18 @@ impl PaginatedSessions {
             meta,
             _deprecation: None,
         }
+    }
+}
+
+impl<S: paginated_sessions_builder::State> PaginatedSessionsBuilder<S>
+where
+    S::Data: paginated_sessions_builder::IsSet,
+    S::Meta: paginated_sessions_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PaginatedSessions {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = get_comments_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GetCommentsResponse {
     #[serde(rename = "data")]
     pub data: Vec<models::Comment>,
@@ -23,6 +24,18 @@ pub struct GetCommentsResponse {
 impl GetCommentsResponse {
     pub fn new(data: Vec<models::Comment>, meta: models::UtilsMetaResponse) -> GetCommentsResponse {
         GetCommentsResponse { data, meta }
+    }
+}
+
+impl<S: get_comments_response_builder::State> GetCommentsResponseBuilder<S>
+where
+    S::Data: get_comments_response_builder::IsSet,
+    S::Meta: get_comments_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> GetCommentsResponse {
+        self.build_internal()
     }
 }
 

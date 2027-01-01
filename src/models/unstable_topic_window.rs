@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_window_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicWindow {
     #[serde(rename = "from")]
     pub from: jiff::Timestamp,
@@ -22,6 +23,18 @@ pub struct UnstableTopicWindow {
 impl UnstableTopicWindow {
     pub fn new(from: jiff::Timestamp, to: jiff::Timestamp) -> UnstableTopicWindow {
         UnstableTopicWindow { from, to }
+    }
+}
+
+impl<S: unstable_topic_window_builder::State> UnstableTopicWindowBuilder<S>
+where
+    S::From: unstable_topic_window_builder::IsSet,
+    S::To: unstable_topic_window_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicWindow {
+        self.build_internal()
     }
 }
 

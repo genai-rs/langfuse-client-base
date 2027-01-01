@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = base_score_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BaseScore {
     #[serde(rename = "id")]
     pub id: String,
@@ -115,6 +116,23 @@ impl BaseScore {
             queue_id,
             environment,
         }
+    }
+}
+
+impl<S: base_score_builder::State> BaseScoreBuilder<S>
+where
+    S::Id: base_score_builder::IsSet,
+    S::Name: base_score_builder::IsSet,
+    S::Source: base_score_builder::IsSet,
+    S::Timestamp: base_score_builder::IsSet,
+    S::CreatedAt: base_score_builder::IsSet,
+    S::UpdatedAt: base_score_builder::IsSet,
+    S::Environment: base_score_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> BaseScore {
+        self.build_internal()
     }
 }
 

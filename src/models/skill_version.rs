@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = skill_version_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SkillVersion {
     #[serde(rename = "id")]
     pub id: String,
@@ -73,6 +74,27 @@ impl SkillVersion {
             commit_message,
             files,
         }
+    }
+}
+
+impl<S: skill_version_builder::State> SkillVersionBuilder<S>
+where
+    S::Id: skill_version_builder::IsSet,
+    S::CreatedAt: skill_version_builder::IsSet,
+    S::UpdatedAt: skill_version_builder::IsSet,
+    S::ProjectId: skill_version_builder::IsSet,
+    S::CreatedBy: skill_version_builder::IsSet,
+    S::Name: skill_version_builder::IsSet,
+    S::Description: skill_version_builder::IsSet,
+    S::Version: skill_version_builder::IsSet,
+    S::Tags: skill_version_builder::IsSet,
+    S::Labels: skill_version_builder::IsSet,
+    S::Files: skill_version_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SkillVersion {
+        self.build_internal()
     }
 }
 

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = ingestion_success_builder, finish_fn(vis = "", name = build_internal))]
 pub struct IngestionSuccess {
     #[serde(rename = "id")]
     pub id: String,
@@ -22,6 +23,18 @@ pub struct IngestionSuccess {
 impl IngestionSuccess {
     pub fn new(id: String, status: i64) -> IngestionSuccess {
         IngestionSuccess { id, status }
+    }
+}
+
+impl<S: ingestion_success_builder::State> IngestionSuccessBuilder<S>
+where
+    S::Id: ingestion_success_builder::IsSet,
+    S::Status: ingestion_success_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> IngestionSuccess {
+        self.build_internal()
     }
 }
 

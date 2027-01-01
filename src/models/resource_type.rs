@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = resource_type_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ResourceType {
     #[serde(
         rename = "schemas",
@@ -57,6 +58,23 @@ impl ResourceType {
             schema_extensions,
             meta,
         }
+    }
+}
+
+impl<S: resource_type_builder::State> ResourceTypeBuilder<S>
+where
+    S::Id: resource_type_builder::IsSet,
+    S::Name: resource_type_builder::IsSet,
+    S::Endpoint: resource_type_builder::IsSet,
+    S::Description: resource_type_builder::IsSet,
+    S::Schema: resource_type_builder::IsSet,
+    S::SchemaExtensions: resource_type_builder::IsSet,
+    S::Meta: resource_type_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ResourceType {
+        self.build_internal()
     }
 }
 

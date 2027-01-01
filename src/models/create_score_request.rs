@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_score_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateScoreRequest {
     #[serde(
         rename = "id",
@@ -124,6 +125,18 @@ impl CreateScoreRequest {
             source: None,
             timestamp: None,
         }
+    }
+}
+
+impl<S: create_score_request_builder::State> CreateScoreRequestBuilder<S>
+where
+    S::Name: create_score_request_builder::IsSet,
+    S::Value: create_score_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateScoreRequest {
+        self.build_internal()
     }
 }
 

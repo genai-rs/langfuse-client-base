@@ -75,7 +75,7 @@ pub enum PromptsListV3Error {
 }
 
 /// Create a new version for the prompt with the given `name`
-#[bon::builder]
+#[bon::builder(state_mod = prompts_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn prompts_create(
     configuration: &configuration::Configuration,
     create_prompt_request: &models::CreatePromptRequest,
@@ -161,8 +161,21 @@ pub async fn prompts_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: prompts_create_builder::State> PromptsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: prompts_create_builder::IsSet,
+    S::CreatePromptRequest: prompts_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Prompt, Error<PromptsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete prompt versions. If neither version nor label is specified, all versions of the prompt are deleted.
-#[bon::builder]
+#[bon::builder(state_mod = prompts_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn prompts_delete(
     configuration: &configuration::Configuration,
     prompt_name: &str,
@@ -250,8 +263,21 @@ pub async fn prompts_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: prompts_delete_builder::State> PromptsDeleteBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: prompts_delete_builder::IsSet,
+    S::PromptName: prompts_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<(), Error<PromptsDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a prompt
-#[bon::builder]
+#[bon::builder(state_mod = prompts_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn prompts_get(
     configuration: &configuration::Configuration,
     prompt_name: &str,
@@ -355,9 +381,22 @@ pub async fn prompts_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: prompts_get_builder::State> PromptsGetBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: prompts_get_builder::IsSet,
+    S::PromptName: prompts_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Prompt, Error<PromptsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** This endpoint will be removed in the next major Langfuse version. Use `GET /api/public/v3/prompts` instead.  Get a list of prompt names with versions and labels
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = prompts_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn prompts_list(
     configuration: &configuration::Configuration,
     name: Option<&str>,
@@ -480,8 +519,20 @@ pub async fn prompts_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: prompts_list_builder::State> PromptsListBuilder<'_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: prompts_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::PromptMetaListResponse, Error<PromptsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a list of prompts with their latest version, production version and shared tags.
-#[bon::builder]
+#[bon::builder(state_mod = prompts_list_v3_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn prompts_list_v3(
     configuration: &configuration::Configuration,
     name: Option<&str>,
@@ -606,5 +657,17 @@ pub async fn prompts_list_v3(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: prompts_list_v3_builder::State> PromptsListV3Builder<'_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: prompts_list_v3_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::PromptMetaListV3Response, Error<PromptsListV3Error>> {
+        self.call_internal().await
     }
 }

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = delete_llm_connection_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DeleteLlmConnectionResponse {
     #[serde(rename = "message")]
     pub message: String,
@@ -20,6 +21,17 @@ pub struct DeleteLlmConnectionResponse {
 impl DeleteLlmConnectionResponse {
     pub fn new(message: String) -> DeleteLlmConnectionResponse {
         DeleteLlmConnectionResponse { message }
+    }
+}
+
+impl<S: delete_llm_connection_response_builder::State> DeleteLlmConnectionResponseBuilder<S>
+where
+    S::Message: delete_llm_connection_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DeleteLlmConnectionResponse {
+        self.build_internal()
     }
 }
 

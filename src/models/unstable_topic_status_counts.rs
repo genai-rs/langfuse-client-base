@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstableTopicStatusCounts : Traces in the window by their current result for one map and facet.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_status_counts_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicStatusCounts {
     #[serde(rename = "assigned")]
     pub assigned: i64,
@@ -50,6 +51,23 @@ impl UnstableTopicStatusCounts {
             empty_input,
             input_too_large,
         }
+    }
+}
+
+impl<S: unstable_topic_status_counts_builder::State> UnstableTopicStatusCountsBuilder<S>
+where
+    S::Assigned: unstable_topic_status_counts_builder::IsSet,
+    S::Outlier: unstable_topic_status_counts_builder::IsSet,
+    S::AwaitingMap: unstable_topic_status_counts_builder::IsSet,
+    S::NotApplicable: unstable_topic_status_counts_builder::IsSet,
+    S::InsufficientInput: unstable_topic_status_counts_builder::IsSet,
+    S::EmptyInput: unstable_topic_status_counts_builder::IsSet,
+    S::InputTooLarge: unstable_topic_status_counts_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicStatusCounts {
+        self.build_internal()
     }
 }
 

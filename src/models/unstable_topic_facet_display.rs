@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_display_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetDisplay {
     #[serde(rename = "hiddenLabels")]
     pub hidden_labels: Vec<String>,
@@ -32,6 +33,17 @@ impl UnstableTopicFacetDisplay {
             hidden_labels,
             label_colors: None,
         }
+    }
+}
+
+impl<S: unstable_topic_facet_display_builder::State> UnstableTopicFacetDisplayBuilder<S>
+where
+    S::HiddenLabels: unstable_topic_facet_display_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetDisplay {
+        self.build_internal()
     }
 }
 

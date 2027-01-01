@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_map_refresh_attempt_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicMapRefreshAttempt {
     #[serde(rename = "facetId")]
     pub facet_id: String,
@@ -41,6 +42,20 @@ impl UnstableTopicMapRefreshAttempt {
             status,
             reason,
         }
+    }
+}
+
+impl<S: unstable_topic_map_refresh_attempt_builder::State> UnstableTopicMapRefreshAttemptBuilder<S>
+where
+    S::FacetId: unstable_topic_map_refresh_attempt_builder::IsSet,
+    S::RunId: unstable_topic_map_refresh_attempt_builder::IsSet,
+    S::FacetVersion: unstable_topic_map_refresh_attempt_builder::IsSet,
+    S::Status: unstable_topic_map_refresh_attempt_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicMapRefreshAttempt {
+        self.build_internal()
     }
 }
 

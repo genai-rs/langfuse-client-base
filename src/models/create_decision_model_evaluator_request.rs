@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_decision_model_evaluator_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateDecisionModelEvaluatorRequest {
     /// Human-readable evaluator name. Names are not identifiers and do not need to be unique.
     #[serde(rename = "name")]
@@ -54,6 +55,22 @@ impl CreateDecisionModelEvaluatorRequest {
             model_config,
             variable_mapping,
         }
+    }
+}
+
+impl<S: create_decision_model_evaluator_request_builder::State>
+    CreateDecisionModelEvaluatorRequestBuilder<S>
+where
+    S::Name: create_decision_model_evaluator_request_builder::IsSet,
+    S::Type: create_decision_model_evaluator_request_builder::IsSet,
+    S::Questions: create_decision_model_evaluator_request_builder::IsSet,
+    S::ModelConfig: create_decision_model_evaluator_request_builder::IsSet,
+    S::VariableMapping: create_decision_model_evaluator_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateDecisionModelEvaluatorRequest {
+        self.build_internal()
     }
 }
 

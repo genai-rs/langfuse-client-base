@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// PricingTierAttributeCondition : Condition that matches any configured value for a top-level observation attribute.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = pricing_tier_attribute_condition_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PricingTierAttributeCondition {
     #[serde(rename = "source")]
     pub source: models::PricingTierAttributeSource,
@@ -42,6 +43,20 @@ impl PricingTierAttributeCondition {
             operator,
             values,
         }
+    }
+}
+
+impl<S: pricing_tier_attribute_condition_builder::State> PricingTierAttributeConditionBuilder<S>
+where
+    S::Source: pricing_tier_attribute_condition_builder::IsSet,
+    S::Key: pricing_tier_attribute_condition_builder::IsSet,
+    S::Operator: pricing_tier_attribute_condition_builder::IsSet,
+    S::Values: pricing_tier_attribute_condition_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PricingTierAttributeCondition {
+        self.build_internal()
     }
 }
 

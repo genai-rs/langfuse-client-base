@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// OtelSpan : Individual span representing a unit of work or operation
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = otel_span_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OtelSpan {
     /// Trace ID (16 bytes, hex-encoded string in JSON or Buffer in binary)
     #[serde(
@@ -103,6 +104,14 @@ impl OtelSpan {
             attributes: None,
             status: None,
         }
+    }
+}
+
+impl<S: otel_span_builder::State> OtelSpanBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OtelSpan {
+        self.build_internal()
     }
 }
 

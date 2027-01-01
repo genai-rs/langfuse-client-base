@@ -51,7 +51,7 @@ pub enum CommentsGetByIdError {
 }
 
 /// Create a comment. Comments may be attached to different object types (trace, observation, session, prompt).
-#[bon::builder]
+#[bon::builder(state_mod = comments_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn comments_create(
     configuration: &configuration::Configuration,
     create_comment_request: &models::CreateCommentRequest,
@@ -137,8 +137,21 @@ pub async fn comments_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: comments_create_builder::State> CommentsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: comments_create_builder::IsSet,
+    S::CreateCommentRequest: comments_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::CreateCommentResponse, Error<CommentsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get all comments
-#[bon::builder]
+#[bon::builder(state_mod = comments_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn comments_get(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -246,8 +259,20 @@ pub async fn comments_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: comments_get_builder::State> CommentsGetBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: comments_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::GetCommentsResponse, Error<CommentsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a comment by id
-#[bon::builder]
+#[bon::builder(state_mod = comments_get_by_id_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn comments_get_by_id(
     configuration: &configuration::Configuration,
     comment_id: &str,
@@ -333,5 +358,18 @@ pub async fn comments_get_by_id(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: comments_get_by_id_builder::State> CommentsGetByIdBuilder<'_, '_, '_, S>
+where
+    S::Configuration: comments_get_by_id_builder::IsSet,
+    S::CommentId: comments_get_by_id_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Comment, Error<CommentsGetByIdError>> {
+        self.call_internal().await
     }
 }

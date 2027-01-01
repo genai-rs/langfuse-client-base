@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// DecisionModelChoiceQuestion : Pick one of a fixed list of options. Produces a categorical score.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = decision_model_choice_question_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DecisionModelChoiceQuestion {
     /// Question identifier. Must be unique within the evaluator.
     #[serde(rename = "id")]
@@ -42,6 +43,20 @@ impl DecisionModelChoiceQuestion {
             instructions,
             criteria,
         }
+    }
+}
+
+impl<S: decision_model_choice_question_builder::State> DecisionModelChoiceQuestionBuilder<S>
+where
+    S::Id: decision_model_choice_question_builder::IsSet,
+    S::ScoreName: decision_model_choice_question_builder::IsSet,
+    S::Instructions: decision_model_choice_question_builder::IsSet,
+    S::Criteria: decision_model_choice_question_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DecisionModelChoiceQuestion {
+        self.build_internal()
     }
 }
 

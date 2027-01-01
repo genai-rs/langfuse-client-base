@@ -27,7 +27,7 @@ pub enum ScoresV3GetManyV3Error {
 }
 
 /// Get a list of scores with a polymorphic `value` field (v3).  The `value` field type depends on `dataType`: - `NUMERIC` → number - `BOOLEAN` → boolean - `CATEGORICAL`, `TEXT`, `CORRECTION` → string  The response always includes the core fields: id, projectId, name, value, dataType, source, timestamp, environment, createdAt, updatedAt.  Additional field groups can be requested via the `fields` parameter: - `details` — adds comment, configId, metadata - `subject` — adds the subject object describing the entity the score   is attached to: kind (trace, observation, session, or experiment),   id, and traceId for observation-level scores - `annotation` — adds authorUserId, queueId  Unknown group names return HTTP 400.
-#[bon::builder]
+#[bon::builder(state_mod = scores_v3_get_many_v3_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scores_v3_get_many_v3(
     configuration: &configuration::Configuration,
     limit: Option<i64>,
@@ -207,5 +207,18 @@ pub async fn scores_v3_get_many_v3(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: scores_v3_get_many_v3_builder::State>
+    ScoresV3GetManyV3Builder<'_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: scores_v3_get_many_v3_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::GetScoresV3Response, Error<ScoresV3GetManyV3Error>> {
+        self.call_internal().await
     }
 }

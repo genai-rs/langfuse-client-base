@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// Usage : (Deprecated. Use usageDetails and costDetails instead.) Standard interface for usage and cost
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = usage_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Usage {
     /// Number of input units (e.g. tokens)
     #[serde(rename = "input")]
@@ -64,6 +65,19 @@ impl Usage {
             output_cost: None,
             total_cost: None,
         }
+    }
+}
+
+impl<S: usage_builder::State> UsageBuilder<S>
+where
+    S::Input: usage_builder::IsSet,
+    S::Output: usage_builder::IsSet,
+    S::Total: usage_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Usage {
+        self.build_internal()
     }
 }
 

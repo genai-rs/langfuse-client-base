@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_text_prompt_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateTextPromptRequest {
     /// The full prompt name, including any folder path, with at most 255 characters.
     #[serde(rename = "name")]
@@ -65,6 +66,18 @@ impl CreateTextPromptRequest {
             tags: None,
             commit_message: None,
         }
+    }
+}
+
+impl<S: create_text_prompt_request_builder::State> CreateTextPromptRequestBuilder<S>
+where
+    S::Name: create_text_prompt_request_builder::IsSet,
+    S::Prompt: create_text_prompt_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateTextPromptRequest {
+        self.build_internal()
     }
 }
 

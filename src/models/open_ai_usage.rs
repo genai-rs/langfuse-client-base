@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// OpenAiUsage : Usage interface of OpenAI for improved compatibility.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = open_ai_usage_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OpenAiUsage {
     #[serde(
         rename = "promptTokens",
@@ -45,6 +46,14 @@ impl OpenAiUsage {
             completion_tokens: None,
             total_tokens: None,
         }
+    }
+}
+
+impl<S: open_ai_usage_builder::State> OpenAiUsageBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OpenAiUsage {
+        self.build_internal()
     }
 }
 

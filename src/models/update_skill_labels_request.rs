@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = update_skill_labels_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpdateSkillLabelsRequest {
     #[serde(rename = "labels")]
     pub labels: Vec<String>,
@@ -20,6 +21,17 @@ pub struct UpdateSkillLabelsRequest {
 impl UpdateSkillLabelsRequest {
     pub fn new(labels: Vec<String>) -> UpdateSkillLabelsRequest {
         UpdateSkillLabelsRequest { labels }
+    }
+}
+
+impl<S: update_skill_labels_request_builder::State> UpdateSkillLabelsRequestBuilder<S>
+where
+    S::Labels: update_skill_labels_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpdateSkillLabelsRequest {
+        self.build_internal()
     }
 }
 

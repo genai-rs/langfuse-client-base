@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_create_live_topic_map_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableCreateLiveTopicMapRequest {
     /// Use 1–128 letters (A–Z, a–z), digits, underscores or hyphens. Reuse this id with the same payload, project, API key and operation within 24 hours to replay a request. A different payload returns 409.
     #[serde(rename = "requestId")]
@@ -50,6 +51,23 @@ impl UnstableCreateLiveTopicMapRequest {
             enabled,
             facet_ids,
         }
+    }
+}
+
+impl<S: unstable_create_live_topic_map_request_builder::State>
+    UnstableCreateLiveTopicMapRequestBuilder<S>
+where
+    S::RequestId: unstable_create_live_topic_map_request_builder::IsSet,
+    S::Name: unstable_create_live_topic_map_request_builder::IsSet,
+    S::Filter: unstable_create_live_topic_map_request_builder::IsSet,
+    S::Sampling: unstable_create_live_topic_map_request_builder::IsSet,
+    S::Enabled: unstable_create_live_topic_map_request_builder::IsSet,
+    S::FacetIds: unstable_create_live_topic_map_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableCreateLiveTopicMapRequest {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = correction_score_v3_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CorrectionScoreV3 {
     #[serde(rename = "id")]
     pub id: String,
@@ -107,6 +108,25 @@ impl CorrectionScoreV3 {
             subject: None,
             value,
         }
+    }
+}
+
+impl<S: correction_score_v3_builder::State> CorrectionScoreV3Builder<S>
+where
+    S::Id: correction_score_v3_builder::IsSet,
+    S::ProjectId: correction_score_v3_builder::IsSet,
+    S::Name: correction_score_v3_builder::IsSet,
+    S::Source: correction_score_v3_builder::IsSet,
+    S::Timestamp: correction_score_v3_builder::IsSet,
+    S::Environment: correction_score_v3_builder::IsSet,
+    S::CreatedAt: correction_score_v3_builder::IsSet,
+    S::UpdatedAt: correction_score_v3_builder::IsSet,
+    S::Value: correction_score_v3_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CorrectionScoreV3 {
+        self.build_internal()
     }
 }
 

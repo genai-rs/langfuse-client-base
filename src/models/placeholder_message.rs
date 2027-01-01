@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = placeholder_message_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PlaceholderMessage {
     #[serde(rename = "name")]
     pub name: String,
@@ -23,6 +24,17 @@ pub struct PlaceholderMessage {
 impl PlaceholderMessage {
     pub fn new(name: String) -> PlaceholderMessage {
         PlaceholderMessage { name, r#type: None }
+    }
+}
+
+impl<S: placeholder_message_builder::State> PlaceholderMessageBuilder<S>
+where
+    S::Name: placeholder_message_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PlaceholderMessage {
+        self.build_internal()
     }
 }
 

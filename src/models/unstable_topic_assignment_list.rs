@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_assignment_list_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicAssignmentList {
     #[serde(rename = "window")]
     pub window: models::UnstableTopicWindow,
@@ -29,6 +30,19 @@ impl UnstableTopicAssignmentList {
         meta: models::UnstableTopicResultListMeta,
     ) -> UnstableTopicAssignmentList {
         UnstableTopicAssignmentList { window, data, meta }
+    }
+}
+
+impl<S: unstable_topic_assignment_list_builder::State> UnstableTopicAssignmentListBuilder<S>
+where
+    S::Window: unstable_topic_assignment_list_builder::IsSet,
+    S::Data: unstable_topic_assignment_list_builder::IsSet,
+    S::Meta: unstable_topic_assignment_list_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicAssignmentList {
+        self.build_internal()
     }
 }
 

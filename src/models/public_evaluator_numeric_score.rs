@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = public_evaluator_numeric_score_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PublicEvaluatorNumericScore {
     /// Optional instructions for deriving the reasoning returned with the score.
     #[serde(
@@ -59,6 +60,17 @@ impl PublicEvaluatorNumericScore {
             min_value: None,
             max_value: None,
         }
+    }
+}
+
+impl<S: public_evaluator_numeric_score_builder::State> PublicEvaluatorNumericScoreBuilder<S>
+where
+    S::DataType: public_evaluator_numeric_score_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PublicEvaluatorNumericScore {
+        self.build_internal()
     }
 }
 

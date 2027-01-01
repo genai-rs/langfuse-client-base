@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// PromptVariableMappingInput : Connects one prompt variable to data from an observation or trace.  Manual mappings are used for `llm_as_judge` evaluators. `code` evaluators use a fixed runtime mapping managed by Langfuse.  How to build a valid mapping list: 1. Create the evaluator or fetch it with `GET /evaluators/{id}`. 2. Read the evaluator `variables` array. 3. Add exactly one mapping object for each variable in that array. 4. Use the variable name exactly as returned, without braces such as `{{` or `}}`. 5. Choose the source field that should populate the variable.  `jsonPath` is optional. Use it only when the selected source is a JSON object and you want to extract one nested field before inserting it into the evaluator prompt.  Invalid, missing, or duplicate mappings return a validation error. Malformed JSONPath expressions are also rejected.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = prompt_variable_mapping_input_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PromptVariableMappingInput {
     /// Prompt variable name without braces.  Example: for the prompt `Judge {{input}} against {{output}}`, use `input` and `output`.
     #[serde(rename = "variable")]
@@ -41,6 +42,18 @@ impl PromptVariableMappingInput {
             source,
             json_path: None,
         }
+    }
+}
+
+impl<S: prompt_variable_mapping_input_builder::State> PromptVariableMappingInputBuilder<S>
+where
+    S::Variable: prompt_variable_mapping_input_builder::IsSet,
+    S::Source: prompt_variable_mapping_input_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PromptVariableMappingInput {
+        self.build_internal()
     }
 }
 

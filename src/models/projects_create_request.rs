@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = projects_create_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ProjectsCreateRequest {
     #[serde(rename = "name")]
     pub name: String,
@@ -35,6 +36,18 @@ impl ProjectsCreateRequest {
             metadata: None,
             retention,
         }
+    }
+}
+
+impl<S: projects_create_request_builder::State> ProjectsCreateRequestBuilder<S>
+where
+    S::Name: projects_create_request_builder::IsSet,
+    S::Retention: projects_create_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ProjectsCreateRequest {
+        self.build_internal()
     }
 }
 

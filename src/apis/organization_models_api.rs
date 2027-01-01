@@ -72,7 +72,7 @@ pub enum OrganizationModelsUpsertError {
 }
 
 /// Delete a model definition of the organization. Requires an organization-scoped API key.  Models maintained by Langfuse cannot be deleted; override one by creating an organization model with the same `modelName`. A deleted model's id does not come back if you create the name again, so observations that referenced the old id no longer resolve to a model.
-#[bon::builder]
+#[bon::builder(state_mod = organization_models_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organization_models_delete(
     configuration: &configuration::Configuration,
     id: &str,
@@ -167,8 +167,23 @@ pub async fn organization_models_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organization_models_delete_builder::State> OrganizationModelsDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: organization_models_delete_builder::IsSet,
+    S::Id: organization_models_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeleteOrganizationModelResponse, Error<OrganizationModelsDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get one model definition of the organization, or one maintained by Langfuse. Requires an organization-scoped API key.
-#[bon::builder]
+#[bon::builder(state_mod = organization_models_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organization_models_get(
     configuration: &configuration::Configuration,
     id: &str,
@@ -263,8 +278,23 @@ pub async fn organization_models_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organization_models_get_builder::State> OrganizationModelsGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: organization_models_get_builder::IsSet,
+    S::Id: organization_models_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::OrganizationModel, Error<OrganizationModelsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// List the model definitions of the organization. Requires an organization-scoped API key.  Returns the organization's own models by default. Pass `scope=LANGFUSE` for the read-only definitions Langfuse maintains, or `scope=ALL` for both. Results are ordered by scope (organization first), then `modelName`.
-#[bon::builder]
+#[bon::builder(state_mod = organization_models_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organization_models_list(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -376,8 +406,22 @@ pub async fn organization_models_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organization_models_list_builder::State> OrganizationModelsListBuilder<'_, '_, '_, S>
+where
+    S::Configuration: organization_models_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::PaginatedOrganizationModels, Error<OrganizationModelsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// Create the organization's model with this `modelName`, or fully replace it. Requires an organization-scoped API key.  Returns `201` with the created model when no organization model has this `modelName`, and `200` with the replaced model otherwise; the id stays the same across replaces. A tokenizer set on the model in the organization settings is kept. Organization models apply to every project of the organization that has no project model matching the same observation. Using the `modelName` of a Langfuse model overrides it.  Changes apply to observations ingested after the write, typically within about 10 seconds. Costs of earlier observations are not recalculated. Pricing tier ids change on every write.  Organization API keys currently allow every organization action, not only model management.
-#[bon::builder]
+#[bon::builder(state_mod = organization_models_upsert_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organization_models_upsert(
     configuration: &configuration::Configuration,
     upsert_organization_model_request: &models::UpsertOrganizationModelRequest,
@@ -472,5 +516,20 @@ pub async fn organization_models_upsert(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: organization_models_upsert_builder::State> OrganizationModelsUpsertBuilder<'_, '_, '_, S>
+where
+    S::Configuration: organization_models_upsert_builder::IsSet,
+    S::UpsertOrganizationModelRequest: organization_models_upsert_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::OrganizationModel, Error<OrganizationModelsUpsertError>> {
+        self.call_internal().await
     }
 }

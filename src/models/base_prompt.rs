@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = base_prompt_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BasePrompt {
     #[serde(rename = "name")]
     pub name: String,
@@ -60,6 +61,20 @@ impl BasePrompt {
             commit_message: None,
             resolution_graph: None,
         }
+    }
+}
+
+impl<S: base_prompt_builder::State> BasePromptBuilder<S>
+where
+    S::Name: base_prompt_builder::IsSet,
+    S::Version: base_prompt_builder::IsSet,
+    S::Labels: base_prompt_builder::IsSet,
+    S::Tags: base_prompt_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> BasePrompt {
+        self.build_internal()
     }
 }
 

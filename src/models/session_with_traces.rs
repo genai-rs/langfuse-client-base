@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = session_with_traces_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SessionWithTraces {
     #[serde(rename = "id")]
     pub id: String,
@@ -45,6 +46,21 @@ impl SessionWithTraces {
             traces,
             _deprecation: None,
         }
+    }
+}
+
+impl<S: session_with_traces_builder::State> SessionWithTracesBuilder<S>
+where
+    S::Id: session_with_traces_builder::IsSet,
+    S::CreatedAt: session_with_traces_builder::IsSet,
+    S::ProjectId: session_with_traces_builder::IsSet,
+    S::Environment: session_with_traces_builder::IsSet,
+    S::Traces: session_with_traces_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SessionWithTraces {
+        self.build_internal()
     }
 }
 

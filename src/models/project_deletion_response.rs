@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = project_deletion_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ProjectDeletionResponse {
     #[serde(rename = "success")]
     pub success: bool,
@@ -22,6 +23,18 @@ pub struct ProjectDeletionResponse {
 impl ProjectDeletionResponse {
     pub fn new(success: bool, message: String) -> ProjectDeletionResponse {
         ProjectDeletionResponse { success, message }
+    }
+}
+
+impl<S: project_deletion_response_builder::State> ProjectDeletionResponseBuilder<S>
+where
+    S::Success: project_deletion_response_builder::IsSet,
+    S::Message: project_deletion_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ProjectDeletionResponse {
+        self.build_internal()
     }
 }
 

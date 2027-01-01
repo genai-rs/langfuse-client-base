@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// LlmConnection : LLM API connection configuration (secrets excluded)
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = llm_connection_builder, finish_fn(vis = "", name = build_internal))]
 pub struct LlmConnection {
     #[serde(rename = "id")]
     pub id: String,
@@ -82,6 +83,25 @@ impl LlmConnection {
             created_at,
             updated_at,
         }
+    }
+}
+
+impl<S: llm_connection_builder::State> LlmConnectionBuilder<S>
+where
+    S::Id: llm_connection_builder::IsSet,
+    S::Provider: llm_connection_builder::IsSet,
+    S::Adapter: llm_connection_builder::IsSet,
+    S::DisplaySecretKey: llm_connection_builder::IsSet,
+    S::CustomModels: llm_connection_builder::IsSet,
+    S::WithDefaultModels: llm_connection_builder::IsSet,
+    S::ExtraHeaderKeys: llm_connection_builder::IsSet,
+    S::CreatedAt: llm_connection_builder::IsSet,
+    S::UpdatedAt: llm_connection_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> LlmConnection {
+        self.build_internal()
     }
 }
 

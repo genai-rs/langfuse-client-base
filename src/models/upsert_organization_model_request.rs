@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UpsertOrganizationModelRequest : The complete model definition. Unknown fields, including the legacy `inputPrice`, `outputPrice`, `totalPrice`, `unit`, `startDate`, `tokenizerId` and `tokenizerConfig`, are rejected.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = upsert_organization_model_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpsertOrganizationModelRequest {
     /// Name of the model, at most 255 characters and not blank. Identifies the model to create or replace, matched exactly, including case and surrounding whitespace.
     #[serde(rename = "modelName")]
@@ -38,6 +39,19 @@ impl UpsertOrganizationModelRequest {
             match_pattern,
             pricing_tiers,
         }
+    }
+}
+
+impl<S: upsert_organization_model_request_builder::State> UpsertOrganizationModelRequestBuilder<S>
+where
+    S::ModelName: upsert_organization_model_request_builder::IsSet,
+    S::MatchPattern: upsert_organization_model_request_builder::IsSet,
+    S::PricingTiers: upsert_organization_model_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpsertOrganizationModelRequest {
+        self.build_internal()
     }
 }
 

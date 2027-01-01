@@ -27,7 +27,7 @@ pub enum OpentelemetryExportTracesError {
 }
 
 /// **OpenTelemetry Traces Ingestion Endpoint**  This endpoint implements the OTLP/HTTP specification for trace ingestion, providing native OpenTelemetry integration for Langfuse Observability.  Together with Observations API v2 and Metrics API v2, this is the only real-time write path. Other public API endpoints can delay data by about 10 minutes. Direct exporters must send `x-langfuse-ingestion-version: 4`; current Python and JS SDKs already do.  **Supported Formats:** - Binary Protobuf: `Content-Type: application/x-protobuf` - JSON Protobuf: `Content-Type: application/json` - Supports gzip compression via `Content-Encoding: gzip` header  **Specification Compliance:** - Conforms to [OTLP/HTTP Trace Export](https://opentelemetry.io/docs/specs/otlp/#otlphttp) - Implements `ExportTraceServiceRequest` message format  **Documentation:** - Integration guide: <https://langfuse.com/integrations/native/opentelemetry> - Data model: <https://langfuse.com/docs/observability/data-model>
-#[bon::builder]
+#[bon::builder(state_mod = opentelemetry_export_traces_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn opentelemetry_export_traces(
     configuration: &configuration::Configuration,
     opentelemetry_export_traces_request: &models::OpentelemetryExportTracesRequest,
@@ -110,5 +110,18 @@ pub async fn opentelemetry_export_traces(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: opentelemetry_export_traces_builder::State> OpentelemetryExportTracesBuilder<'_, '_, '_, S>
+where
+    S::Configuration: opentelemetry_export_traces_builder::IsSet,
+    S::OpentelemetryExportTracesRequest: opentelemetry_export_traces_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<serde_json::Value, Error<OpentelemetryExportTracesError>> {
+        self.call_internal().await
     }
 }

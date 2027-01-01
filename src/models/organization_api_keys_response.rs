@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = organization_api_keys_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OrganizationApiKeysResponse {
     #[serde(rename = "apiKeys")]
     pub api_keys: Vec<models::OrganizationApiKey>,
@@ -21,6 +22,17 @@ pub struct OrganizationApiKeysResponse {
 impl OrganizationApiKeysResponse {
     pub fn new(api_keys: Vec<models::OrganizationApiKey>) -> OrganizationApiKeysResponse {
         OrganizationApiKeysResponse { api_keys }
+    }
+}
+
+impl<S: organization_api_keys_response_builder::State> OrganizationApiKeysResponseBuilder<S>
+where
+    S::ApiKeys: organization_api_keys_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OrganizationApiKeysResponse {
+        self.build_internal()
     }
 }
 

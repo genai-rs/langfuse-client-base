@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstableDashboardWidgetFilter : A filter in Langfuse filter-state shape. The `value` shape and the allowed operators depend on `type`:  | `type` | `value` | operators | |---|---|---| | `string` | string | `=`, `contains`, `does not contain`, `starts with`, `ends with` | | `number` | number | `=`, `>`, `<`, `>=`, `<=` | | `datetime` | ISO datetime string | `>`, `<`, `>=`, `<=` | | `boolean` | boolean | `=`, `<>` | | `null` | `\"\"` (can be omitted on servers newer than v4.78.0) | `is null`, `is not null` | | `stringOptions` | list of strings | `any of`, `none of` | | `arrayOptions` | list of strings | `any of`, `none of`, `all of` | | `categoryOptions` | list of strings (requires `key`) | `any of`, `none of` | | `stringObject` | string (requires `key`, e.g. a metadata key) | same as `string` | | `numberObject` | number (requires `key`, e.g. a score name) | same as `number` | | `booleanObject` | boolean (requires `key`) | `=`, `<>` |
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_filter_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidgetFilter {
     #[serde(rename = "column")]
     pub column: String,
@@ -46,6 +47,19 @@ impl UnstableDashboardWidgetFilter {
             value: None,
             key: None,
         }
+    }
+}
+
+impl<S: unstable_dashboard_widget_filter_builder::State> UnstableDashboardWidgetFilterBuilder<S>
+where
+    S::Column: unstable_dashboard_widget_filter_builder::IsSet,
+    S::Operator: unstable_dashboard_widget_filter_builder::IsSet,
+    S::Type: unstable_dashboard_widget_filter_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidgetFilter {
+        self.build_internal()
     }
 }
 

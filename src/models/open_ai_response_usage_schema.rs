@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// OpenAiResponseUsageSchema : OpenAI Usage schema from Response API
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = open_ai_response_usage_schema_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OpenAiResponseUsageSchema {
     #[serde(rename = "input_tokens")]
     pub input_tokens: i64,
@@ -50,6 +51,19 @@ impl OpenAiResponseUsageSchema {
             input_tokens_details: None,
             output_tokens_details: None,
         }
+    }
+}
+
+impl<S: open_ai_response_usage_schema_builder::State> OpenAiResponseUsageSchemaBuilder<S>
+where
+    S::InputTokens: open_ai_response_usage_schema_builder::IsSet,
+    S::OutputTokens: open_ai_response_usage_schema_builder::IsSet,
+    S::TotalTokens: open_ai_response_usage_schema_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OpenAiResponseUsageSchema {
+        self.build_internal()
     }
 }
 

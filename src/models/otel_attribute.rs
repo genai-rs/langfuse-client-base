@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// OtelAttribute : Key-value attribute pair for resources, scopes, or spans
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = otel_attribute_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OtelAttribute {
     /// Attribute key (e.g., \"service.name\", \"langfuse.observation.type\")
     #[serde(
@@ -34,6 +35,14 @@ impl OtelAttribute {
             key: None,
             value: None,
         }
+    }
+}
+
+impl<S: otel_attribute_builder::State> OtelAttributeBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OtelAttribute {
+        self.build_internal()
     }
 }
 

@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// EvaluatorChatMessage : One chat message in an evaluator prompt.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluator_chat_message_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluatorChatMessage {
     #[serde(rename = "role")]
     pub role: models::EvaluatorChatMessageRole,
@@ -26,6 +27,18 @@ impl EvaluatorChatMessage {
     /// One chat message in an evaluator prompt.
     pub fn new(role: models::EvaluatorChatMessageRole, content: String) -> EvaluatorChatMessage {
         EvaluatorChatMessage { role, content }
+    }
+}
+
+impl<S: evaluator_chat_message_builder::State> EvaluatorChatMessageBuilder<S>
+where
+    S::Role: evaluator_chat_message_builder::IsSet,
+    S::Content: evaluator_chat_message_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluatorChatMessage {
+        self.build_internal()
     }
 }
 

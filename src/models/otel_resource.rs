@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// OtelResource : Resource attributes identifying the source of telemetry
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = otel_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OtelResource {
     /// Resource attributes like service.name, service.version, etc.
     #[serde(
@@ -29,6 +30,14 @@ impl OtelResource {
     /// Resource attributes identifying the source of telemetry
     pub fn new() -> OtelResource {
         OtelResource { attributes: None }
+    }
+}
+
+impl<S: otel_resource_builder::State> OtelResourceBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OtelResource {
+        self.build_internal()
     }
 }
 

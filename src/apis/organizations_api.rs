@@ -111,7 +111,7 @@ pub enum OrganizationsUpdateProjectMembershipError {
 }
 
 /// Delete a membership from the organization associated with the API key (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = organizations_delete_organization_membership_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organizations_delete_organization_membership(
     configuration: &configuration::Configuration,
     delete_membership_request: &models::DeleteMembershipRequest,
@@ -202,8 +202,27 @@ pub async fn organizations_delete_organization_membership(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organizations_delete_organization_membership_builder::State>
+    OrganizationsDeleteOrganizationMembershipBuilder<'_, '_, '_, S>
+where
+    S::Configuration: organizations_delete_organization_membership_builder::IsSet,
+    S::DeleteMembershipRequest: organizations_delete_organization_membership_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::MembershipDeletionResponse,
+        Error<OrganizationsDeleteOrganizationMembershipError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Delete a membership from a specific project (requires organization-scoped API key). The user must be a member of the organization.
-#[bon::builder]
+#[bon::builder(state_mod = organizations_delete_project_membership_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organizations_delete_project_membership(
     configuration: &configuration::Configuration,
     project_id: &str,
@@ -295,8 +314,26 @@ pub async fn organizations_delete_project_membership(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organizations_delete_project_membership_builder::State>
+    OrganizationsDeleteProjectMembershipBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: organizations_delete_project_membership_builder::IsSet,
+    S::ProjectId: organizations_delete_project_membership_builder::IsSet,
+    S::DeleteMembershipRequest: organizations_delete_project_membership_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::MembershipDeletionResponse, Error<OrganizationsDeleteProjectMembershipError>>
+    {
+        self.call_internal().await
+    }
+}
+
 /// Get all API keys for the organization associated with the API key (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = organizations_get_organization_api_keys_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organizations_get_organization_api_keys(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -380,8 +417,24 @@ pub async fn organizations_get_organization_api_keys(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organizations_get_organization_api_keys_builder::State>
+    OrganizationsGetOrganizationApiKeysBuilder<'_, '_, S>
+where
+    S::Configuration: organizations_get_organization_api_keys_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::OrganizationApiKeysResponse, Error<OrganizationsGetOrganizationApiKeysError>>
+    {
+        self.call_internal().await
+    }
+}
+
 /// Get all memberships for the organization associated with the API key (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = organizations_get_organization_memberships_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organizations_get_organization_memberships(
     configuration: &configuration::Configuration,
     email: Option<&str>,
@@ -472,8 +525,24 @@ pub async fn organizations_get_organization_memberships(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organizations_get_organization_memberships_builder::State>
+    OrganizationsGetOrganizationMembershipsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: organizations_get_organization_memberships_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::MembershipsResponse, Error<OrganizationsGetOrganizationMembershipsError>>
+    {
+        self.call_internal().await
+    }
+}
+
 /// Get all projects for the organization associated with the API key (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = organizations_get_organization_projects_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organizations_get_organization_projects(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -558,8 +627,26 @@ pub async fn organizations_get_organization_projects(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organizations_get_organization_projects_builder::State>
+    OrganizationsGetOrganizationProjectsBuilder<'_, '_, S>
+where
+    S::Configuration: organizations_get_organization_projects_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationProjectsResponse,
+        Error<OrganizationsGetOrganizationProjectsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Get all memberships for a specific project (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = organizations_get_project_memberships_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organizations_get_project_memberships(
     configuration: &configuration::Configuration,
     project_id: &str,
@@ -648,8 +735,24 @@ pub async fn organizations_get_project_memberships(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organizations_get_project_memberships_builder::State>
+    OrganizationsGetProjectMembershipsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: organizations_get_project_memberships_builder::IsSet,
+    S::ProjectId: organizations_get_project_memberships_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::MembershipsResponse, Error<OrganizationsGetProjectMembershipsError>> {
+        self.call_internal().await
+    }
+}
+
 /// Create or update a membership for the organization associated with the API key (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = organizations_update_organization_membership_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organizations_update_organization_membership(
     configuration: &configuration::Configuration,
     membership_request: &models::MembershipRequest,
@@ -739,8 +842,25 @@ pub async fn organizations_update_organization_membership(
     }
 }
 
+#[allow(deprecated)]
+impl<S: organizations_update_organization_membership_builder::State>
+    OrganizationsUpdateOrganizationMembershipBuilder<'_, '_, '_, S>
+where
+    S::Configuration: organizations_update_organization_membership_builder::IsSet,
+    S::MembershipRequest: organizations_update_organization_membership_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::MembershipResponse, Error<OrganizationsUpdateOrganizationMembershipError>>
+    {
+        self.call_internal().await
+    }
+}
+
 /// Create or update a membership for a specific project (requires organization-scoped API key). The user must already be a member of the organization.
-#[bon::builder]
+#[bon::builder(state_mod = organizations_update_project_membership_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn organizations_update_project_membership(
     configuration: &configuration::Configuration,
     project_id: &str,
@@ -829,5 +949,22 @@ pub async fn organizations_update_project_membership(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: organizations_update_project_membership_builder::State>
+    OrganizationsUpdateProjectMembershipBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: organizations_update_project_membership_builder::IsSet,
+    S::ProjectId: organizations_update_project_membership_builder::IsSet,
+    S::MembershipRequest: organizations_update_project_membership_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::MembershipResponse, Error<OrganizationsUpdateProjectMembershipError>> {
+        self.call_internal().await
     }
 }

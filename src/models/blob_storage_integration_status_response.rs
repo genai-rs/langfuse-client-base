@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = blob_storage_integration_status_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BlobStorageIntegrationStatusResponse {
     #[serde(rename = "id")]
     pub id: String,
@@ -57,6 +58,21 @@ impl BlobStorageIntegrationStatusResponse {
             last_error,
             last_error_at,
         }
+    }
+}
+
+impl<S: blob_storage_integration_status_response_builder::State>
+    BlobStorageIntegrationStatusResponseBuilder<S>
+where
+    S::Id: blob_storage_integration_status_response_builder::IsSet,
+    S::ProjectId: blob_storage_integration_status_response_builder::IsSet,
+    S::SyncStatus: blob_storage_integration_status_response_builder::IsSet,
+    S::Enabled: blob_storage_integration_status_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> BlobStorageIntegrationStatusResponse {
+        self.build_internal()
     }
 }
 

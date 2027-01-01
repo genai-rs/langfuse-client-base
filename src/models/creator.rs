@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// Creator : User who created the resource, or `null` when no user can be resolved.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = creator_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Creator {
     /// User identifier.
     #[serde(rename = "id")]
@@ -26,6 +27,17 @@ impl Creator {
     /// User who created the resource, or `null` when no user can be resolved.
     pub fn new(id: String, name: Option<String>) -> Creator {
         Creator { id, name }
+    }
+}
+
+impl<S: creator_builder::State> CreatorBuilder<S>
+where
+    S::Id: creator_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Creator {
+        self.build_internal()
     }
 }
 

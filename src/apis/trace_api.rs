@@ -63,7 +63,7 @@ pub enum TraceListError {
 }
 
 /// Delete a specific trace
-#[bon::builder]
+#[bon::builder(state_mod = trace_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn trace_delete(
     configuration: &configuration::Configuration,
     trace_id: &str,
@@ -152,8 +152,21 @@ pub async fn trace_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: trace_delete_builder::State> TraceDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: trace_delete_builder::IsSet,
+    S::TraceId: trace_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::DeleteTraceResponse, Error<TraceDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete multiple traces
-#[bon::builder]
+#[bon::builder(state_mod = trace_delete_multiple_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn trace_delete_multiple(
     configuration: &configuration::Configuration,
     trace_delete_multiple_request: &models::TraceDeleteMultipleRequest,
@@ -239,9 +252,24 @@ pub async fn trace_delete_multiple(
     }
 }
 
+#[allow(deprecated)]
+impl<S: trace_delete_multiple_builder::State> TraceDeleteMultipleBuilder<'_, '_, '_, S>
+where
+    S::Configuration: trace_delete_multiple_builder::IsSet,
+    S::TraceDeleteMultipleRequest: trace_delete_multiple_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeleteTraceResponse, Error<TraceDeleteMultipleError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. In Langfuse v4, read span and trace data via `GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>`. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get a specific trace
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = trace_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn trace_get(
     configuration: &configuration::Configuration,
     trace_id: &str,
@@ -335,9 +363,22 @@ pub async fn trace_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: trace_get_builder::State> TraceGetBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: trace_get_builder::IsSet,
+    S::TraceId: trace_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::TraceWithFullDetails, Error<TraceGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. In Langfuse v4, read span and trace data via `GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>`. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get list of traces
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = trace_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn trace_list(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -493,5 +534,17 @@ pub async fn trace_list(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: trace_list_builder::State> TraceListBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: trace_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Traces, Error<TraceListError>> {
+        self.call_internal().await
     }
 }

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = delete_membership_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DeleteMembershipRequest {
     #[serde(rename = "userId")]
     pub user_id: String,
@@ -20,6 +21,17 @@ pub struct DeleteMembershipRequest {
 impl DeleteMembershipRequest {
     pub fn new(user_id: String) -> DeleteMembershipRequest {
         DeleteMembershipRequest { user_id }
+    }
+}
+
+impl<S: delete_membership_request_builder::State> DeleteMembershipRequestBuilder<S>
+where
+    S::UserId: delete_membership_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DeleteMembershipRequest {
+        self.build_internal()
     }
 }
 

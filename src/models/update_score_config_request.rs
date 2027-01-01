@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = update_score_config_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpdateScoreConfigRequest {
     /// The status of the score config showing if it is archived or not
     #[serde(
@@ -74,6 +75,14 @@ impl UpdateScoreConfigRequest {
             max_value: None,
             description: None,
         }
+    }
+}
+
+impl<S: update_score_config_request_builder::State> UpdateScoreConfigRequestBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpdateScoreConfigRequest {
+        self.build_internal()
     }
 }
 

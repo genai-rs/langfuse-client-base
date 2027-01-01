@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// OpenAiCompletionUsageSchema : OpenAI Usage schema from (Chat-)Completion APIs
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = open_ai_completion_usage_schema_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OpenAiCompletionUsageSchema {
     #[serde(rename = "prompt_tokens")]
     pub prompt_tokens: i64,
@@ -50,6 +51,19 @@ impl OpenAiCompletionUsageSchema {
             prompt_tokens_details: None,
             completion_tokens_details: None,
         }
+    }
+}
+
+impl<S: open_ai_completion_usage_schema_builder::State> OpenAiCompletionUsageSchemaBuilder<S>
+where
+    S::PromptTokens: open_ai_completion_usage_schema_builder::IsSet,
+    S::CompletionTokens: open_ai_completion_usage_schema_builder::IsSet,
+    S::TotalTokens: open_ai_completion_usage_schema_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OpenAiCompletionUsageSchema {
+        self.build_internal()
     }
 }
 

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_score_batch_error_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateScoreBatchError {
     #[serde(rename = "message")]
     pub message: String,
@@ -20,6 +21,17 @@ pub struct CreateScoreBatchError {
 impl CreateScoreBatchError {
     pub fn new(message: String) -> CreateScoreBatchError {
         CreateScoreBatchError { message }
+    }
+}
+
+impl<S: create_score_batch_error_builder::State> CreateScoreBatchErrorBuilder<S>
+where
+    S::Message: create_score_batch_error_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateScoreBatchError {
+        self.build_internal()
     }
 }
 

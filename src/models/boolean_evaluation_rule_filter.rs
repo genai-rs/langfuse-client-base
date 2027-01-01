@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = boolean_evaluation_rule_filter_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BooleanEvaluationRuleFilter {
     /// Column to filter on.
     #[serde(rename = "column")]
@@ -34,6 +35,19 @@ impl BooleanEvaluationRuleFilter {
             operator,
             value,
         }
+    }
+}
+
+impl<S: boolean_evaluation_rule_filter_builder::State> BooleanEvaluationRuleFilterBuilder<S>
+where
+    S::Column: boolean_evaluation_rule_filter_builder::IsSet,
+    S::Operator: boolean_evaluation_rule_filter_builder::IsSet,
+    S::Value: boolean_evaluation_rule_filter_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> BooleanEvaluationRuleFilter {
+        self.build_internal()
     }
 }
 

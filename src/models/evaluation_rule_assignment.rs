@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// EvaluationRuleAssignment : Evaluation-rule assignment associated with this evaluator.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluation_rule_assignment_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluationRuleAssignment {
     /// Stable identifier of the assigned evaluation rule.
     #[serde(rename = "evaluationRuleId")]
@@ -35,6 +36,17 @@ impl EvaluationRuleAssignment {
             evaluation_rule_id,
             variable_mapping_override: None,
         }
+    }
+}
+
+impl<S: evaluation_rule_assignment_builder::State> EvaluationRuleAssignmentBuilder<S>
+where
+    S::EvaluationRuleId: evaluation_rule_assignment_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluationRuleAssignment {
+        self.build_internal()
     }
 }
 

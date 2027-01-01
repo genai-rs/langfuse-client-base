@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_version_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetVersion {
     #[serde(rename = "facetId")]
     pub facet_id: String,
@@ -23,6 +24,18 @@ pub struct UnstableTopicFacetVersion {
 impl UnstableTopicFacetVersion {
     pub fn new(facet_id: String, version: i64) -> UnstableTopicFacetVersion {
         UnstableTopicFacetVersion { facet_id, version }
+    }
+}
+
+impl<S: unstable_topic_facet_version_builder::State> UnstableTopicFacetVersionBuilder<S>
+where
+    S::FacetId: unstable_topic_facet_version_builder::IsSet,
+    S::Version: unstable_topic_facet_version_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetVersion {
+        self.build_internal()
     }
 }
 

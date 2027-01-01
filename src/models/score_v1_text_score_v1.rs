@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = score_v1_text_score_v1_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScoreV1TextScoreV1 {
     #[serde(rename = "id")]
     pub id: String,
@@ -101,6 +102,26 @@ impl ScoreV1TextScoreV1 {
             string_value,
             data_type,
         }
+    }
+}
+
+impl<S: score_v1_text_score_v1_builder::State> ScoreV1TextScoreV1Builder<S>
+where
+    S::Id: score_v1_text_score_v1_builder::IsSet,
+    S::TraceId: score_v1_text_score_v1_builder::IsSet,
+    S::Name: score_v1_text_score_v1_builder::IsSet,
+    S::Source: score_v1_text_score_v1_builder::IsSet,
+    S::Timestamp: score_v1_text_score_v1_builder::IsSet,
+    S::CreatedAt: score_v1_text_score_v1_builder::IsSet,
+    S::UpdatedAt: score_v1_text_score_v1_builder::IsSet,
+    S::Environment: score_v1_text_score_v1_builder::IsSet,
+    S::StringValue: score_v1_text_score_v1_builder::IsSet,
+    S::DataType: score_v1_text_score_v1_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScoreV1TextScoreV1 {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_multi_query_formula_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardMultiQueryFormula {
     #[serde(rename = "id")]
     pub id: String,
@@ -47,6 +48,21 @@ impl UnstableDashboardMultiQueryFormula {
             format,
             hidden: None,
         }
+    }
+}
+
+impl<S: unstable_dashboard_multi_query_formula_builder::State>
+    UnstableDashboardMultiQueryFormulaBuilder<S>
+where
+    S::Id: unstable_dashboard_multi_query_formula_builder::IsSet,
+    S::Label: unstable_dashboard_multi_query_formula_builder::IsSet,
+    S::Expression: unstable_dashboard_multi_query_formula_builder::IsSet,
+    S::Format: unstable_dashboard_multi_query_formula_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardMultiQueryFormula {
+        self.build_internal()
     }
 }
 

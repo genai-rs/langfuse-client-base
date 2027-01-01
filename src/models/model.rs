@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// Model : Model definition used for calculating USD cost from usage submitted with observations.  Models can have either simple flat pricing or tiered pricing: - Flat pricing: Single price per usage type (legacy, but still supported) - Tiered pricing: Multiple pricing tiers with conditional matching based on usage patterns or observation attributes  The pricing tiers approach is recommended for models with usage-based pricing variations. When using tiered pricing, the flat price fields (inputPrice, outputPrice, prices) are populated from the default tier for backward compatibility.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = model_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Model {
     #[serde(rename = "id")]
     pub id: String,
@@ -95,6 +96,24 @@ impl Model {
             prices,
             pricing_tiers,
         }
+    }
+}
+
+impl<S: model_builder::State> ModelBuilder<S>
+where
+    S::Id: model_builder::IsSet,
+    S::ModelName: model_builder::IsSet,
+    S::MatchPattern: model_builder::IsSet,
+    S::Scope: model_builder::IsSet,
+    S::IsLangfuseManaged: model_builder::IsSet,
+    S::CreatedAt: model_builder::IsSet,
+    S::Prices: model_builder::IsSet,
+    S::PricingTiers: model_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Model {
+        self.build_internal()
     }
 }
 

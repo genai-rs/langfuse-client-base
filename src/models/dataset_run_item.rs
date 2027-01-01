@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = dataset_run_item_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DatasetRunItem {
     #[serde(rename = "id")]
     pub id: String,
@@ -53,6 +54,23 @@ impl DatasetRunItem {
             created_at,
             updated_at,
         }
+    }
+}
+
+impl<S: dataset_run_item_builder::State> DatasetRunItemBuilder<S>
+where
+    S::Id: dataset_run_item_builder::IsSet,
+    S::DatasetRunId: dataset_run_item_builder::IsSet,
+    S::DatasetRunName: dataset_run_item_builder::IsSet,
+    S::DatasetItemId: dataset_run_item_builder::IsSet,
+    S::TraceId: dataset_run_item_builder::IsSet,
+    S::CreatedAt: dataset_run_item_builder::IsSet,
+    S::UpdatedAt: dataset_run_item_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DatasetRunItem {
+        self.build_internal()
     }
 }
 

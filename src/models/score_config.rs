@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// ScoreConfig : Configuration for a score
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = score_config_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScoreConfig {
     #[serde(rename = "id")]
     pub id: String,
@@ -89,6 +90,23 @@ impl ScoreConfig {
             categories: None,
             description: None,
         }
+    }
+}
+
+impl<S: score_config_builder::State> ScoreConfigBuilder<S>
+where
+    S::Id: score_config_builder::IsSet,
+    S::Name: score_config_builder::IsSet,
+    S::CreatedAt: score_config_builder::IsSet,
+    S::UpdatedAt: score_config_builder::IsSet,
+    S::ProjectId: score_config_builder::IsSet,
+    S::DataType: score_config_builder::IsSet,
+    S::IsArchived: score_config_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScoreConfig {
+        self.build_internal()
     }
 }
 

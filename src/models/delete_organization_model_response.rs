@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = delete_organization_model_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DeleteOrganizationModelResponse {
     #[serde(rename = "message")]
     pub message: String,
@@ -20,6 +21,17 @@ pub struct DeleteOrganizationModelResponse {
 impl DeleteOrganizationModelResponse {
     pub fn new(message: String) -> DeleteOrganizationModelResponse {
         DeleteOrganizationModelResponse { message }
+    }
+}
+
+impl<S: delete_organization_model_response_builder::State> DeleteOrganizationModelResponseBuilder<S>
+where
+    S::Message: delete_organization_model_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DeleteOrganizationModelResponse {
+        self.build_internal()
     }
 }
 

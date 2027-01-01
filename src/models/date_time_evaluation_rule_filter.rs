@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = date_time_evaluation_rule_filter_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DateTimeEvaluationRuleFilter {
     /// Column to filter on.
     #[serde(rename = "column")]
@@ -35,6 +36,19 @@ impl DateTimeEvaluationRuleFilter {
             operator,
             value,
         }
+    }
+}
+
+impl<S: date_time_evaluation_rule_filter_builder::State> DateTimeEvaluationRuleFilterBuilder<S>
+where
+    S::Column: date_time_evaluation_rule_filter_builder::IsSet,
+    S::Operator: date_time_evaluation_rule_filter_builder::IsSet,
+    S::Value: date_time_evaluation_rule_filter_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DateTimeEvaluationRuleFilter {
+        self.build_internal()
     }
 }
 

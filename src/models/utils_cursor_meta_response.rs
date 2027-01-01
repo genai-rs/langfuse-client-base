@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// UtilsCursorMetaResponse : Metadata for cursor-based pagination.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = utils_cursor_meta_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UtilsCursorMetaResponse {
     /// Opaque cursor for the next page. Omitted when there is no next page.
     #[serde(
@@ -28,6 +29,14 @@ impl UtilsCursorMetaResponse {
     /// Metadata for cursor-based pagination.
     pub fn new() -> UtilsCursorMetaResponse {
         UtilsCursorMetaResponse { cursor: None }
+    }
+}
+
+impl<S: utils_cursor_meta_response_builder::State> UtilsCursorMetaResponseBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UtilsCursorMetaResponse {
+        self.build_internal()
     }
 }
 

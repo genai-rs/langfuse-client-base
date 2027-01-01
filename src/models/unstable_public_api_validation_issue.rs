@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstablePublicApiValidationIssue : A validation issue returned for malformed request bodies or query parameters.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_public_api_validation_issue_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstablePublicApiValidationIssue {
     #[serde(rename = "code")]
     pub code: String,
@@ -34,6 +35,20 @@ impl UnstablePublicApiValidationIssue {
             message,
             path,
         }
+    }
+}
+
+impl<S: unstable_public_api_validation_issue_builder::State>
+    UnstablePublicApiValidationIssueBuilder<S>
+where
+    S::Code: unstable_public_api_validation_issue_builder::IsSet,
+    S::Message: unstable_public_api_validation_issue_builder::IsSet,
+    S::Path: unstable_public_api_validation_issue_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstablePublicApiValidationIssue {
+        self.build_internal()
     }
 }
 

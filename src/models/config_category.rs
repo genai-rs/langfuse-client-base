@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = config_category_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ConfigCategory {
     #[serde(rename = "value")]
     pub value: f64,
@@ -22,6 +23,18 @@ pub struct ConfigCategory {
 impl ConfigCategory {
     pub fn new(value: f64, label: String) -> ConfigCategory {
         ConfigCategory { value, label }
+    }
+}
+
+impl<S: config_category_builder::State> ConfigCategoryBuilder<S>
+where
+    S::Value: config_category_builder::IsSet,
+    S::Label: config_category_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ConfigCategory {
+        self.build_internal()
     }
 }
 

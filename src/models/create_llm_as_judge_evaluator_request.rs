@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_llm_as_judge_evaluator_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateLlmAsJudgeEvaluatorRequest {
     /// Human-readable evaluator name. Names are not identifiers and do not need to be unique.
     #[serde(rename = "name")]
@@ -60,6 +61,21 @@ impl CreateLlmAsJudgeEvaluatorRequest {
             variable_mapping: None,
             output_definition,
         }
+    }
+}
+
+impl<S: create_llm_as_judge_evaluator_request_builder::State>
+    CreateLlmAsJudgeEvaluatorRequestBuilder<S>
+where
+    S::Name: create_llm_as_judge_evaluator_request_builder::IsSet,
+    S::Type: create_llm_as_judge_evaluator_request_builder::IsSet,
+    S::Prompt: create_llm_as_judge_evaluator_request_builder::IsSet,
+    S::OutputDefinition: create_llm_as_judge_evaluator_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateLlmAsJudgeEvaluatorRequest {
+        self.build_internal()
     }
 }
 

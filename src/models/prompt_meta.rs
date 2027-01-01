@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = prompt_meta_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PromptMeta {
     #[serde(rename = "name")]
     pub name: String,
@@ -50,6 +51,22 @@ impl PromptMeta {
             last_updated_at,
             last_config,
         }
+    }
+}
+
+impl<S: prompt_meta_builder::State> PromptMetaBuilder<S>
+where
+    S::Name: prompt_meta_builder::IsSet,
+    S::Type: prompt_meta_builder::IsSet,
+    S::Versions: prompt_meta_builder::IsSet,
+    S::Labels: prompt_meta_builder::IsSet,
+    S::Tags: prompt_meta_builder::IsSet,
+    S::LastUpdatedAt: prompt_meta_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PromptMeta {
+        self.build_internal()
     }
 }
 

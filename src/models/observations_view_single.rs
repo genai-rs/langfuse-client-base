@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = observations_view_single_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ObservationsViewSingle {
     /// The unique identifier of the observation
     #[serde(rename = "id")]
@@ -186,6 +187,24 @@ impl ObservationsViewSingle {
             time_to_first_token,
             _deprecation: None,
         }
+    }
+}
+
+impl<S: observations_view_single_builder::State> ObservationsViewSingleBuilder<S>
+where
+    S::Id: observations_view_single_builder::IsSet,
+    S::Type: observations_view_single_builder::IsSet,
+    S::StartTime: observations_view_single_builder::IsSet,
+    S::Usage: observations_view_single_builder::IsSet,
+    S::Level: observations_view_single_builder::IsSet,
+    S::UsageDetails: observations_view_single_builder::IsSet,
+    S::CostDetails: observations_view_single_builder::IsSet,
+    S::Environment: observations_view_single_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ObservationsViewSingle {
+        self.build_internal()
     }
 }
 

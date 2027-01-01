@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_comment_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateCommentRequest {
     /// The id of the project to attach the comment to.
     #[serde(rename = "projectId")]
@@ -49,6 +50,20 @@ impl CreateCommentRequest {
             content,
             author_user_id: None,
         }
+    }
+}
+
+impl<S: create_comment_request_builder::State> CreateCommentRequestBuilder<S>
+where
+    S::ProjectId: create_comment_request_builder::IsSet,
+    S::ObjectType: create_comment_request_builder::IsSet,
+    S::ObjectId: create_comment_request_builder::IsSet,
+    S::Content: create_comment_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateCommentRequest {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// EvaluatorModelConfig : Explicit model configuration for an evaluator.  If the complete `modelConfig` is `null`, Langfuse uses the project's default evaluation model. If provided, the model must be available to the project when the evaluator or evaluation rule is enabled.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluator_model_config_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluatorModelConfig {
     /// Provider identifier, for example `openai` or `anthropic`.  To discover valid values for the current project, call `GET /api/public/llm-connections` and use one of the returned `provider` values.
     #[serde(rename = "provider")]
@@ -26,6 +27,18 @@ impl EvaluatorModelConfig {
     /// Explicit model configuration for an evaluator.  If the complete `modelConfig` is `null`, Langfuse uses the project's default evaluation model. If provided, the model must be available to the project when the evaluator or evaluation rule is enabled.
     pub fn new(provider: String, model: String) -> EvaluatorModelConfig {
         EvaluatorModelConfig { provider, model }
+    }
+}
+
+impl<S: evaluator_model_config_builder::State> EvaluatorModelConfigBuilder<S>
+where
+    S::Provider: evaluator_model_config_builder::IsSet,
+    S::Model: evaluator_model_config_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluatorModelConfig {
+        self.build_internal()
     }
 }
 

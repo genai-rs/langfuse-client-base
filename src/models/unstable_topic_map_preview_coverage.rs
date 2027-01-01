@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_map_preview_coverage_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicMapPreviewCoverage {
     #[serde(rename = "facetId")]
     pub facet_id: String,
@@ -34,6 +35,20 @@ impl UnstableTopicMapPreviewCoverage {
             version,
             summarized_count,
         }
+    }
+}
+
+impl<S: unstable_topic_map_preview_coverage_builder::State>
+    UnstableTopicMapPreviewCoverageBuilder<S>
+where
+    S::FacetId: unstable_topic_map_preview_coverage_builder::IsSet,
+    S::Version: unstable_topic_map_preview_coverage_builder::IsSet,
+    S::SummarizedCount: unstable_topic_map_preview_coverage_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicMapPreviewCoverage {
+        self.build_internal()
     }
 }
 

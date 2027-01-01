@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// CreateScoreBatchResults : Acceptance counts and errors (HTTP 207).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_score_batch_results_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateScoreBatchResults {
     #[serde(rename = "accepted")]
     pub accepted: i64,
@@ -35,6 +36,19 @@ impl CreateScoreBatchResults {
             rejected,
             errors,
         }
+    }
+}
+
+impl<S: create_score_batch_results_builder::State> CreateScoreBatchResultsBuilder<S>
+where
+    S::Accepted: create_score_batch_results_builder::IsSet,
+    S::Rejected: create_score_batch_results_builder::IsSet,
+    S::Errors: create_score_batch_results_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateScoreBatchResults {
+        self.build_internal()
     }
 }
 

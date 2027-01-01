@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = audit_log_export_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct AuditLogExportResponse {
     #[serde(rename = "id")]
     pub id: String,
@@ -136,6 +137,33 @@ impl AuditLogExportResponse {
             created_at,
             updated_at,
         }
+    }
+}
+
+impl<S: audit_log_export_response_builder::State> AuditLogExportResponseBuilder<S>
+where
+    S::Id: audit_log_export_response_builder::IsSet,
+    S::OrgId: audit_log_export_response_builder::IsSet,
+    S::Type: audit_log_export_response_builder::IsSet,
+    S::BucketName: audit_log_export_response_builder::IsSet,
+    S::Region: audit_log_export_response_builder::IsSet,
+    S::AuthType: audit_log_export_response_builder::IsSet,
+    S::Prefix: audit_log_export_response_builder::IsSet,
+    S::ExportFrequency: audit_log_export_response_builder::IsSet,
+    S::Enabled: audit_log_export_response_builder::IsSet,
+    S::ForcePathStyle: audit_log_export_response_builder::IsSet,
+    S::FileType: audit_log_export_response_builder::IsSet,
+    S::ExportMode: audit_log_export_response_builder::IsSet,
+    S::Compressed: audit_log_export_response_builder::IsSet,
+    S::ExportFieldGroups: audit_log_export_response_builder::IsSet,
+    S::SyncStatus: audit_log_export_response_builder::IsSet,
+    S::CreatedAt: audit_log_export_response_builder::IsSet,
+    S::UpdatedAt: audit_log_export_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> AuditLogExportResponse {
+        self.build_internal()
     }
 }
 

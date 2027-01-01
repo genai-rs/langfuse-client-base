@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// OrganizationModel : Model definition used to calculate the USD cost of observations in the organization's projects.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = organization_model_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OrganizationModel {
     #[serde(rename = "id")]
     pub id: String,
@@ -54,6 +55,23 @@ impl OrganizationModel {
             created_at,
             updated_at,
         }
+    }
+}
+
+impl<S: organization_model_builder::State> OrganizationModelBuilder<S>
+where
+    S::Id: organization_model_builder::IsSet,
+    S::Scope: organization_model_builder::IsSet,
+    S::ModelName: organization_model_builder::IsSet,
+    S::MatchPattern: organization_model_builder::IsSet,
+    S::PricingTiers: organization_model_builder::IsSet,
+    S::CreatedAt: organization_model_builder::IsSet,
+    S::UpdatedAt: organization_model_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OrganizationModel {
+        self.build_internal()
     }
 }
 

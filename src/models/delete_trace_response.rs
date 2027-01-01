@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = delete_trace_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DeleteTraceResponse {
     #[serde(rename = "message")]
     pub message: String,
@@ -20,6 +21,17 @@ pub struct DeleteTraceResponse {
 impl DeleteTraceResponse {
     pub fn new(message: String) -> DeleteTraceResponse {
         DeleteTraceResponse { message }
+    }
+}
+
+impl<S: delete_trace_response_builder::State> DeleteTraceResponseBuilder<S>
+where
+    S::Message: delete_trace_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DeleteTraceResponse {
+        self.build_internal()
     }
 }
 

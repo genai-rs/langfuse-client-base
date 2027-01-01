@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = category_options_evaluation_rule_filter_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CategoryOptionsEvaluationRuleFilter {
     /// Object-valued column to filter on.
     #[serde(rename = "column")]
@@ -39,6 +40,21 @@ impl CategoryOptionsEvaluationRuleFilter {
             operator,
             value,
         }
+    }
+}
+
+impl<S: category_options_evaluation_rule_filter_builder::State>
+    CategoryOptionsEvaluationRuleFilterBuilder<S>
+where
+    S::Column: category_options_evaluation_rule_filter_builder::IsSet,
+    S::Key: category_options_evaluation_rule_filter_builder::IsSet,
+    S::Operator: category_options_evaluation_rule_filter_builder::IsSet,
+    S::Value: category_options_evaluation_rule_filter_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CategoryOptionsEvaluationRuleFilter {
+        self.build_internal()
     }
 }
 

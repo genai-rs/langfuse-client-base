@@ -27,7 +27,7 @@ pub enum LegacyScoreV1DeleteError {
 }
 
 /// Delete a score (supports both trace and session scores)
-#[bon::builder]
+#[bon::builder(state_mod = legacy_score_v1_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn legacy_score_v1_delete(
     configuration: &configuration::Configuration,
     score_id: &str,
@@ -102,5 +102,18 @@ pub async fn legacy_score_v1_delete(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: legacy_score_v1_delete_builder::State> LegacyScoreV1DeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: legacy_score_v1_delete_builder::IsSet,
+    S::ScoreId: legacy_score_v1_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<(), Error<LegacyScoreV1DeleteError>> {
+        self.call_internal().await
     }
 }

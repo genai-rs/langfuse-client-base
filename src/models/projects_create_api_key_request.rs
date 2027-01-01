@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = projects_create_api_key_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ProjectsCreateApiKeyRequest {
     /// Optional name for the API key. Cannot be provided together with note, even if either value is an empty string.
     #[serde(
@@ -74,6 +75,14 @@ impl ProjectsCreateApiKeyRequest {
             public_key: None,
             secret_key: None,
         }
+    }
+}
+
+impl<S: projects_create_api_key_request_builder::State> ProjectsCreateApiKeyRequestBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ProjectsCreateApiKeyRequest {
+        self.build_internal()
     }
 }
 

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = group_meta_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GroupMeta {
     #[serde(rename = "resourceType")]
     pub resource_type: String,
@@ -36,6 +37,20 @@ impl GroupMeta {
             last_modified,
             location,
         }
+    }
+}
+
+impl<S: group_meta_builder::State> GroupMetaBuilder<S>
+where
+    S::ResourceType: group_meta_builder::IsSet,
+    S::Created: group_meta_builder::IsSet,
+    S::LastModified: group_meta_builder::IsSet,
+    S::Location: group_meta_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> GroupMeta {
+        self.build_internal()
     }
 }
 

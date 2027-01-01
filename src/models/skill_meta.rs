@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = skill_meta_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SkillMeta {
     #[serde(rename = "name")]
     pub name: String,
@@ -49,6 +50,22 @@ impl SkillMeta {
             latest_version_last_updated_at,
             production_version,
         }
+    }
+}
+
+impl<S: skill_meta_builder::State> SkillMetaBuilder<S>
+where
+    S::Name: skill_meta_builder::IsSet,
+    S::Description: skill_meta_builder::IsSet,
+    S::Tags: skill_meta_builder::IsSet,
+    S::LatestVersion: skill_meta_builder::IsSet,
+    S::LatestVersionCreatedAt: skill_meta_builder::IsSet,
+    S::LatestVersionLastUpdatedAt: skill_meta_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SkillMeta {
+        self.build_internal()
     }
 }
 

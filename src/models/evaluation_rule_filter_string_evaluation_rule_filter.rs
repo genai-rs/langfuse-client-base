@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluation_rule_filter_string_evaluation_rule_filter_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluationRuleFilterStringEvaluationRuleFilter {
     /// Column to filter on.
     #[serde(rename = "column")]
@@ -38,6 +39,21 @@ impl EvaluationRuleFilterStringEvaluationRuleFilter {
             value,
             r#type,
         }
+    }
+}
+
+impl<S: evaluation_rule_filter_string_evaluation_rule_filter_builder::State>
+    EvaluationRuleFilterStringEvaluationRuleFilterBuilder<S>
+where
+    S::Column: evaluation_rule_filter_string_evaluation_rule_filter_builder::IsSet,
+    S::Operator: evaluation_rule_filter_string_evaluation_rule_filter_builder::IsSet,
+    S::Value: evaluation_rule_filter_string_evaluation_rule_filter_builder::IsSet,
+    S::Type: evaluation_rule_filter_string_evaluation_rule_filter_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluationRuleFilterStringEvaluationRuleFilter {
+        self.build_internal()
     }
 }
 

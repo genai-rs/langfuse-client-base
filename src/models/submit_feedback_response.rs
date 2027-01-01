@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = submit_feedback_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SubmitFeedbackResponse {
     /// Correlation ID for the submitted feedback.
     #[serde(rename = "id")]
@@ -21,6 +22,17 @@ pub struct SubmitFeedbackResponse {
 impl SubmitFeedbackResponse {
     pub fn new(id: String) -> SubmitFeedbackResponse {
         SubmitFeedbackResponse { id }
+    }
+}
+
+impl<S: submit_feedback_response_builder::State> SubmitFeedbackResponseBuilder<S>
+where
+    S::Id: submit_feedback_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SubmitFeedbackResponse {
+        self.build_internal()
     }
 }
 

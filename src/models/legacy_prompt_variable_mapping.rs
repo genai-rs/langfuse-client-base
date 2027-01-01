@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// LegacyPromptVariableMapping : **Deprecated:** Connects one prompt variable to data from a legacy trace or dataset evaluation rule.  `langfuseObject` selects the object kind. `objectName` separately selects a named observation and is `null` for trace and dataset-item mappings.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = legacy_prompt_variable_mapping_builder, finish_fn(vis = "", name = build_internal))]
 pub struct LegacyPromptVariableMapping {
     /// Explicitly marks this as a legacy mapping.
     #[serde(rename = "mappingType")]
@@ -56,6 +57,20 @@ impl LegacyPromptVariableMapping {
             source,
             json_path: None,
         }
+    }
+}
+
+impl<S: legacy_prompt_variable_mapping_builder::State> LegacyPromptVariableMappingBuilder<S>
+where
+    S::MappingType: legacy_prompt_variable_mapping_builder::IsSet,
+    S::Variable: legacy_prompt_variable_mapping_builder::IsSet,
+    S::LangfuseObject: legacy_prompt_variable_mapping_builder::IsSet,
+    S::Source: legacy_prompt_variable_mapping_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> LegacyPromptVariableMapping {
+        self.build_internal()
     }
 }
 

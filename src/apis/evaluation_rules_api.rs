@@ -87,7 +87,7 @@ pub enum EvaluationRulesUpdateError {
 }
 
 /// Create an evaluation rule using stable evaluator identifiers.  An evaluation rule defines **which** incoming observations or traces should be evaluated and how prompt variables should be populated.  Key behavior: - rule names are not identifiers and do not need to be unique - rules always use the latest version of each associated evaluator - an enabled rule requires at least one evaluator assignment - omit `target` to create an observation rule; set `target=trace` to evaluate the messages of whole traces. The target cannot be changed later. - omit `sampling` to evaluate every matching observation, or every matching trace for trace rules - omit `filter` to match every incoming observation, or every trace for trace rules - `datasetId` is the public filter name for selecting experiment datasets on observation rules  Trace rules accept only the trace filter columns and operators listed on `EvaluationRuleFilter`. Every `llm_as_judge` and `decision_model` assignment must read only `threads`, from the evaluator's default mapping or a rule-specific `variableMapping`; Langfuse does not fill one in. Observation rules reject `threads` mappings. Both are rejected with `400`.  Deployments that run `LANGFUSE_MIGRATION_V4_WRITE_MODE=legacy` do not write the events table that trace rules read, so creating a trace rule there returns `403`.
-#[bon::builder]
+#[bon::builder(state_mod = evaluation_rules_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluation_rules_create(
     configuration: &configuration::Configuration,
     create_evaluation_rule_request: &models::CreateEvaluationRuleRequest,
@@ -182,8 +182,21 @@ pub async fn evaluation_rules_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: evaluation_rules_create_builder::State> EvaluationRulesCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: evaluation_rules_create_builder::IsSet,
+    S::CreateEvaluationRuleRequest: evaluation_rules_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::EvaluationRule, Error<EvaluationRulesCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete an evaluation rule.  This removes the live-ingestion rule only. It does not delete associated evaluators or scores already produced by them.  Legacy rules can also be deleted. Their evaluators and previously produced scores are preserved.
-#[bon::builder]
+#[bon::builder(state_mod = evaluation_rules_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluation_rules_delete(
     configuration: &configuration::Configuration,
     evaluation_rule_id: &str,
@@ -278,8 +291,23 @@ pub async fn evaluation_rules_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: evaluation_rules_delete_builder::State> EvaluationRulesDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: evaluation_rules_delete_builder::IsSet,
+    S::EvaluationRuleId: evaluation_rules_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeletedEvaluationRule, Error<EvaluationRulesDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get one evaluation rule, including a legacy rule, by its stable identifier.
-#[bon::builder]
+#[bon::builder(state_mod = evaluation_rules_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluation_rules_get(
     configuration: &configuration::Configuration,
     evaluation_rule_id: &str,
@@ -374,8 +402,21 @@ pub async fn evaluation_rules_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: evaluation_rules_get_builder::State> EvaluationRulesGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: evaluation_rules_get_builder::IsSet,
+    S::EvaluationRuleId: evaluation_rules_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::EvaluationRule, Error<EvaluationRulesGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// List evaluation rules in newest-first creation order.  This includes legacy rules, so they can be inspected and migrated. Use `target` to list one kind of rule. Treat the cursor as opaque and return it unchanged.
-#[bon::builder]
+#[bon::builder(state_mod = evaluation_rules_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluation_rules_list(
     configuration: &configuration::Configuration,
     limit: Option<i64>,
@@ -479,8 +520,22 @@ pub async fn evaluation_rules_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: evaluation_rules_list_builder::State> EvaluationRulesListBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: evaluation_rules_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::EvaluationRulesPage, Error<EvaluationRulesListError>> {
+        self.call_internal().await
+    }
+}
+
 /// Update an evaluation rule by its stable identifier.  Provide only the fields to change. Providing `evaluatorAssignments` replaces the complete assignment list. Replacing the list with an empty array disables the rule. Setting `enabled=true` is rejected when the resulting assignment list is empty, including when both fields are sent in the same request.  A rule's `target` cannot be changed. Trace rules accept trace filter columns and only `threads` variable mappings; observation rules reject `threads` mappings. Both are rejected with `400`.  Legacy rules follow the existing lifecycle restrictions: they can be deactivated with `enabled=false`, but their name, filters, sampling, and evaluator assignments cannot be changed.
-#[bon::builder]
+#[bon::builder(state_mod = evaluation_rules_update_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluation_rules_update(
     configuration: &configuration::Configuration,
     evaluation_rule_id: &str,
@@ -578,5 +633,19 @@ pub async fn evaluation_rules_update(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: evaluation_rules_update_builder::State> EvaluationRulesUpdateBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: evaluation_rules_update_builder::IsSet,
+    S::EvaluationRuleId: evaluation_rules_update_builder::IsSet,
+    S::UpdateEvaluationRuleRequest: evaluation_rules_update_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::EvaluationRule, Error<EvaluationRulesUpdateError>> {
+        self.call_internal().await
     }
 }

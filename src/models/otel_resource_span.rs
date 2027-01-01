@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// OtelResourceSpan : Represents a collection of spans from a single resource as per OTLP specification
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = otel_resource_span_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OtelResourceSpan {
     #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
     pub resource: Option<models::OtelResource>,
@@ -34,6 +35,14 @@ impl OtelResourceSpan {
             resource: None,
             scope_spans: None,
         }
+    }
+}
+
+impl<S: otel_resource_span_builder::State> OtelResourceSpanBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OtelResourceSpan {
+        self.build_internal()
     }
 }
 

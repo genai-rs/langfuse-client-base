@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_multi_query_order_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardMultiQueryOrder {
     #[serde(rename = "field")]
     pub field: String,
@@ -26,6 +27,19 @@ impl UnstableDashboardMultiQueryOrder {
         direction: models::UnstableDashboardMultiQuerySortDirection,
     ) -> UnstableDashboardMultiQueryOrder {
         UnstableDashboardMultiQueryOrder { field, direction }
+    }
+}
+
+impl<S: unstable_dashboard_multi_query_order_builder::State>
+    UnstableDashboardMultiQueryOrderBuilder<S>
+where
+    S::Field: unstable_dashboard_multi_query_order_builder::IsSet,
+    S::Direction: unstable_dashboard_multi_query_order_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardMultiQueryOrder {
+        self.build_internal()
     }
 }
 

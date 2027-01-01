@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = organization_project_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OrganizationProject {
     #[serde(rename = "id")]
     pub id: String,
@@ -44,6 +45,20 @@ impl OrganizationProject {
             created_at,
             updated_at,
         }
+    }
+}
+
+impl<S: organization_project_builder::State> OrganizationProjectBuilder<S>
+where
+    S::Id: organization_project_builder::IsSet,
+    S::Name: organization_project_builder::IsSet,
+    S::CreatedAt: organization_project_builder::IsSet,
+    S::UpdatedAt: organization_project_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OrganizationProject {
+        self.build_internal()
     }
 }
 

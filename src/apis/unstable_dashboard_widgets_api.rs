@@ -86,7 +86,7 @@ pub enum UnstableDashboardWidgetsUpdateError {
 }
 
 /// Create a dashboard widget (a standalone chart definition you place on any dashboard).  This endpoint creates the widget only; place it on a dashboard via `POST /dashboards/{dashboardId}/placements`.  Supported views are `observations`, `scores-numeric`, `scores-boolean`, `scores-categorical`, and `billable-units`. The legacy `traces` view is not supported by this unstable API. Widgets are created as v2 internally.  `chartConfig` is optional and defaults to the plain config for `chartType`; when `chartConfig.type` is given it must match `chartType`.  Unstable API note: - This surface may evolve while dashboard/widget APIs are being finalized.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboard_widgets_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboard_widgets_create(
     configuration: &configuration::Configuration,
     unstable_create_dashboard_widget_request: &models::UnstableCreateDashboardWidgetRequest,
@@ -181,8 +181,24 @@ pub async fn unstable_dashboard_widgets_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboard_widgets_create_builder::State>
+    UnstableDashboardWidgetsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboard_widgets_create_builder::IsSet,
+    S::UnstableCreateDashboardWidgetRequest: unstable_dashboard_widgets_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboardWidget, Error<UnstableDashboardWidgetsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete a dashboard widget.  The API returns `409` while the widget is still placed on a dashboard. Remove those placements first.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboard_widgets_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboard_widgets_delete(
     configuration: &configuration::Configuration,
     widget_id: &str,
@@ -281,8 +297,27 @@ pub async fn unstable_dashboard_widgets_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboard_widgets_delete_builder::State>
+    UnstableDashboardWidgetsDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboard_widgets_delete_builder::IsSet,
+    S::WidgetId: unstable_dashboard_widgets_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::UnstableDeleteDashboardWidgetResponse,
+        Error<UnstableDashboardWidgetsDeleteError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Get a dashboard widget by id.  The response may use `view: traces` for legacy widgets.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboard_widgets_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboard_widgets_get(
     configuration: &configuration::Configuration,
     widget_id: &str,
@@ -377,8 +412,24 @@ pub async fn unstable_dashboard_widgets_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboard_widgets_get_builder::State>
+    UnstableDashboardWidgetsGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboard_widgets_get_builder::IsSet,
+    S::WidgetId: unstable_dashboard_widgets_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboardWidgetRead, Error<UnstableDashboardWidgetsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// List dashboard widgets in the project, ordered by most recently updated first.  Responses may include legacy `traces` widgets created before this API existed. New widgets cannot be created with `view: traces`.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboard_widgets_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboard_widgets_list(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -480,8 +531,23 @@ pub async fn unstable_dashboard_widgets_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboard_widgets_list_builder::State>
+    UnstableDashboardWidgetsListBuilder<'_, '_, S>
+where
+    S::Configuration: unstable_dashboard_widgets_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboardWidgetList, Error<UnstableDashboardWidgetsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// Update a dashboard widget.  All fields are optional; at least one field is required. Changing `chartType` without sending `chartConfig` resets the config to the new chart type's defaults. When `chartConfig.type` is given it must match the widget's (possibly updated) `chartType`.  `view` cannot be changed to the legacy `traces` value. Existing `traces` widgets may be updated on other fields.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboard_widgets_update_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboard_widgets_update(
     configuration: &configuration::Configuration,
     widget_id: &str,
@@ -576,5 +642,22 @@ pub async fn unstable_dashboard_widgets_update(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: unstable_dashboard_widgets_update_builder::State>
+    UnstableDashboardWidgetsUpdateBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboard_widgets_update_builder::IsSet,
+    S::WidgetId: unstable_dashboard_widgets_update_builder::IsSet,
+    S::UnstableUpdateDashboardWidgetRequest: unstable_dashboard_widgets_update_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboardWidget, Error<UnstableDashboardWidgetsUpdateError>> {
+        self.call_internal().await
     }
 }

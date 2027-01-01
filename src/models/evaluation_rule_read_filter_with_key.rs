@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluation_rule_read_filter_with_key_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluationRuleReadFilterWithKey {
     /// Stored filter type. This is not broken down into separate public response types.
     #[serde(rename = "type")]
@@ -47,6 +48,21 @@ impl EvaluationRuleReadFilterWithKey {
             value: None,
             key,
         }
+    }
+}
+
+impl<S: evaluation_rule_read_filter_with_key_builder::State>
+    EvaluationRuleReadFilterWithKeyBuilder<S>
+where
+    S::Type: evaluation_rule_read_filter_with_key_builder::IsSet,
+    S::Column: evaluation_rule_read_filter_with_key_builder::IsSet,
+    S::Operator: evaluation_rule_read_filter_with_key_builder::IsSet,
+    S::Key: evaluation_rule_read_filter_with_key_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluationRuleReadFilterWithKey {
+        self.build_internal()
     }
 }
 

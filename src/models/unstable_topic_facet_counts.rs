@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_counts_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetCounts {
     #[serde(rename = "facet")]
     pub facet: models::UnstableTopicFacetRef,
@@ -53,6 +54,22 @@ impl UnstableTopicFacetCounts {
             window,
             counts,
         }
+    }
+}
+
+impl<S: unstable_topic_facet_counts_builder::State> UnstableTopicFacetCountsBuilder<S>
+where
+    S::Facet: unstable_topic_facet_counts_builder::IsSet,
+    S::MapId: unstable_topic_facet_counts_builder::IsSet,
+    S::MapKind: unstable_topic_facet_counts_builder::IsSet,
+    S::MapName: unstable_topic_facet_counts_builder::IsSet,
+    S::Window: unstable_topic_facet_counts_builder::IsSet,
+    S::Counts: unstable_topic_facet_counts_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetCounts {
+        self.build_internal()
     }
 }
 

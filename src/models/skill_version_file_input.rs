@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = skill_version_file_input_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SkillVersionFileInput {
     #[serde(rename = "path")]
     pub path: String,
@@ -23,6 +24,18 @@ pub struct SkillVersionFileInput {
 impl SkillVersionFileInput {
     pub fn new(path: String, content: String) -> SkillVersionFileInput {
         SkillVersionFileInput { path, content }
+    }
+}
+
+impl<S: skill_version_file_input_builder::State> SkillVersionFileInputBuilder<S>
+where
+    S::Path: skill_version_file_input_builder::IsSet,
+    S::Content: skill_version_file_input_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SkillVersionFileInput {
+        self.build_internal()
     }
 }
 

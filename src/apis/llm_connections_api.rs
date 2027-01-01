@@ -87,7 +87,7 @@ pub enum LlmConnectionsUpsertOrganizationError {
 }
 
 /// Delete an LLM connection by id. Evaluators that depend on the deleted connection are automatically paused.
-#[bon::builder]
+#[bon::builder(state_mod = llm_connections_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn llm_connections_delete(
     configuration: &configuration::Configuration,
     id: &str,
@@ -176,8 +176,23 @@ pub async fn llm_connections_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: llm_connections_delete_builder::State> LlmConnectionsDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: llm_connections_delete_builder::IsSet,
+    S::Id: llm_connections_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeleteLlmConnectionResponse, Error<LlmConnectionsDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete an organization-level LLM connection by id. Evaluators in projects without an override for the provider are automatically paused. Requires an organization-scoped API key.
-#[bon::builder]
+#[bon::builder(state_mod = llm_connections_delete_organization_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn llm_connections_delete_organization(
     configuration: &configuration::Configuration,
     id: &str,
@@ -266,8 +281,25 @@ pub async fn llm_connections_delete_organization(
     }
 }
 
+#[allow(deprecated)]
+impl<S: llm_connections_delete_organization_builder::State>
+    LlmConnectionsDeleteOrganizationBuilder<'_, '_, '_, S>
+where
+    S::Configuration: llm_connections_delete_organization_builder::IsSet,
+    S::Id: llm_connections_delete_organization_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeleteLlmConnectionResponse, Error<LlmConnectionsDeleteOrganizationError>>
+    {
+        self.call_internal().await
+    }
+}
+
 /// Get all LLM connections in a project
-#[bon::builder]
+#[bon::builder(state_mod = llm_connections_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn llm_connections_list(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -360,8 +392,22 @@ pub async fn llm_connections_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: llm_connections_list_builder::State> LlmConnectionsListBuilder<'_, '_, S>
+where
+    S::Configuration: llm_connections_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::PaginatedLlmConnections, Error<LlmConnectionsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get all organization-level LLM connections. Requires an organization-scoped API key.
-#[bon::builder]
+#[bon::builder(state_mod = llm_connections_list_organization_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn llm_connections_list_organization(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -457,8 +503,23 @@ pub async fn llm_connections_list_organization(
     }
 }
 
+#[allow(deprecated)]
+impl<S: llm_connections_list_organization_builder::State>
+    LlmConnectionsListOrganizationBuilder<'_, '_, S>
+where
+    S::Configuration: llm_connections_list_organization_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::PaginatedLlmConnections, Error<LlmConnectionsListOrganizationError>> {
+        self.call_internal().await
+    }
+}
+
 /// Create or update an LLM connection. The connection is upserted on provider.
-#[bon::builder]
+#[bon::builder(state_mod = llm_connections_upsert_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn llm_connections_upsert(
     configuration: &configuration::Configuration,
     upsert_llm_connection_request: &models::UpsertLlmConnectionRequest,
@@ -544,8 +605,21 @@ pub async fn llm_connections_upsert(
     }
 }
 
+#[allow(deprecated)]
+impl<S: llm_connections_upsert_builder::State> LlmConnectionsUpsertBuilder<'_, '_, '_, S>
+where
+    S::Configuration: llm_connections_upsert_builder::IsSet,
+    S::UpsertLlmConnectionRequest: llm_connections_upsert_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::LlmConnection, Error<LlmConnectionsUpsertError>> {
+        self.call_internal().await
+    }
+}
+
 /// Create or update an organization-level LLM connection. The connection is upserted on provider and inherited by projects without a provider override. Requires an organization-scoped API key.
-#[bon::builder]
+#[bon::builder(state_mod = llm_connections_upsert_organization_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn llm_connections_upsert_organization(
     configuration: &configuration::Configuration,
     upsert_llm_connection_request: &models::UpsertLlmConnectionRequest,
@@ -631,5 +705,21 @@ pub async fn llm_connections_upsert_organization(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: llm_connections_upsert_organization_builder::State>
+    LlmConnectionsUpsertOrganizationBuilder<'_, '_, '_, S>
+where
+    S::Configuration: llm_connections_upsert_organization_builder::IsSet,
+    S::UpsertLlmConnectionRequest: llm_connections_upsert_organization_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::LlmConnection, Error<LlmConnectionsUpsertOrganizationError>> {
+        self.call_internal().await
     }
 }

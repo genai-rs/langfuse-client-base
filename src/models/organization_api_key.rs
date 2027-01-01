@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = organization_api_key_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OrganizationApiKey {
     #[serde(rename = "id")]
     pub id: String,
@@ -81,6 +82,20 @@ impl OrganizationApiKey {
             display_secret_key,
             role: None,
         }
+    }
+}
+
+impl<S: organization_api_key_builder::State> OrganizationApiKeyBuilder<S>
+where
+    S::Id: organization_api_key_builder::IsSet,
+    S::CreatedAt: organization_api_key_builder::IsSet,
+    S::PublicKey: organization_api_key_builder::IsSet,
+    S::DisplaySecretKey: organization_api_key_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OrganizationApiKey {
+        self.build_internal()
     }
 }
 

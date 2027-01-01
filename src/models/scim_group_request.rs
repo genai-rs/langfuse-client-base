@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_group_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimGroupRequest {
     #[serde(
         rename = "schemas",
@@ -49,6 +50,17 @@ impl ScimGroupRequest {
             external_id: None,
             members: None,
         }
+    }
+}
+
+impl<S: scim_group_request_builder::State> ScimGroupRequestBuilder<S>
+where
+    S::DisplayName: scim_group_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimGroupRequest {
+        self.build_internal()
     }
 }
 

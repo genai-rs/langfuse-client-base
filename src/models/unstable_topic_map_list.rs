@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_map_list_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicMapList {
     #[serde(rename = "data")]
     pub data: Vec<models::UnstableTopicMap>,
@@ -26,6 +27,18 @@ impl UnstableTopicMapList {
         meta: models::UtilsMetaResponse,
     ) -> UnstableTopicMapList {
         UnstableTopicMapList { data, meta }
+    }
+}
+
+impl<S: unstable_topic_map_list_builder::State> UnstableTopicMapListBuilder<S>
+where
+    S::Data: unstable_topic_map_list_builder::IsSet,
+    S::Meta: unstable_topic_map_list_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicMapList {
+        self.build_internal()
     }
 }
 

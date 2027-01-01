@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = annotation_queue_builder, finish_fn(vis = "", name = build_internal))]
 pub struct AnnotationQueue {
     #[serde(rename = "id")]
     pub id: String,
@@ -44,6 +45,21 @@ impl AnnotationQueue {
             created_at,
             updated_at,
         }
+    }
+}
+
+impl<S: annotation_queue_builder::State> AnnotationQueueBuilder<S>
+where
+    S::Id: annotation_queue_builder::IsSet,
+    S::Name: annotation_queue_builder::IsSet,
+    S::ScoreConfigIds: annotation_queue_builder::IsSet,
+    S::CreatedAt: annotation_queue_builder::IsSet,
+    S::UpdatedAt: annotation_queue_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> AnnotationQueue {
+        self.build_internal()
     }
 }
 

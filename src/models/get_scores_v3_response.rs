@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = get_scores_v3_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GetScoresV3Response {
     #[serde(rename = "data")]
     pub data: Vec<models::ScoreV3>,
@@ -23,6 +24,18 @@ pub struct GetScoresV3Response {
 impl GetScoresV3Response {
     pub fn new(data: Vec<models::ScoreV3>, meta: models::GetScoresV3Meta) -> GetScoresV3Response {
         GetScoresV3Response { data, meta }
+    }
+}
+
+impl<S: get_scores_v3_response_builder::State> GetScoresV3ResponseBuilder<S>
+where
+    S::Data: get_scores_v3_response_builder::IsSet,
+    S::Meta: get_scores_v3_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> GetScoresV3Response {
+        self.build_internal()
     }
 }
 

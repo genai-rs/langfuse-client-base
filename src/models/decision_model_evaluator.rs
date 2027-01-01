@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = decision_model_evaluator_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DecisionModelEvaluator {
     /// Stable identifier of this evaluator across all versions.
     #[serde(rename = "id")]
@@ -117,6 +118,32 @@ impl DecisionModelEvaluator {
             variable_mapping,
             model_config,
         }
+    }
+}
+
+impl<S: decision_model_evaluator_builder::State> DecisionModelEvaluatorBuilder<S>
+where
+    S::Id: decision_model_evaluator_builder::IsSet,
+    S::Name: decision_model_evaluator_builder::IsSet,
+    S::CreatedBy: decision_model_evaluator_builder::IsSet,
+    S::Status: decision_model_evaluator_builder::IsSet,
+    S::EvaluationRuleAssignments: decision_model_evaluator_builder::IsSet,
+    S::CreatedAt: decision_model_evaluator_builder::IsSet,
+    S::UpdatedAt: decision_model_evaluator_builder::IsSet,
+    S::VersionId: decision_model_evaluator_builder::IsSet,
+    S::Version: decision_model_evaluator_builder::IsSet,
+    S::VersionCreatedAt: decision_model_evaluator_builder::IsSet,
+    S::VersionCreatedBy: decision_model_evaluator_builder::IsSet,
+    S::Type: decision_model_evaluator_builder::IsSet,
+    S::Questions: decision_model_evaluator_builder::IsSet,
+    S::Variables: decision_model_evaluator_builder::IsSet,
+    S::VariableMapping: decision_model_evaluator_builder::IsSet,
+    S::ModelConfig: decision_model_evaluator_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DecisionModelEvaluator {
+        self.build_internal()
     }
 }
 

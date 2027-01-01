@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_default_sort_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidgetDefaultSort {
     #[serde(rename = "column")]
     pub column: String,
@@ -26,6 +27,19 @@ impl UnstableDashboardWidgetDefaultSort {
         order: models::UnstableDashboardWidgetSortOrder,
     ) -> UnstableDashboardWidgetDefaultSort {
         UnstableDashboardWidgetDefaultSort { column, order }
+    }
+}
+
+impl<S: unstable_dashboard_widget_default_sort_builder::State>
+    UnstableDashboardWidgetDefaultSortBuilder<S>
+where
+    S::Column: unstable_dashboard_widget_default_sort_builder::IsSet,
+    S::Order: unstable_dashboard_widget_default_sort_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidgetDefaultSort {
+        self.build_internal()
     }
 }
 

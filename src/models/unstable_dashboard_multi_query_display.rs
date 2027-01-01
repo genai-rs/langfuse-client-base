@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_multi_query_display_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardMultiQueryDisplay {
     #[serde(rename = "chartType")]
     pub chart_type: models::UnstableDashboardWidgetChartType,
@@ -74,6 +75,18 @@ impl UnstableDashboardMultiQueryDisplay {
             hide_unattributed_rows: None,
             time_buckets: None,
         }
+    }
+}
+
+impl<S: unstable_dashboard_multi_query_display_builder::State>
+    UnstableDashboardMultiQueryDisplayBuilder<S>
+where
+    S::ChartType: unstable_dashboard_multi_query_display_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardMultiQueryDisplay {
+        self.build_internal()
     }
 }
 

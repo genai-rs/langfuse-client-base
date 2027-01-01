@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_generation_event_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateGenerationEvent {
     /// UUID v4 that identifies the event
     #[serde(rename = "id")]
@@ -44,6 +45,19 @@ impl CreateGenerationEvent {
             metadata: None,
             body,
         }
+    }
+}
+
+impl<S: create_generation_event_builder::State> CreateGenerationEventBuilder<S>
+where
+    S::Id: create_generation_event_builder::IsSet,
+    S::Timestamp: create_generation_event_builder::IsSet,
+    S::Body: create_generation_event_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateGenerationEvent {
+        self.build_internal()
     }
 }
 

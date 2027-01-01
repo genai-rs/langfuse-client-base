@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = skill_version_file_reference_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SkillVersionFileReference {
     #[serde(rename = "path")]
     pub path: String,
@@ -23,6 +24,18 @@ pub struct SkillVersionFileReference {
 impl SkillVersionFileReference {
     pub fn new(path: String, sha256_hash: String) -> SkillVersionFileReference {
         SkillVersionFileReference { path, sha256_hash }
+    }
+}
+
+impl<S: skill_version_file_reference_builder::State> SkillVersionFileReferenceBuilder<S>
+where
+    S::Path: skill_version_file_reference_builder::IsSet,
+    S::Sha256Hash: skill_version_file_reference_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SkillVersionFileReference {
+        self.build_internal()
     }
 }
 

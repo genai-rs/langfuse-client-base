@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = update_decision_model_evaluator_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpdateDecisionModelEvaluatorRequest {
     /// New human-readable evaluator name.
     #[serde(
@@ -58,6 +59,21 @@ impl UpdateDecisionModelEvaluatorRequest {
             model_config,
             variable_mapping,
         }
+    }
+}
+
+impl<S: update_decision_model_evaluator_request_builder::State>
+    UpdateDecisionModelEvaluatorRequestBuilder<S>
+where
+    S::Type: update_decision_model_evaluator_request_builder::IsSet,
+    S::Questions: update_decision_model_evaluator_request_builder::IsSet,
+    S::ModelConfig: update_decision_model_evaluator_request_builder::IsSet,
+    S::VariableMapping: update_decision_model_evaluator_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpdateDecisionModelEvaluatorRequest {
+        self.build_internal()
     }
 }
 

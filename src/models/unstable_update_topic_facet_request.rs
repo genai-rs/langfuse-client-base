@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstableUpdateTopicFacetRequest : Supply at least one change in addition to `ifRevision`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_update_topic_facet_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableUpdateTopicFacetRequest {
     #[serde(rename = "ifRevision")]
     pub if_revision: String,
@@ -35,6 +36,18 @@ impl UnstableUpdateTopicFacetRequest {
             output_definition: None,
             output_config: None,
         }
+    }
+}
+
+impl<S: unstable_update_topic_facet_request_builder::State>
+    UnstableUpdateTopicFacetRequestBuilder<S>
+where
+    S::IfRevision: unstable_update_topic_facet_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableUpdateTopicFacetRequest {
+        self.build_internal()
     }
 }
 

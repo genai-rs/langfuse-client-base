@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidget {
     /// Optimistic edit revision. Classic widgets begin at zero.
     #[serde(
@@ -85,6 +86,27 @@ impl UnstableDashboardWidget {
             filters,
             chart_config,
         }
+    }
+}
+
+impl<S: unstable_dashboard_widget_builder::State> UnstableDashboardWidgetBuilder<S>
+where
+    S::Id: unstable_dashboard_widget_builder::IsSet,
+    S::CreatedAt: unstable_dashboard_widget_builder::IsSet,
+    S::UpdatedAt: unstable_dashboard_widget_builder::IsSet,
+    S::Name: unstable_dashboard_widget_builder::IsSet,
+    S::Description: unstable_dashboard_widget_builder::IsSet,
+    S::View: unstable_dashboard_widget_builder::IsSet,
+    S::ChartType: unstable_dashboard_widget_builder::IsSet,
+    S::Dimensions: unstable_dashboard_widget_builder::IsSet,
+    S::Metrics: unstable_dashboard_widget_builder::IsSet,
+    S::Filters: unstable_dashboard_widget_builder::IsSet,
+    S::ChartConfig: unstable_dashboard_widget_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidget {
+        self.build_internal()
     }
 }
 

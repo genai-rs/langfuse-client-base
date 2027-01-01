@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = skill_meta_list_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SkillMetaListResponse {
     #[serde(rename = "data")]
     pub data: Vec<models::SkillMeta>,
@@ -26,6 +27,18 @@ impl SkillMetaListResponse {
         meta: models::SkillListPagination,
     ) -> SkillMetaListResponse {
         SkillMetaListResponse { data, meta }
+    }
+}
+
+impl<S: skill_meta_list_response_builder::State> SkillMetaListResponseBuilder<S>
+where
+    S::Data: skill_meta_list_response_builder::IsSet,
+    S::Meta: skill_meta_list_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SkillMetaListResponse {
+        self.build_internal()
     }
 }
 

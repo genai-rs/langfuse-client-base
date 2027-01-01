@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = number_evaluation_rule_filter_builder, finish_fn(vis = "", name = build_internal))]
 pub struct NumberEvaluationRuleFilter {
     /// Column to filter on.
     #[serde(rename = "column")]
@@ -34,6 +35,19 @@ impl NumberEvaluationRuleFilter {
             operator,
             value,
         }
+    }
+}
+
+impl<S: number_evaluation_rule_filter_builder::State> NumberEvaluationRuleFilterBuilder<S>
+where
+    S::Column: number_evaluation_rule_filter_builder::IsSet,
+    S::Operator: number_evaluation_rule_filter_builder::IsSet,
+    S::Value: number_evaluation_rule_filter_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> NumberEvaluationRuleFilter {
+        self.build_internal()
     }
 }
 

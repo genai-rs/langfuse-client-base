@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = skill_file_content_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SkillFileContent {
     #[serde(rename = "sha256Hash")]
     pub sha256_hash: String,
@@ -25,6 +26,18 @@ impl SkillFileContent {
             sha256_hash,
             content,
         }
+    }
+}
+
+impl<S: skill_file_content_builder::State> SkillFileContentBuilder<S>
+where
+    S::Sha256Hash: skill_file_content_builder::IsSet,
+    S::Content: skill_file_content_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SkillFileContent {
+        self.build_internal()
     }
 }
 

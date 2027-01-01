@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_assignment_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicAssignment {
     #[serde(rename = "traceId")]
     pub trace_id: String,
@@ -76,6 +77,26 @@ impl UnstableTopicAssignment {
             topic: None,
             created_at,
         }
+    }
+}
+
+impl<S: unstable_topic_assignment_builder::State> UnstableTopicAssignmentBuilder<S>
+where
+    S::TraceId: unstable_topic_assignment_builder::IsSet,
+    S::Timestamp: unstable_topic_assignment_builder::IsSet,
+    S::FacetId: unstable_topic_assignment_builder::IsSet,
+    S::FacetName: unstable_topic_assignment_builder::IsSet,
+    S::FacetVersion: unstable_topic_assignment_builder::IsSet,
+    S::MapId: unstable_topic_assignment_builder::IsSet,
+    S::MapKind: unstable_topic_assignment_builder::IsSet,
+    S::MapName: unstable_topic_assignment_builder::IsSet,
+    S::Status: unstable_topic_assignment_builder::IsSet,
+    S::CreatedAt: unstable_topic_assignment_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicAssignment {
+        self.build_internal()
     }
 }
 

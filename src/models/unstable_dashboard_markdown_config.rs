@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_markdown_config_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardMarkdownConfig {
     #[serde(rename = "title")]
     pub title: String,
@@ -23,6 +24,18 @@ pub struct UnstableDashboardMarkdownConfig {
 impl UnstableDashboardMarkdownConfig {
     pub fn new(title: String, content: String) -> UnstableDashboardMarkdownConfig {
         UnstableDashboardMarkdownConfig { title, content }
+    }
+}
+
+impl<S: unstable_dashboard_markdown_config_builder::State> UnstableDashboardMarkdownConfigBuilder<S>
+where
+    S::Title: unstable_dashboard_markdown_config_builder::IsSet,
+    S::Content: unstable_dashboard_markdown_config_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardMarkdownConfig {
+        self.build_internal()
     }
 }
 

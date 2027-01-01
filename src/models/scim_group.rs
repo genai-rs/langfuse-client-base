@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_group_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimGroup {
     #[serde(rename = "schemas")]
     pub schemas: Vec<String>,
@@ -54,6 +55,20 @@ impl ScimGroup {
             members: None,
             meta,
         }
+    }
+}
+
+impl<S: scim_group_builder::State> ScimGroupBuilder<S>
+where
+    S::Schemas: scim_group_builder::IsSet,
+    S::Id: scim_group_builder::IsSet,
+    S::DisplayName: scim_group_builder::IsSet,
+    S::Meta: scim_group_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimGroup {
+        self.build_internal()
     }
 }
 
