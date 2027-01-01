@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = paginated_llm_connections_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PaginatedLlmConnections {
     #[serde(rename = "data")]
     pub data: Vec<models::LlmConnection>,
@@ -26,6 +27,18 @@ impl PaginatedLlmConnections {
         meta: models::UtilsMetaResponse,
     ) -> PaginatedLlmConnections {
         PaginatedLlmConnections { data, meta }
+    }
+}
+
+impl<S: paginated_llm_connections_builder::State> PaginatedLlmConnectionsBuilder<S>
+where
+    S::Data: paginated_llm_connections_builder::IsSet,
+    S::Meta: paginated_llm_connections_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PaginatedLlmConnections {
+        self.build_internal()
     }
 }
 

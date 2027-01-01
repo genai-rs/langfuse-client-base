@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_display_input_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetDisplayInput {
     /// Defaults to an empty list on creation. Omit on update to keep the current list, or send an empty list to show all labels.
     #[serde(
@@ -39,6 +40,16 @@ impl UnstableTopicFacetDisplayInput {
             hidden_labels: None,
             label_colors: None,
         }
+    }
+}
+
+impl<S: unstable_topic_facet_display_input_builder::State>
+    UnstableTopicFacetDisplayInputBuilder<S>
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetDisplayInput {
+        self.build_internal()
     }
 }
 

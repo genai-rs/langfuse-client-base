@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = ingestion_batch_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct IngestionBatchRequest {
     /// Batch of events to be ingested, discriminated by attribute `type`. From November 16, 2026 on Langfuse Cloud, only `score-create` events are accepted; all other event types are rejected.
     #[serde(rename = "batch")]
@@ -33,6 +34,17 @@ impl IngestionBatchRequest {
             batch,
             metadata: None,
         }
+    }
+}
+
+impl<S: ingestion_batch_request_builder::State> IngestionBatchRequestBuilder<S>
+where
+    S::Batch: ingestion_batch_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> IngestionBatchRequest {
+        self.build_internal()
     }
 }
 

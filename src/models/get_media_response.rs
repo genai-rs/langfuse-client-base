@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = get_media_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GetMediaResponse {
     /// The unique langfuse identifier of a media record
     #[serde(rename = "mediaId")]
@@ -50,6 +51,22 @@ impl GetMediaResponse {
             url,
             url_expiry,
         }
+    }
+}
+
+impl<S: get_media_response_builder::State> GetMediaResponseBuilder<S>
+where
+    S::MediaId: get_media_response_builder::IsSet,
+    S::ContentType: get_media_response_builder::IsSet,
+    S::ContentLength: get_media_response_builder::IsSet,
+    S::UploadedAt: get_media_response_builder::IsSet,
+    S::Url: get_media_response_builder::IsSet,
+    S::UrlExpiry: get_media_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> GetMediaResponse {
+        self.build_internal()
     }
 }
 

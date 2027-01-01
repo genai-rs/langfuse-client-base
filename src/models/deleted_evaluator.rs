@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// DeletedEvaluator : Confirmation returned after successful evaluator deletion.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = deleted_evaluator_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DeletedEvaluator {
     /// Identifier of the deleted evaluator.
     #[serde(rename = "id")]
@@ -23,6 +24,17 @@ impl DeletedEvaluator {
     /// Confirmation returned after successful evaluator deletion.
     pub fn new(id: String) -> DeletedEvaluator {
         DeletedEvaluator { id }
+    }
+}
+
+impl<S: deleted_evaluator_builder::State> DeletedEvaluatorBuilder<S>
+where
+    S::Id: deleted_evaluator_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DeletedEvaluator {
+        self.build_internal()
     }
 }
 

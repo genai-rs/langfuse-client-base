@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = null_evaluation_rule_filter_builder, finish_fn(vis = "", name = build_internal))]
 pub struct NullEvaluationRuleFilter {
     /// Column to filter on, for example `parentObservationId`.
     #[serde(rename = "column")]
@@ -35,6 +36,19 @@ impl NullEvaluationRuleFilter {
             operator,
             value,
         }
+    }
+}
+
+impl<S: null_evaluation_rule_filter_builder::State> NullEvaluationRuleFilterBuilder<S>
+where
+    S::Column: null_evaluation_rule_filter_builder::IsSet,
+    S::Operator: null_evaluation_rule_filter_builder::IsSet,
+    S::Value: null_evaluation_rule_filter_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> NullEvaluationRuleFilter {
+        self.build_internal()
     }
 }
 

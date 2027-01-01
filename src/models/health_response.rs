@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = health_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct HealthResponse {
     /// Langfuse server version
     #[serde(rename = "version")]
@@ -23,6 +24,18 @@ pub struct HealthResponse {
 impl HealthResponse {
     pub fn new(version: String, status: String) -> HealthResponse {
         HealthResponse { version, status }
+    }
+}
+
+impl<S: health_response_builder::State> HealthResponseBuilder<S>
+where
+    S::Version: health_response_builder::IsSet,
+    S::Status: health_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> HealthResponse {
+        self.build_internal()
     }
 }
 

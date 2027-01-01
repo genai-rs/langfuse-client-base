@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = chat_prompt_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ChatPrompt {
     #[serde(rename = "name")]
     pub name: String,
@@ -65,6 +66,21 @@ impl ChatPrompt {
             resolution_graph: None,
             prompt,
         }
+    }
+}
+
+impl<S: chat_prompt_builder::State> ChatPromptBuilder<S>
+where
+    S::Name: chat_prompt_builder::IsSet,
+    S::Version: chat_prompt_builder::IsSet,
+    S::Labels: chat_prompt_builder::IsSet,
+    S::Tags: chat_prompt_builder::IsSet,
+    S::Prompt: chat_prompt_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ChatPrompt {
+        self.build_internal()
     }
 }
 

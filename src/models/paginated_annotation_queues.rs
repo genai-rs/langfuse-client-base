@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = paginated_annotation_queues_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PaginatedAnnotationQueues {
     #[serde(rename = "data")]
     pub data: Vec<models::AnnotationQueue>,
@@ -26,6 +27,18 @@ impl PaginatedAnnotationQueues {
         meta: models::UtilsMetaResponse,
     ) -> PaginatedAnnotationQueues {
         PaginatedAnnotationQueues { data, meta }
+    }
+}
+
+impl<S: paginated_annotation_queues_builder::State> PaginatedAnnotationQueuesBuilder<S>
+where
+    S::Data: paginated_annotation_queues_builder::IsSet,
+    S::Meta: paginated_annotation_queues_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PaginatedAnnotationQueues {
+        self.build_internal()
     }
 }
 

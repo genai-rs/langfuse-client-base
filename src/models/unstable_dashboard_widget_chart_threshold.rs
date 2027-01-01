@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstableDashboardWidgetChartThreshold : The same threshold line charts draw. Number tiles use it to colour the value: warning is typically amber and critical is red.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_chart_threshold_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidgetChartThreshold {
     #[serde(rename = "value")]
     pub value: f64,
@@ -44,6 +45,20 @@ impl UnstableDashboardWidgetChartThreshold {
             color,
             label: None,
         }
+    }
+}
+
+impl<S: unstable_dashboard_widget_chart_threshold_builder::State>
+    UnstableDashboardWidgetChartThresholdBuilder<S>
+where
+    S::Value: unstable_dashboard_widget_chart_threshold_builder::IsSet,
+    S::Operator: unstable_dashboard_widget_chart_threshold_builder::IsSet,
+    S::Color: unstable_dashboard_widget_chart_threshold_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidgetChartThreshold {
+        self.build_internal()
     }
 }
 

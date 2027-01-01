@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = schema_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SchemaResource {
     #[serde(rename = "id")]
     pub id: String,
@@ -41,6 +42,21 @@ impl SchemaResource {
             attributes,
             meta,
         }
+    }
+}
+
+impl<S: schema_resource_builder::State> SchemaResourceBuilder<S>
+where
+    S::Id: schema_resource_builder::IsSet,
+    S::Name: schema_resource_builder::IsSet,
+    S::Description: schema_resource_builder::IsSet,
+    S::Attributes: schema_resource_builder::IsSet,
+    S::Meta: schema_resource_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SchemaResource {
+        self.build_internal()
     }
 }
 

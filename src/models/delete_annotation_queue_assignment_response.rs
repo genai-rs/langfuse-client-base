@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = delete_annotation_queue_assignment_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DeleteAnnotationQueueAssignmentResponse {
     #[serde(rename = "success")]
     pub success: bool,
@@ -20,6 +21,18 @@ pub struct DeleteAnnotationQueueAssignmentResponse {
 impl DeleteAnnotationQueueAssignmentResponse {
     pub fn new(success: bool) -> DeleteAnnotationQueueAssignmentResponse {
         DeleteAnnotationQueueAssignmentResponse { success }
+    }
+}
+
+impl<S: delete_annotation_queue_assignment_response_builder::State>
+    DeleteAnnotationQueueAssignmentResponseBuilder<S>
+where
+    S::Success: delete_annotation_queue_assignment_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DeleteAnnotationQueueAssignmentResponse {
+        self.build_internal()
     }
 }
 

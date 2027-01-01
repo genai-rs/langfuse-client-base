@@ -27,7 +27,7 @@ pub enum PromptVersionUpdateError {
 }
 
 /// Update labels for a specific prompt version
-#[bon::builder]
+#[bon::builder(state_mod = prompt_version_update_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn prompt_version_update(
     configuration: &configuration::Configuration,
     name: &str,
@@ -119,5 +119,20 @@ pub async fn prompt_version_update(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: prompt_version_update_builder::State> PromptVersionUpdateBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: prompt_version_update_builder::IsSet,
+    S::Name: prompt_version_update_builder::IsSet,
+    S::Version: prompt_version_update_builder::IsSet,
+    S::PromptVersionUpdateRequest: prompt_version_update_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Prompt, Error<PromptVersionUpdateError>> {
+        self.call_internal().await
     }
 }

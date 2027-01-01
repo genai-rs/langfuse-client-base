@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// CreateScoreBatchResponse : Batch accepted (HTTP 202).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_score_batch_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateScoreBatchResponse {
     #[serde(rename = "message")]
     pub message: String,
@@ -22,6 +23,17 @@ impl CreateScoreBatchResponse {
     /// Batch accepted (HTTP 202).
     pub fn new(message: String) -> CreateScoreBatchResponse {
         CreateScoreBatchResponse { message }
+    }
+}
+
+impl<S: create_score_batch_response_builder::State> CreateScoreBatchResponseBuilder<S>
+where
+    S::Message: create_score_batch_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateScoreBatchResponse {
+        self.build_internal()
     }
 }
 

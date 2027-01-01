@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluator_code_evaluator_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluatorCodeEvaluator {
     /// Stable identifier of this evaluator across all versions.
     #[serde(rename = "id")]
@@ -106,6 +107,30 @@ impl EvaluatorCodeEvaluator {
             source_code,
             source_code_language,
         }
+    }
+}
+
+impl<S: evaluator_code_evaluator_builder::State> EvaluatorCodeEvaluatorBuilder<S>
+where
+    S::Id: evaluator_code_evaluator_builder::IsSet,
+    S::Name: evaluator_code_evaluator_builder::IsSet,
+    S::CreatedBy: evaluator_code_evaluator_builder::IsSet,
+    S::Status: evaluator_code_evaluator_builder::IsSet,
+    S::EvaluationRuleAssignments: evaluator_code_evaluator_builder::IsSet,
+    S::CreatedAt: evaluator_code_evaluator_builder::IsSet,
+    S::UpdatedAt: evaluator_code_evaluator_builder::IsSet,
+    S::VersionId: evaluator_code_evaluator_builder::IsSet,
+    S::Version: evaluator_code_evaluator_builder::IsSet,
+    S::VersionCreatedAt: evaluator_code_evaluator_builder::IsSet,
+    S::VersionCreatedBy: evaluator_code_evaluator_builder::IsSet,
+    S::Type: evaluator_code_evaluator_builder::IsSet,
+    S::SourceCode: evaluator_code_evaluator_builder::IsSet,
+    S::SourceCodeLanguage: evaluator_code_evaluator_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluatorCodeEvaluator {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = paginated_organization_models_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PaginatedOrganizationModels {
     #[serde(rename = "data")]
     pub data: Vec<models::OrganizationModel>,
@@ -26,6 +27,18 @@ impl PaginatedOrganizationModels {
         meta: models::UtilsMetaResponse,
     ) -> PaginatedOrganizationModels {
         PaginatedOrganizationModels { data, meta }
+    }
+}
+
+impl<S: paginated_organization_models_builder::State> PaginatedOrganizationModelsBuilder<S>
+where
+    S::Data: paginated_organization_models_builder::IsSet,
+    S::Meta: paginated_organization_models_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PaginatedOrganizationModels {
+        self.build_internal()
     }
 }
 

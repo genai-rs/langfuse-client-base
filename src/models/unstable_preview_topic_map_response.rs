@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_preview_topic_map_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstablePreviewTopicMapResponse {
     /// Estimated number of distinct matching traces before sampling.
     #[serde(rename = "matchedTraceCount")]
@@ -39,6 +40,21 @@ impl UnstablePreviewTopicMapResponse {
             traces,
             coverage,
         }
+    }
+}
+
+impl<S: unstable_preview_topic_map_response_builder::State>
+    UnstablePreviewTopicMapResponseBuilder<S>
+where
+    S::MatchedTraceCount: unstable_preview_topic_map_response_builder::IsSet,
+    S::SampledTraceCount: unstable_preview_topic_map_response_builder::IsSet,
+    S::Traces: unstable_preview_topic_map_response_builder::IsSet,
+    S::Coverage: unstable_preview_topic_map_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstablePreviewTopicMapResponse {
+        self.build_internal()
     }
 }
 

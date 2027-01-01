@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_create_dashboard_widget_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableCreateDashboardWidgetRequest {
     #[serde(rename = "name")]
     pub name: String,
@@ -57,6 +58,23 @@ impl UnstableCreateDashboardWidgetRequest {
             chart_type,
             chart_config: None,
         }
+    }
+}
+
+impl<S: unstable_create_dashboard_widget_request_builder::State>
+    UnstableCreateDashboardWidgetRequestBuilder<S>
+where
+    S::Name: unstable_create_dashboard_widget_request_builder::IsSet,
+    S::View: unstable_create_dashboard_widget_request_builder::IsSet,
+    S::Dimensions: unstable_create_dashboard_widget_request_builder::IsSet,
+    S::Metrics: unstable_create_dashboard_widget_request_builder::IsSet,
+    S::Filters: unstable_create_dashboard_widget_request_builder::IsSet,
+    S::ChartType: unstable_create_dashboard_widget_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableCreateDashboardWidgetRequest {
+        self.build_internal()
     }
 }
 

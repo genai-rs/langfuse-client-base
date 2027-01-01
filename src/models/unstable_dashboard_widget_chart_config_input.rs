@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstableDashboardWidgetChartConfigInput : Input-side chart config. `type` is optional and defaults to the widget's `chartType`; when given it must match.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_chart_config_input_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidgetChartConfigInput {
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<models::UnstableDashboardWidgetChartType>,
@@ -63,6 +64,16 @@ impl UnstableDashboardWidgetChartConfigInput {
             thresholds: None,
             y_scale: None,
         }
+    }
+}
+
+impl<S: unstable_dashboard_widget_chart_config_input_builder::State>
+    UnstableDashboardWidgetChartConfigInputBuilder<S>
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidgetChartConfigInput {
+        self.build_internal()
     }
 }
 

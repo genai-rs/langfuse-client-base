@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = trace_delete_multiple_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct TraceDeleteMultipleRequest {
     /// List of trace IDs to delete
     #[serde(rename = "traceIds")]
@@ -21,6 +22,17 @@ pub struct TraceDeleteMultipleRequest {
 impl TraceDeleteMultipleRequest {
     pub fn new(trace_ids: Vec<String>) -> TraceDeleteMultipleRequest {
         TraceDeleteMultipleRequest { trace_ids }
+    }
+}
+
+impl<S: trace_delete_multiple_request_builder::State> TraceDeleteMultipleRequestBuilder<S>
+where
+    S::TraceIds: trace_delete_multiple_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> TraceDeleteMultipleRequest {
+        self.build_internal()
     }
 }
 

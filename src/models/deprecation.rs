@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// Deprecation : Migration signal returned by deprecated endpoints. Optional fields are omitted when they have no value.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = deprecation_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Deprecation {
     /// Human- and agent-readable summary of the deprecation and its replacement.
     #[serde(rename = "message")]
@@ -52,6 +53,17 @@ impl Deprecation {
             docs_url: None,
             sunset_at: None,
         }
+    }
+}
+
+impl<S: deprecation_builder::State> DeprecationBuilder<S>
+where
+    S::Message: deprecation_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Deprecation {
+        self.build_internal()
     }
 }
 

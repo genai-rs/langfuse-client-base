@@ -63,7 +63,7 @@ pub enum BlobStorageIntegrationsUpsertBlobStorageIntegrationError {
 }
 
 /// Delete a blob storage integration by ID (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = blob_storage_integrations_delete_blob_storage_integration_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn blob_storage_integrations_delete_blob_storage_integration(
     configuration: &configuration::Configuration,
     id: &str,
@@ -156,8 +156,27 @@ pub async fn blob_storage_integrations_delete_blob_storage_integration(
     }
 }
 
+#[allow(deprecated)]
+impl<S: blob_storage_integrations_delete_blob_storage_integration_builder::State>
+    BlobStorageIntegrationsDeleteBlobStorageIntegrationBuilder<'_, '_, '_, S>
+where
+    S::Configuration: blob_storage_integrations_delete_blob_storage_integration_builder::IsSet,
+    S::Id: blob_storage_integrations_delete_blob_storage_integration_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::BlobStorageIntegrationDeletionResponse,
+        Error<BlobStorageIntegrationsDeleteBlobStorageIntegrationError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Get the sync status of a blob storage integration by integration ID (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = blob_storage_integrations_get_blob_storage_integration_status_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn blob_storage_integrations_get_blob_storage_integration_status(
     configuration: &configuration::Configuration,
     id: &str,
@@ -250,8 +269,27 @@ pub async fn blob_storage_integrations_get_blob_storage_integration_status(
     }
 }
 
+#[allow(deprecated)]
+impl<S: blob_storage_integrations_get_blob_storage_integration_status_builder::State>
+    BlobStorageIntegrationsGetBlobStorageIntegrationStatusBuilder<'_, '_, '_, S>
+where
+    S::Configuration: blob_storage_integrations_get_blob_storage_integration_status_builder::IsSet,
+    S::Id: blob_storage_integrations_get_blob_storage_integration_status_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::BlobStorageIntegrationStatusResponse,
+        Error<BlobStorageIntegrationsGetBlobStorageIntegrationStatusError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Get all blob storage integrations for the organization (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = blob_storage_integrations_get_blob_storage_integrations_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn blob_storage_integrations_get_blob_storage_integrations(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -339,8 +377,26 @@ pub async fn blob_storage_integrations_get_blob_storage_integrations(
     }
 }
 
+#[allow(deprecated)]
+impl<S: blob_storage_integrations_get_blob_storage_integrations_builder::State>
+    BlobStorageIntegrationsGetBlobStorageIntegrationsBuilder<'_, '_, S>
+where
+    S::Configuration: blob_storage_integrations_get_blob_storage_integrations_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::BlobStorageIntegrationsResponse,
+        Error<BlobStorageIntegrationsGetBlobStorageIntegrationsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Create or update a blob storage integration for a specific project (requires organization-scoped API key). The configuration is validated by performing a test upload to the bucket.
-#[bon::builder]
+#[bon::builder(state_mod = blob_storage_integrations_upsert_blob_storage_integration_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn blob_storage_integrations_upsert_blob_storage_integration(
     configuration: &configuration::Configuration,
     create_blob_storage_integration_request: &models::CreateBlobStorageIntegrationRequest,
@@ -430,5 +486,25 @@ pub async fn blob_storage_integrations_upsert_blob_storage_integration(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: blob_storage_integrations_upsert_blob_storage_integration_builder::State>
+    BlobStorageIntegrationsUpsertBlobStorageIntegrationBuilder<'_, '_, '_, S>
+where
+    S::Configuration: blob_storage_integrations_upsert_blob_storage_integration_builder::IsSet,
+    S::CreateBlobStorageIntegrationRequest:
+        blob_storage_integrations_upsert_blob_storage_integration_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::BlobStorageIntegrationResponse,
+        Error<BlobStorageIntegrationsUpsertBlobStorageIntegrationError>,
+    > {
+        self.call_internal().await
     }
 }

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = prompt_meta_list_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PromptMetaListResponse {
     #[serde(rename = "data")]
     pub data: Vec<models::PromptMeta>,
@@ -26,6 +27,18 @@ impl PromptMetaListResponse {
         meta: models::UtilsMetaResponse,
     ) -> PromptMetaListResponse {
         PromptMetaListResponse { data, meta }
+    }
+}
+
+impl<S: prompt_meta_list_response_builder::State> PromptMetaListResponseBuilder<S>
+where
+    S::Data: prompt_meta_list_response_builder::IsSet,
+    S::Meta: prompt_meta_list_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PromptMetaListResponse {
+        self.build_internal()
     }
 }
 

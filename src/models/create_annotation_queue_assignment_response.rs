@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_annotation_queue_assignment_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateAnnotationQueueAssignmentResponse {
     #[serde(rename = "userId")]
     pub user_id: String,
@@ -32,6 +33,20 @@ impl CreateAnnotationQueueAssignmentResponse {
             queue_id,
             project_id,
         }
+    }
+}
+
+impl<S: create_annotation_queue_assignment_response_builder::State>
+    CreateAnnotationQueueAssignmentResponseBuilder<S>
+where
+    S::UserId: create_annotation_queue_assignment_response_builder::IsSet,
+    S::QueueId: create_annotation_queue_assignment_response_builder::IsSet,
+    S::ProjectId: create_annotation_queue_assignment_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateAnnotationQueueAssignmentResponse {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_multi_query_tab_source_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardMultiQueryTabSource {
     #[serde(rename = "id")]
     pub id: String,
@@ -62,6 +63,23 @@ impl UnstableDashboardMultiQueryTabSource {
             order_by: None,
             hidden: None,
         }
+    }
+}
+
+impl<S: unstable_dashboard_multi_query_tab_source_builder::State>
+    UnstableDashboardMultiQueryTabSourceBuilder<S>
+where
+    S::Id: unstable_dashboard_multi_query_tab_source_builder::IsSet,
+    S::Label: unstable_dashboard_multi_query_tab_source_builder::IsSet,
+    S::View: unstable_dashboard_multi_query_tab_source_builder::IsSet,
+    S::Metrics: unstable_dashboard_multi_query_tab_source_builder::IsSet,
+    S::Dimensions: unstable_dashboard_multi_query_tab_source_builder::IsSet,
+    S::Filters: unstable_dashboard_multi_query_tab_source_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardMultiQueryTabSource {
+        self.build_internal()
     }
 }
 

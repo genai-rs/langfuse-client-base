@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_billable_units_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableBillableUnitsResponse {
     #[serde(rename = "data")]
     pub data: Vec<models::UnstableBillableUnitsRow>,
@@ -32,6 +33,17 @@ impl UnstableBillableUnitsResponse {
             data,
             usage_recorded_from: None,
         }
+    }
+}
+
+impl<S: unstable_billable_units_response_builder::State> UnstableBillableUnitsResponseBuilder<S>
+where
+    S::Data: unstable_billable_units_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableBillableUnitsResponse {
+        self.build_internal()
     }
 }
 

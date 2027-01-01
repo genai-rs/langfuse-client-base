@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_preview_topic_map_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstablePreviewTopicMapRequest {
     #[serde(rename = "window")]
     pub window: models::UnstableTopicWindow,
@@ -57,6 +58,18 @@ impl UnstablePreviewTopicMapRequest {
             sample_limit: None,
             facets: None,
         }
+    }
+}
+
+impl<S: unstable_preview_topic_map_request_builder::State> UnstablePreviewTopicMapRequestBuilder<S>
+where
+    S::Window: unstable_preview_topic_map_request_builder::IsSet,
+    S::Filter: unstable_preview_topic_map_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstablePreviewTopicMapRequest {
+        self.build_internal()
     }
 }
 

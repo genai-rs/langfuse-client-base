@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// DecisionModelScoreCriterion : One level of a `score` question, ordered from lowest to highest.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = decision_model_score_criterion_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DecisionModelScoreCriterion {
     #[serde(rename = "description")]
     pub description: models::DecisionModelEntry,
@@ -23,6 +24,17 @@ impl DecisionModelScoreCriterion {
     /// One level of a `score` question, ordered from lowest to highest.
     pub fn new(description: models::DecisionModelEntry) -> DecisionModelScoreCriterion {
         DecisionModelScoreCriterion { description }
+    }
+}
+
+impl<S: decision_model_score_criterion_builder::State> DecisionModelScoreCriterionBuilder<S>
+where
+    S::Description: decision_model_score_criterion_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DecisionModelScoreCriterion {
+        self.build_internal()
     }
 }
 

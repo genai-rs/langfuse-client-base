@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_group_member_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimGroupMember {
     /// SCIM User ID
     #[serde(rename = "value")]
@@ -38,6 +39,19 @@ impl ScimGroupMember {
             dollar_ref,
             r#type,
         }
+    }
+}
+
+impl<S: scim_group_member_builder::State> ScimGroupMemberBuilder<S>
+where
+    S::Value: scim_group_member_builder::IsSet,
+    S::DollarRef: scim_group_member_builder::IsSet,
+    S::Type: scim_group_member_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimGroupMember {
+        self.build_internal()
     }
 }
 

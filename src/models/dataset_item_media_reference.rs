@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = dataset_item_media_reference_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DatasetItemMediaReference {
     #[serde(rename = "field")]
     pub field: models::DatasetItemMediaReferenceField,
@@ -39,6 +40,20 @@ impl DatasetItemMediaReference {
             json_path,
             media,
         }
+    }
+}
+
+impl<S: dataset_item_media_reference_builder::State> DatasetItemMediaReferenceBuilder<S>
+where
+    S::Field: dataset_item_media_reference_builder::IsSet,
+    S::ReferenceString: dataset_item_media_reference_builder::IsSet,
+    S::JsonPath: dataset_item_media_reference_builder::IsSet,
+    S::Media: dataset_item_media_reference_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DatasetItemMediaReference {
+        self.build_internal()
     }
 }
 

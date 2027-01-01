@@ -63,7 +63,7 @@ pub enum ScoreConfigsUpdateError {
 }
 
 /// Create a score configuration (config). Score configs are used to define the structure of scores
-#[bon::builder]
+#[bon::builder(state_mod = score_configs_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn score_configs_create(
     configuration: &configuration::Configuration,
     create_score_config_request: &models::CreateScoreConfigRequest,
@@ -149,8 +149,21 @@ pub async fn score_configs_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: score_configs_create_builder::State> ScoreConfigsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: score_configs_create_builder::IsSet,
+    S::CreateScoreConfigRequest: score_configs_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScoreConfig, Error<ScoreConfigsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get all score configs
-#[bon::builder]
+#[bon::builder(state_mod = score_configs_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn score_configs_get(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -243,8 +256,20 @@ pub async fn score_configs_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: score_configs_get_builder::State> ScoreConfigsGetBuilder<'_, '_, S>
+where
+    S::Configuration: score_configs_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScoreConfigs, Error<ScoreConfigsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a score config
-#[bon::builder]
+#[bon::builder(state_mod = score_configs_get_by_id_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn score_configs_get_by_id(
     configuration: &configuration::Configuration,
     config_id: &str,
@@ -333,8 +358,21 @@ pub async fn score_configs_get_by_id(
     }
 }
 
+#[allow(deprecated)]
+impl<S: score_configs_get_by_id_builder::State> ScoreConfigsGetByIdBuilder<'_, '_, '_, S>
+where
+    S::Configuration: score_configs_get_by_id_builder::IsSet,
+    S::ConfigId: score_configs_get_by_id_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScoreConfig, Error<ScoreConfigsGetByIdError>> {
+        self.call_internal().await
+    }
+}
+
 /// Update a score config
-#[bon::builder]
+#[bon::builder(state_mod = score_configs_update_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn score_configs_update(
     configuration: &configuration::Configuration,
     config_id: &str,
@@ -423,5 +461,19 @@ pub async fn score_configs_update(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: score_configs_update_builder::State> ScoreConfigsUpdateBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: score_configs_update_builder::IsSet,
+    S::ConfigId: score_configs_update_builder::IsSet,
+    S::UpdateScoreConfigRequest: score_configs_update_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScoreConfig, Error<ScoreConfigsUpdateError>> {
+        self.call_internal().await
     }
 }

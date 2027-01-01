@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_score_config_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateScoreConfigRequest {
     /// Name of the score config. Max 80 characters. Only letters, numbers, underscores, spaces, periods, parentheses, and hyphens are allowed.
     #[serde(rename = "name")]
@@ -63,6 +64,18 @@ impl CreateScoreConfigRequest {
             max_value: None,
             description: None,
         }
+    }
+}
+
+impl<S: create_score_config_request_builder::State> CreateScoreConfigRequestBuilder<S>
+where
+    S::Name: create_score_config_request_builder::IsSet,
+    S::DataType: create_score_config_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateScoreConfigRequest {
+        self.build_internal()
     }
 }
 

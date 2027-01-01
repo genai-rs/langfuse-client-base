@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_detail_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetDetail {
     #[serde(rename = "id")]
     pub id: String,
@@ -79,6 +80,29 @@ impl UnstableTopicFacetDetail {
             output_config,
             automatic_processing,
         }
+    }
+}
+
+impl<S: unstable_topic_facet_detail_builder::State> UnstableTopicFacetDetailBuilder<S>
+where
+    S::Id: unstable_topic_facet_detail_builder::IsSet,
+    S::Name: unstable_topic_facet_detail_builder::IsSet,
+    S::Description: unstable_topic_facet_detail_builder::IsSet,
+    S::IsBuiltIn: unstable_topic_facet_detail_builder::IsSet,
+    S::Active: unstable_topic_facet_detail_builder::IsSet,
+    S::LiveMapIds: unstable_topic_facet_detail_builder::IsSet,
+    S::Version: unstable_topic_facet_detail_builder::IsSet,
+    S::Prompt: unstable_topic_facet_detail_builder::IsSet,
+    S::Url: unstable_topic_facet_detail_builder::IsSet,
+    S::Revision: unstable_topic_facet_detail_builder::IsSet,
+    S::OutputDefinition: unstable_topic_facet_detail_builder::IsSet,
+    S::OutputConfig: unstable_topic_facet_detail_builder::IsSet,
+    S::AutomaticProcessing: unstable_topic_facet_detail_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetDetail {
+        self.build_internal()
     }
 }
 

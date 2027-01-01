@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// PricingTierUsageConditionInput : Input condition that sums usage details whose keys match a regex.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = pricing_tier_usage_condition_input_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PricingTierUsageConditionInput {
     /// Regex pattern matched against usage detail keys.
     #[serde(rename = "usageDetailPattern")]
@@ -46,6 +47,19 @@ impl PricingTierUsageConditionInput {
             value,
             case_sensitive: None,
         }
+    }
+}
+
+impl<S: pricing_tier_usage_condition_input_builder::State> PricingTierUsageConditionInputBuilder<S>
+where
+    S::UsageDetailPattern: pricing_tier_usage_condition_input_builder::IsSet,
+    S::Operator: pricing_tier_usage_condition_input_builder::IsSet,
+    S::Value: pricing_tier_usage_condition_input_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PricingTierUsageConditionInput {
+        self.build_internal()
     }
 }
 

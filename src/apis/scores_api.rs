@@ -51,7 +51,7 @@ pub enum ScoresGetManyError {
 }
 
 /// Create scores asynchronously from a list of scores. Returns 202 if all scores are accepted, or 207 with accepted/rejected counts and error messages. Do not automatically retry a 207 batch. The generated reference shows only 200; the endpoint returns 202 or 207.
-#[bon::builder]
+#[bon::builder(state_mod = scores_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scores_create(
     configuration: &configuration::Configuration,
     create_scores_request: &models::CreateScoresRequest,
@@ -137,9 +137,22 @@ pub async fn scores_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scores_create_builder::State> ScoresCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: scores_create_builder::IsSet,
+    S::CreateScoresRequest: scores_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::CreateScoresResponse, Error<ScoresCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. Use `GET /api/public/v3/scores` with the `id` filter instead. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get a score (supports both trace and session scores)
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = scores_get_by_id_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scores_get_by_id(
     configuration: &configuration::Configuration,
     score_id: &str,
@@ -228,9 +241,22 @@ pub async fn scores_get_by_id(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scores_get_by_id_builder::State> ScoresGetByIdBuilder<'_, '_, '_, S>
+where
+    S::Configuration: scores_get_by_id_builder::IsSet,
+    S::ScoreId: scores_get_by_id_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Score, Error<ScoresGetByIdError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. Use `GET /api/public/v3/scores` instead. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get a list of scores (supports both trace and session scores)
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = scores_get_many_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scores_get_many(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -421,5 +447,18 @@ pub async fn scores_get_many(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: scores_get_many_builder::State>
+    ScoresGetManyBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: scores_get_many_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::GetScoresResponse, Error<ScoresGetManyError>> {
+        self.call_internal().await
     }
 }

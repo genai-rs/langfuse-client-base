@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = blob_storage_integration_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BlobStorageIntegrationResponse {
     #[serde(rename = "id")]
     pub id: String,
@@ -133,6 +134,32 @@ impl BlobStorageIntegrationResponse {
             created_at,
             updated_at,
         }
+    }
+}
+
+impl<S: blob_storage_integration_response_builder::State> BlobStorageIntegrationResponseBuilder<S>
+where
+    S::Id: blob_storage_integration_response_builder::IsSet,
+    S::ProjectId: blob_storage_integration_response_builder::IsSet,
+    S::Type: blob_storage_integration_response_builder::IsSet,
+    S::BucketName: blob_storage_integration_response_builder::IsSet,
+    S::Region: blob_storage_integration_response_builder::IsSet,
+    S::AuthType: blob_storage_integration_response_builder::IsSet,
+    S::Prefix: blob_storage_integration_response_builder::IsSet,
+    S::ExportFrequency: blob_storage_integration_response_builder::IsSet,
+    S::Enabled: blob_storage_integration_response_builder::IsSet,
+    S::ForcePathStyle: blob_storage_integration_response_builder::IsSet,
+    S::FileType: blob_storage_integration_response_builder::IsSet,
+    S::ExportMode: blob_storage_integration_response_builder::IsSet,
+    S::Compressed: blob_storage_integration_response_builder::IsSet,
+    S::ExportSource: blob_storage_integration_response_builder::IsSet,
+    S::CreatedAt: blob_storage_integration_response_builder::IsSet,
+    S::UpdatedAt: blob_storage_integration_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> BlobStorageIntegrationResponse {
+        self.build_internal()
     }
 }
 

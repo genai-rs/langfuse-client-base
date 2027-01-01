@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_snapshot_summarize_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicSnapshotSummarize {
     /// Maximum number of new traces to summarize (1–1000). Does not limit reuse of existing summaries.
     #[serde(rename = "limit")]
@@ -27,6 +28,18 @@ impl UnstableTopicSnapshotSummarize {
         selection: models::UnstableTopicSnapshotSelection,
     ) -> UnstableTopicSnapshotSummarize {
         UnstableTopicSnapshotSummarize { limit, selection }
+    }
+}
+
+impl<S: unstable_topic_snapshot_summarize_builder::State> UnstableTopicSnapshotSummarizeBuilder<S>
+where
+    S::Limit: unstable_topic_snapshot_summarize_builder::IsSet,
+    S::Selection: unstable_topic_snapshot_summarize_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicSnapshotSummarize {
+        self.build_internal()
     }
 }
 

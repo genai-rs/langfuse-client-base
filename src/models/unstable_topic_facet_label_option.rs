@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_label_option_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetLabelOption {
     /// Label value of 1–64 characters.
     #[serde(rename = "value")]
@@ -31,6 +32,17 @@ impl UnstableTopicFacetLabelOption {
             value,
             description: None,
         }
+    }
+}
+
+impl<S: unstable_topic_facet_label_option_builder::State> UnstableTopicFacetLabelOptionBuilder<S>
+where
+    S::Value: unstable_topic_facet_label_option_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetLabelOption {
+        self.build_internal()
     }
 }
 

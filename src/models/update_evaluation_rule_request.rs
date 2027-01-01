@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UpdateEvaluationRuleRequest : At least one field must be provided.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = update_evaluation_rule_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpdateEvaluationRuleRequest {
     /// New human-readable rule name.
     #[serde(
@@ -67,6 +68,14 @@ impl UpdateEvaluationRuleRequest {
             filter: None,
             evaluator_assignments: None,
         }
+    }
+}
+
+impl<S: update_evaluation_rule_request_builder::State> UpdateEvaluationRuleRequestBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpdateEvaluationRuleRequest {
+        self.build_internal()
     }
 }
 

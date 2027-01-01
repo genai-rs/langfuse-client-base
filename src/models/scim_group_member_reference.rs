@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_group_member_reference_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimGroupMemberReference {
     /// SCIM User ID
     #[serde(rename = "value")]
@@ -21,6 +22,17 @@ pub struct ScimGroupMemberReference {
 impl ScimGroupMemberReference {
     pub fn new(value: String) -> ScimGroupMemberReference {
         ScimGroupMemberReference { value }
+    }
+}
+
+impl<S: scim_group_member_reference_builder::State> ScimGroupMemberReferenceBuilder<S>
+where
+    S::Value: scim_group_member_reference_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimGroupMemberReference {
+        self.build_internal()
     }
 }
 

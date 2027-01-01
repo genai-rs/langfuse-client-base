@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = get_media_upload_url_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GetMediaUploadUrlResponse {
     /// The presigned upload URL. If the asset is already uploaded, this will be null
     #[serde(
@@ -32,6 +33,17 @@ impl GetMediaUploadUrlResponse {
             upload_url: None,
             media_id,
         }
+    }
+}
+
+impl<S: get_media_upload_url_response_builder::State> GetMediaUploadUrlResponseBuilder<S>
+where
+    S::MediaId: get_media_upload_url_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> GetMediaUploadUrlResponse {
+        self.build_internal()
     }
 }
 

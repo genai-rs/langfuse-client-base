@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_feature_support_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimFeatureSupport {
     #[serde(rename = "supported")]
     pub supported: bool,
@@ -20,6 +21,17 @@ pub struct ScimFeatureSupport {
 impl ScimFeatureSupport {
     pub fn new(supported: bool) -> ScimFeatureSupport {
         ScimFeatureSupport { supported }
+    }
+}
+
+impl<S: scim_feature_support_builder::State> ScimFeatureSupportBuilder<S>
+where
+    S::Supported: scim_feature_support_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimFeatureSupport {
+        self.build_internal()
     }
 }
 

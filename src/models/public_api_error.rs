@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// PublicApiError : Standard error response for the stable evaluators and evaluation-rules API.  Use the HTTP status for the broad failure class and `code` for programmatic handling. `details` is included when field-level validation or retry information is available.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = public_api_error_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PublicApiError {
     /// Human-readable description of the failure.
     #[serde(rename = "message")]
@@ -32,6 +33,18 @@ impl PublicApiError {
             code,
             details: None,
         }
+    }
+}
+
+impl<S: public_api_error_builder::State> PublicApiErrorBuilder<S>
+where
+    S::Message: public_api_error_builder::IsSet,
+    S::Code: public_api_error_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PublicApiError {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = memberships_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct MembershipsResponse {
     #[serde(rename = "memberships")]
     pub memberships: Vec<models::MembershipResponse>,
@@ -21,6 +22,17 @@ pub struct MembershipsResponse {
 impl MembershipsResponse {
     pub fn new(memberships: Vec<models::MembershipResponse>) -> MembershipsResponse {
         MembershipsResponse { memberships }
+    }
+}
+
+impl<S: memberships_response_builder::State> MembershipsResponseBuilder<S>
+where
+    S::Memberships: memberships_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> MembershipsResponse {
+        self.build_internal()
     }
 }
 

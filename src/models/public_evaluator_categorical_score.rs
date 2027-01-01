@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = public_evaluator_categorical_score_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PublicEvaluatorCategoricalScore {
     /// Optional instructions for deriving the reasoning returned with the score.
     #[serde(
@@ -53,6 +54,19 @@ impl PublicEvaluatorCategoricalScore {
             categories,
             should_allow_multiple_matches,
         }
+    }
+}
+
+impl<S: public_evaluator_categorical_score_builder::State> PublicEvaluatorCategoricalScoreBuilder<S>
+where
+    S::DataType: public_evaluator_categorical_score_builder::IsSet,
+    S::Categories: public_evaluator_categorical_score_builder::IsSet,
+    S::ShouldAllowMultipleMatches: public_evaluator_categorical_score_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PublicEvaluatorCategoricalScore {
+        self.build_internal()
     }
 }
 

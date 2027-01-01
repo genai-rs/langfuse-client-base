@@ -87,7 +87,7 @@ pub enum DatasetsListError {
 }
 
 /// Create a dataset
-#[bon::builder]
+#[bon::builder(state_mod = datasets_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn datasets_create(
     configuration: &configuration::Configuration,
     create_dataset_request: &models::CreateDatasetRequest,
@@ -173,9 +173,22 @@ pub async fn datasets_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: datasets_create_builder::State> DatasetsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: datasets_create_builder::IsSet,
+    S::CreateDatasetRequest: datasets_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Dataset, Error<DatasetsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. In Langfuse v4, dataset runs are replaced by experiments. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Delete a dataset run and all its run items. This action is irreversible.
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = datasets_delete_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn datasets_delete_run(
     configuration: &configuration::Configuration,
     dataset_name: &str,
@@ -267,8 +280,24 @@ pub async fn datasets_delete_run(
     }
 }
 
+#[allow(deprecated)]
+impl<S: datasets_delete_run_builder::State> DatasetsDeleteRunBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: datasets_delete_run_builder::IsSet,
+    S::DatasetName: datasets_delete_run_builder::IsSet,
+    S::RunName: datasets_delete_run_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeleteDatasetRunResponse, Error<DatasetsDeleteRunError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a dataset
-#[bon::builder]
+#[bon::builder(state_mod = datasets_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn datasets_get(
     configuration: &configuration::Configuration,
     dataset_name: &str,
@@ -357,9 +386,22 @@ pub async fn datasets_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: datasets_get_builder::State> DatasetsGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: datasets_get_builder::IsSet,
+    S::DatasetName: datasets_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Dataset, Error<DatasetsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. In Langfuse v4, dataset runs are replaced by experiments; use GET /api/public/experiments instead. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get a dataset run and its items
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = datasets_get_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn datasets_get_run(
     configuration: &configuration::Configuration,
     dataset_name: &str,
@@ -451,9 +493,23 @@ pub async fn datasets_get_run(
     }
 }
 
+#[allow(deprecated)]
+impl<S: datasets_get_run_builder::State> DatasetsGetRunBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: datasets_get_run_builder::IsSet,
+    S::DatasetName: datasets_get_run_builder::IsSet,
+    S::RunName: datasets_get_run_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::DatasetRunWithItems, Error<DatasetsGetRunError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. In Langfuse v4, dataset runs are replaced by experiments; use GET /api/public/experiments instead. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get dataset runs
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = datasets_get_runs_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn datasets_get_runs(
     configuration: &configuration::Configuration,
     dataset_name: &str,
@@ -552,8 +608,21 @@ pub async fn datasets_get_runs(
     }
 }
 
+#[allow(deprecated)]
+impl<S: datasets_get_runs_builder::State> DatasetsGetRunsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: datasets_get_runs_builder::IsSet,
+    S::DatasetName: datasets_get_runs_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::PaginatedDatasetRuns, Error<DatasetsGetRunsError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get all datasets
-#[bon::builder]
+#[bon::builder(state_mod = datasets_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn datasets_list(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -643,5 +712,17 @@ pub async fn datasets_list(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: datasets_list_builder::State> DatasetsListBuilder<'_, '_, S>
+where
+    S::Configuration: datasets_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::PaginatedDatasets, Error<DatasetsListError>> {
+        self.call_internal().await
     }
 }

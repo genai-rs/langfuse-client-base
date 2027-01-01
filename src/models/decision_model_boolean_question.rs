@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// DecisionModelBooleanQuestion : Decide whether a statement is true. Produces a numeric score: the probability (0–1) that the statement is true.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = decision_model_boolean_question_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DecisionModelBooleanQuestion {
     /// Question identifier. Must be unique within the evaluator.
     #[serde(rename = "id")]
@@ -40,6 +41,19 @@ impl DecisionModelBooleanQuestion {
             instructions,
             criteria: None,
         }
+    }
+}
+
+impl<S: decision_model_boolean_question_builder::State> DecisionModelBooleanQuestionBuilder<S>
+where
+    S::Id: decision_model_boolean_question_builder::IsSet,
+    S::ScoreName: decision_model_boolean_question_builder::IsSet,
+    S::Instructions: decision_model_boolean_question_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DecisionModelBooleanQuestion {
+        self.build_internal()
     }
 }
 

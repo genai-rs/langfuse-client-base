@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = dataset_run_with_items_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DatasetRunWithItems {
     /// Unique identifier of the dataset run
     #[serde(rename = "id")]
@@ -68,6 +69,23 @@ impl DatasetRunWithItems {
             dataset_run_items,
             _deprecation: None,
         }
+    }
+}
+
+impl<S: dataset_run_with_items_builder::State> DatasetRunWithItemsBuilder<S>
+where
+    S::Id: dataset_run_with_items_builder::IsSet,
+    S::Name: dataset_run_with_items_builder::IsSet,
+    S::DatasetId: dataset_run_with_items_builder::IsSet,
+    S::DatasetName: dataset_run_with_items_builder::IsSet,
+    S::CreatedAt: dataset_run_with_items_builder::IsSet,
+    S::UpdatedAt: dataset_run_with_items_builder::IsSet,
+    S::DatasetRunItems: dataset_run_with_items_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DatasetRunWithItems {
+        self.build_internal()
     }
 }
 

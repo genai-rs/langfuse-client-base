@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = schemas_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SchemasResponse {
     #[serde(rename = "schemas")]
     pub schemas: Vec<String>,
@@ -33,6 +34,19 @@ impl SchemasResponse {
             total_results,
             resources,
         }
+    }
+}
+
+impl<S: schemas_response_builder::State> SchemasResponseBuilder<S>
+where
+    S::Schemas: schemas_response_builder::IsSet,
+    S::TotalResults: schemas_response_builder::IsSet,
+    S::Resources: schemas_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SchemasResponse {
+        self.build_internal()
     }
 }
 

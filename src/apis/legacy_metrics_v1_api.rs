@@ -28,7 +28,7 @@ pub enum LegacyMetricsV1MetricsError {
 
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. Use `GET /api/public/v2/metrics?query=<urlencoded json query>` instead. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get metrics from the Langfuse project using a query object.  Consider using the [v2 metrics endpoint](/api-reference#tag/metricsv2/GET/api/public/v2/metrics) for better performance.  For more details, see the [Metrics API documentation](https://langfuse.com/docs/metrics/features/metrics-api).
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = legacy_metrics_v1_metrics_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn legacy_metrics_v1_metrics(
     configuration: &configuration::Configuration,
     query: &str,
@@ -111,5 +111,20 @@ pub async fn legacy_metrics_v1_metrics(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: legacy_metrics_v1_metrics_builder::State> LegacyMetricsV1MetricsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: legacy_metrics_v1_metrics_builder::IsSet,
+    S::Query: legacy_metrics_v1_metrics_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::LegacyMetricsResponse, Error<LegacyMetricsV1MetricsError>> {
+        self.call_internal().await
     }
 }

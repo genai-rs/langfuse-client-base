@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_labels_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetLabels {
     #[serde(
         rename = "description",
@@ -38,6 +39,18 @@ impl UnstableTopicFacetLabels {
             options,
             should_allow_multiple_matches,
         }
+    }
+}
+
+impl<S: unstable_topic_facet_labels_builder::State> UnstableTopicFacetLabelsBuilder<S>
+where
+    S::Options: unstable_topic_facet_labels_builder::IsSet,
+    S::ShouldAllowMultipleMatches: unstable_topic_facet_labels_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetLabels {
+        self.build_internal()
     }
 }
 

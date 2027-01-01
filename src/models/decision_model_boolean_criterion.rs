@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// DecisionModelBooleanCriterion : One answer of a `boolean` question.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = decision_model_boolean_criterion_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DecisionModelBooleanCriterion {
     #[serde(rename = "description")]
     pub description: models::DecisionModelEntry,
@@ -23,6 +24,17 @@ impl DecisionModelBooleanCriterion {
     /// One answer of a `boolean` question.
     pub fn new(description: models::DecisionModelEntry) -> DecisionModelBooleanCriterion {
         DecisionModelBooleanCriterion { description }
+    }
+}
+
+impl<S: decision_model_boolean_criterion_builder::State> DecisionModelBooleanCriterionBuilder<S>
+where
+    S::Description: decision_model_boolean_criterion_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DecisionModelBooleanCriterion {
+        self.build_internal()
     }
 }
 

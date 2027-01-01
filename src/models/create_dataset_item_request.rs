@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_dataset_item_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateDatasetItemRequest {
     #[serde(rename = "datasetName")]
     pub dataset_name: String,
@@ -75,6 +76,17 @@ impl CreateDatasetItemRequest {
             id: None,
             status: None,
         }
+    }
+}
+
+impl<S: create_dataset_item_request_builder::State> CreateDatasetItemRequestBuilder<S>
+where
+    S::DatasetName: create_dataset_item_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateDatasetItemRequest {
+        self.build_internal()
     }
 }
 

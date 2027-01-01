@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = skill_file_contents_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SkillFileContentsResponse {
     #[serde(rename = "data")]
     pub data: Vec<models::SkillFileContent>,
@@ -21,6 +22,17 @@ pub struct SkillFileContentsResponse {
 impl SkillFileContentsResponse {
     pub fn new(data: Vec<models::SkillFileContent>) -> SkillFileContentsResponse {
         SkillFileContentsResponse { data }
+    }
+}
+
+impl<S: skill_file_contents_response_builder::State> SkillFileContentsResponseBuilder<S>
+where
+    S::Data: skill_file_contents_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SkillFileContentsResponse {
+        self.build_internal()
     }
 }
 

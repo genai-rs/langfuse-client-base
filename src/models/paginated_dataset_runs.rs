@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = paginated_dataset_runs_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PaginatedDatasetRuns {
     #[serde(rename = "data")]
     pub data: Vec<models::DatasetRun>,
@@ -32,6 +33,18 @@ impl PaginatedDatasetRuns {
             meta,
             _deprecation: None,
         }
+    }
+}
+
+impl<S: paginated_dataset_runs_builder::State> PaginatedDatasetRunsBuilder<S>
+where
+    S::Data: paginated_dataset_runs_builder::IsSet,
+    S::Meta: paginated_dataset_runs_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PaginatedDatasetRuns {
+        self.build_internal()
     }
 }
 

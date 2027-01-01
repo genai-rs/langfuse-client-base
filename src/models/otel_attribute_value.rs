@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// OtelAttributeValue : Attribute value wrapper supporting different value types
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = otel_attribute_value_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OtelAttributeValue {
     /// String value
     #[serde(
@@ -57,6 +58,14 @@ impl OtelAttributeValue {
             double_value: None,
             bool_value: None,
         }
+    }
+}
+
+impl<S: otel_attribute_value_builder::State> OtelAttributeValueBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OtelAttributeValue {
+        self.build_internal()
     }
 }
 

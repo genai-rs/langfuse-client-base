@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluator_versions_page_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluatorVersionsPage {
     /// Evaluator versions for this page in newest-first order.
     #[serde(rename = "data")]
@@ -27,6 +28,18 @@ impl EvaluatorVersionsPage {
         meta: models::CursorMeta,
     ) -> EvaluatorVersionsPage {
         EvaluatorVersionsPage { data, meta }
+    }
+}
+
+impl<S: evaluator_versions_page_builder::State> EvaluatorVersionsPageBuilder<S>
+where
+    S::Data: evaluator_versions_page_builder::IsSet,
+    S::Meta: evaluator_versions_page_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluatorVersionsPage {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = update_span_event_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpdateSpanEvent {
     /// UUID v4 that identifies the event
     #[serde(rename = "id")]
@@ -40,6 +41,19 @@ impl UpdateSpanEvent {
             metadata: None,
             body,
         }
+    }
+}
+
+impl<S: update_span_event_builder::State> UpdateSpanEventBuilder<S>
+where
+    S::Id: update_span_event_builder::IsSet,
+    S::Timestamp: update_span_event_builder::IsSet,
+    S::Body: update_span_event_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpdateSpanEvent {
+        self.build_internal()
     }
 }
 

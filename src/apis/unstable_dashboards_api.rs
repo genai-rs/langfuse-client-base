@@ -128,7 +128,7 @@ pub enum UnstableDashboardsUpdatePlacementError {
 }
 
 /// Add a placement to a dashboard grid (see `DashboardPlacement` for grid semantics).  `id` and the position fields are optional: when omitted, the placement gets a server-generated id and is appended below all existing tiles as a 6x6 tile. Returns the created placement.  The referenced widget must exist in the same project or be a Langfuse-managed widget. The API returns `409` if a placement with the same `id` already exists on the dashboard.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboards_add_placement_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboards_add_placement(
     configuration: &configuration::Configuration,
     dashboard_id: &str,
@@ -230,8 +230,26 @@ pub async fn unstable_dashboards_add_placement(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboards_add_placement_builder::State>
+    UnstableDashboardsAddPlacementBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboards_add_placement_builder::IsSet,
+    S::DashboardId: unstable_dashboards_add_placement_builder::IsSet,
+    S::UnstableCreateDashboardPlacementRequest: unstable_dashboards_add_placement_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboardPlacement, Error<UnstableDashboardsAddPlacementError>>
+    {
+        self.call_internal().await
+    }
+}
+
 /// Create a dashboard.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboards_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboards_create(
     configuration: &configuration::Configuration,
     unstable_create_dashboard_request: &models::UnstableCreateDashboardRequest,
@@ -323,8 +341,23 @@ pub async fn unstable_dashboards_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboards_create_builder::State> UnstableDashboardsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboards_create_builder::IsSet,
+    S::UnstableCreateDashboardRequest: unstable_dashboards_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboard, Error<UnstableDashboardsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete a dashboard.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboards_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboards_delete(
     configuration: &configuration::Configuration,
     dashboard_id: &str,
@@ -419,8 +452,23 @@ pub async fn unstable_dashboards_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboards_delete_builder::State> UnstableDashboardsDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboards_delete_builder::IsSet,
+    S::DashboardId: unstable_dashboards_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDeleteDashboardResponse, Error<UnstableDashboardsDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Remove a placement from a dashboard grid without deleting the referenced widget.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboards_delete_placement_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboards_delete_placement(
     configuration: &configuration::Configuration,
     dashboard_id: &str,
@@ -521,8 +569,28 @@ pub async fn unstable_dashboards_delete_placement(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboards_delete_placement_builder::State>
+    UnstableDashboardsDeletePlacementBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboards_delete_placement_builder::IsSet,
+    S::DashboardId: unstable_dashboards_delete_placement_builder::IsSet,
+    S::PlacementId: unstable_dashboards_delete_placement_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::UnstableDeleteDashboardPlacementResponse,
+        Error<UnstableDashboardsDeletePlacementError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Get a dashboard by id.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboards_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboards_get(
     configuration: &configuration::Configuration,
     dashboard_id: &str,
@@ -617,8 +685,23 @@ pub async fn unstable_dashboards_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboards_get_builder::State> UnstableDashboardsGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboards_get_builder::IsSet,
+    S::DashboardId: unstable_dashboards_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboard, Error<UnstableDashboardsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// List dashboards in the project, ordered by most recently updated first.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboards_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboards_list(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -717,8 +800,22 @@ pub async fn unstable_dashboards_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboards_list_builder::State> UnstableDashboardsListBuilder<'_, '_, S>
+where
+    S::Configuration: unstable_dashboards_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboardList, Error<UnstableDashboardsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// Update a dashboard's name, description, definition, filters, or default time range.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboards_update_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboards_update(
     configuration: &configuration::Configuration,
     dashboard_id: &str,
@@ -816,8 +913,25 @@ pub async fn unstable_dashboards_update(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_dashboards_update_builder::State>
+    UnstableDashboardsUpdateBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboards_update_builder::IsSet,
+    S::DashboardId: unstable_dashboards_update_builder::IsSet,
+    S::UnstableUpdateDashboardRequest: unstable_dashboards_update_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboard, Error<UnstableDashboardsUpdateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Move or resize a placement. All fields are optional; at least one is required. Omitted fields keep their current value. The placement's content (widget/preset reference) and id cannot change — delete and re-add the placement to swap content. Returns the updated placement.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_dashboards_update_placement_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_dashboards_update_placement(
     configuration: &configuration::Configuration,
     dashboard_id: &str,
@@ -916,5 +1030,24 @@ pub async fn unstable_dashboards_update_placement(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: unstable_dashboards_update_placement_builder::State>
+    UnstableDashboardsUpdatePlacementBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_dashboards_update_placement_builder::IsSet,
+    S::DashboardId: unstable_dashboards_update_placement_builder::IsSet,
+    S::PlacementId: unstable_dashboards_update_placement_builder::IsSet,
+    S::UnstableUpdateDashboardPlacementRequest: unstable_dashboards_update_placement_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDashboardPlacement, Error<UnstableDashboardsUpdatePlacementError>>
+    {
+        self.call_internal().await
     }
 }

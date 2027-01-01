@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = comment_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Comment {
     #[serde(rename = "id")]
     pub id: String,
@@ -58,6 +59,23 @@ impl Comment {
             content,
             author_user_id: None,
         }
+    }
+}
+
+impl<S: comment_builder::State> CommentBuilder<S>
+where
+    S::Id: comment_builder::IsSet,
+    S::ProjectId: comment_builder::IsSet,
+    S::CreatedAt: comment_builder::IsSet,
+    S::UpdatedAt: comment_builder::IsSet,
+    S::ObjectType: comment_builder::IsSet,
+    S::ObjectId: comment_builder::IsSet,
+    S::Content: comment_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Comment {
+        self.build_internal()
     }
 }
 

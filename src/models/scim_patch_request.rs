@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_patch_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimPatchRequest {
     /// Must include `urn:ietf:params:scim:api:messages:2.0:PatchOp`
     #[serde(rename = "schemas")]
@@ -30,6 +31,18 @@ impl ScimPatchRequest {
             schemas,
             operations,
         }
+    }
+}
+
+impl<S: scim_patch_request_builder::State> ScimPatchRequestBuilder<S>
+where
+    S::Schemas: scim_patch_request_builder::IsSet,
+    S::Operations: scim_patch_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimPatchRequest {
+        self.build_internal()
     }
 }
 

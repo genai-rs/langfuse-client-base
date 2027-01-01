@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_invalid_dashboard_widget_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableInvalidDashboardWidget {
     /// Optimistic edit revision. Classic widgets begin at zero.
     #[serde(
@@ -81,6 +82,24 @@ impl UnstableInvalidDashboardWidget {
             filters,
             chart_config,
         }
+    }
+}
+
+impl<S: unstable_invalid_dashboard_widget_builder::State> UnstableInvalidDashboardWidgetBuilder<S>
+where
+    S::Id: unstable_invalid_dashboard_widget_builder::IsSet,
+    S::CreatedAt: unstable_invalid_dashboard_widget_builder::IsSet,
+    S::UpdatedAt: unstable_invalid_dashboard_widget_builder::IsSet,
+    S::Name: unstable_invalid_dashboard_widget_builder::IsSet,
+    S::Description: unstable_invalid_dashboard_widget_builder::IsSet,
+    S::Invalid: unstable_invalid_dashboard_widget_builder::IsSet,
+    S::View: unstable_invalid_dashboard_widget_builder::IsSet,
+    S::ChartType: unstable_invalid_dashboard_widget_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableInvalidDashboardWidget {
+        self.build_internal()
     }
 }
 

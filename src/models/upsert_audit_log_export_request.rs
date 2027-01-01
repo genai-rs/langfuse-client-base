@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = upsert_audit_log_export_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpsertAuditLogExportRequest {
     #[serde(rename = "type")]
     pub r#type: models::BlobStorageIntegrationType,
@@ -132,6 +133,24 @@ impl UpsertAuditLogExportRequest {
             compressed: None,
             export_field_groups: None,
         }
+    }
+}
+
+impl<S: upsert_audit_log_export_request_builder::State> UpsertAuditLogExportRequestBuilder<S>
+where
+    S::Type: upsert_audit_log_export_request_builder::IsSet,
+    S::BucketName: upsert_audit_log_export_request_builder::IsSet,
+    S::Region: upsert_audit_log_export_request_builder::IsSet,
+    S::ExportFrequency: upsert_audit_log_export_request_builder::IsSet,
+    S::Enabled: upsert_audit_log_export_request_builder::IsSet,
+    S::ForcePathStyle: upsert_audit_log_export_request_builder::IsSet,
+    S::FileType: upsert_audit_log_export_request_builder::IsSet,
+    S::ExportMode: upsert_audit_log_export_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpsertAuditLogExportRequest {
+        self.build_internal()
     }
 }
 

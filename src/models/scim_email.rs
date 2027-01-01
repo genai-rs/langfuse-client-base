@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_email_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimEmail {
     #[serde(rename = "primary")]
     pub primary: bool,
@@ -28,6 +29,19 @@ impl ScimEmail {
             value,
             r#type,
         }
+    }
+}
+
+impl<S: scim_email_builder::State> ScimEmailBuilder<S>
+where
+    S::Primary: scim_email_builder::IsSet,
+    S::Value: scim_email_builder::IsSet,
+    S::Type: scim_email_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimEmail {
+        self.build_internal()
     }
 }
 

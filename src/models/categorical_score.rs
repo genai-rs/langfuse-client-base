@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = categorical_score_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CategoricalScore {
     #[serde(rename = "id")]
     pub id: String,
@@ -125,6 +126,25 @@ impl CategoricalScore {
             value,
             string_value,
         }
+    }
+}
+
+impl<S: categorical_score_builder::State> CategoricalScoreBuilder<S>
+where
+    S::Id: categorical_score_builder::IsSet,
+    S::Name: categorical_score_builder::IsSet,
+    S::Source: categorical_score_builder::IsSet,
+    S::Timestamp: categorical_score_builder::IsSet,
+    S::CreatedAt: categorical_score_builder::IsSet,
+    S::UpdatedAt: categorical_score_builder::IsSet,
+    S::Environment: categorical_score_builder::IsSet,
+    S::Value: categorical_score_builder::IsSet,
+    S::StringValue: categorical_score_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CategoricalScore {
+        self.build_internal()
     }
 }
 

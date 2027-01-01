@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = decision_model_question_decision_model_boolean_question_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DecisionModelQuestionDecisionModelBooleanQuestion {
     /// Question identifier. Must be unique within the evaluator.
     #[serde(rename = "id")]
@@ -42,6 +43,21 @@ impl DecisionModelQuestionDecisionModelBooleanQuestion {
             criteria: None,
             r#type,
         }
+    }
+}
+
+impl<S: decision_model_question_decision_model_boolean_question_builder::State>
+    DecisionModelQuestionDecisionModelBooleanQuestionBuilder<S>
+where
+    S::Id: decision_model_question_decision_model_boolean_question_builder::IsSet,
+    S::ScoreName: decision_model_question_decision_model_boolean_question_builder::IsSet,
+    S::Instructions: decision_model_question_decision_model_boolean_question_builder::IsSet,
+    S::Type: decision_model_question_decision_model_boolean_question_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DecisionModelQuestionDecisionModelBooleanQuestion {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = submit_feedback_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SubmitFeedbackRequest {
     #[serde(rename = "targetType")]
     pub target_type: models::FeedbackTargetType,
@@ -53,6 +54,19 @@ impl SubmitFeedbackRequest {
             goal: None,
             reference_url: None,
         }
+    }
+}
+
+impl<S: submit_feedback_request_builder::State> SubmitFeedbackRequestBuilder<S>
+where
+    S::TargetType: submit_feedback_request_builder::IsSet,
+    S::Target: submit_feedback_request_builder::IsSet,
+    S::Feedback: submit_feedback_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SubmitFeedbackRequest {
+        self.build_internal()
     }
 }
 

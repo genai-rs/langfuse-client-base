@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// EvaluationRule : Live evaluation rule for incoming observations or traces.  A rule determines which evaluators should be used, which observations or traces should trigger scoring, how often scoring should run, and which fields should populate prompt variables.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluation_rule_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluationRule {
     /// Stable evaluation-rule identifier.
     #[serde(rename = "id")]
@@ -76,6 +77,25 @@ impl EvaluationRule {
             created_at,
             updated_at,
         }
+    }
+}
+
+impl<S: evaluation_rule_builder::State> EvaluationRuleBuilder<S>
+where
+    S::Id: evaluation_rule_builder::IsSet,
+    S::Name: evaluation_rule_builder::IsSet,
+    S::CreatedBy: evaluation_rule_builder::IsSet,
+    S::Enabled: evaluation_rule_builder::IsSet,
+    S::Sampling: evaluation_rule_builder::IsSet,
+    S::Filter: evaluation_rule_builder::IsSet,
+    S::EvaluatorAssignments: evaluation_rule_builder::IsSet,
+    S::CreatedAt: evaluation_rule_builder::IsSet,
+    S::UpdatedAt: evaluation_rule_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluationRule {
+        self.build_internal()
     }
 }
 

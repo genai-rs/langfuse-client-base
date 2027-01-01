@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstableDashboardWidgetChartConfig : Chart-specific widget configuration.  `type` must match the top-level `chartType`. `row_limit` applies to total-value charts and pivot tables. `bins` applies to histograms. `defaultSort` applies to pivot tables. `thresholds` applies to number tiles. Each entry is a chart threshold: a raw metric value, an operator, a Tailwind palette colour, and an optional label. A strict operator leaves an equal value in the less severe band. Missing measurements stay neutral. `yScale` applies to line, area, and vertical bar charts. Absent means linear. Log draws a symmetric log axis so wide ranges stay readable.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_chart_config_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidgetChartConfig {
     #[serde(rename = "type")]
     pub r#type: models::UnstableDashboardWidgetChartType,
@@ -65,6 +66,18 @@ impl UnstableDashboardWidgetChartConfig {
             thresholds: None,
             y_scale: None,
         }
+    }
+}
+
+impl<S: unstable_dashboard_widget_chart_config_builder::State>
+    UnstableDashboardWidgetChartConfigBuilder<S>
+where
+    S::Type: unstable_dashboard_widget_chart_config_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidgetChartConfig {
+        self.build_internal()
     }
 }
 

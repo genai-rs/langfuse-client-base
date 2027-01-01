@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// PromptVariableMappingRead : Connects one prompt variable to source data.  `source` is `null` when the mapping is incomplete.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = prompt_variable_mapping_read_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PromptVariableMappingRead {
     /// Prompt variable name without braces.
     #[serde(rename = "variable")]
@@ -38,6 +39,17 @@ impl PromptVariableMappingRead {
             source,
             json_path: None,
         }
+    }
+}
+
+impl<S: prompt_variable_mapping_read_builder::State> PromptVariableMappingReadBuilder<S>
+where
+    S::Variable: prompt_variable_mapping_read_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PromptVariableMappingRead {
+        self.build_internal()
     }
 }
 

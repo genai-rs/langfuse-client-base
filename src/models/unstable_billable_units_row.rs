@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstableBillableUnitsRow : Billable units of one project in one bucket.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_billable_units_row_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableBillableUnitsRow {
     /// Start of the UTC bucket.
     #[serde(rename = "bucket")]
@@ -52,6 +53,23 @@ impl UnstableBillableUnitsRow {
             scores,
             topic_facet_summaries,
         }
+    }
+}
+
+impl<S: unstable_billable_units_row_builder::State> UnstableBillableUnitsRowBuilder<S>
+where
+    S::Bucket: unstable_billable_units_row_builder::IsSet,
+    S::ProjectId: unstable_billable_units_row_builder::IsSet,
+    S::Count: unstable_billable_units_row_builder::IsSet,
+    S::Traces: unstable_billable_units_row_builder::IsSet,
+    S::Observations: unstable_billable_units_row_builder::IsSet,
+    S::Scores: unstable_billable_units_row_builder::IsSet,
+    S::TopicFacetSummaries: unstable_billable_units_row_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableBillableUnitsRow {
+        self.build_internal()
     }
 }
 

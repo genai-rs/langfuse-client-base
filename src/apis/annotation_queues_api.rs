@@ -135,7 +135,7 @@ pub enum AnnotationQueuesUpdateQueueItemError {
 }
 
 /// Create an annotation queue
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_create_queue_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_create_queue(
     configuration: &configuration::Configuration,
     create_annotation_queue_request: &models::CreateAnnotationQueueRequest,
@@ -221,8 +221,24 @@ pub async fn annotation_queues_create_queue(
     }
 }
 
+#[allow(deprecated)]
+impl<S: annotation_queues_create_queue_builder::State>
+    AnnotationQueuesCreateQueueBuilder<'_, '_, '_, S>
+where
+    S::Configuration: annotation_queues_create_queue_builder::IsSet,
+    S::CreateAnnotationQueueRequest: annotation_queues_create_queue_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::AnnotationQueue, Error<AnnotationQueuesCreateQueueError>> {
+        self.call_internal().await
+    }
+}
+
 /// Create an assignment for a user to an annotation queue
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_create_queue_assignment_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_create_queue_assignment(
     configuration: &configuration::Configuration,
     queue_id: &str,
@@ -317,8 +333,28 @@ pub async fn annotation_queues_create_queue_assignment(
     }
 }
 
+#[allow(deprecated)]
+impl<S: annotation_queues_create_queue_assignment_builder::State>
+    AnnotationQueuesCreateQueueAssignmentBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: annotation_queues_create_queue_assignment_builder::IsSet,
+    S::QueueId: annotation_queues_create_queue_assignment_builder::IsSet,
+    S::AnnotationQueueAssignmentRequest: annotation_queues_create_queue_assignment_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::CreateAnnotationQueueAssignmentResponse,
+        Error<AnnotationQueuesCreateQueueAssignmentError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Add an item to an annotation queue
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_create_queue_item_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_create_queue_item(
     configuration: &configuration::Configuration,
     queue_id: &str,
@@ -410,8 +446,25 @@ pub async fn annotation_queues_create_queue_item(
     }
 }
 
+#[allow(deprecated)]
+impl<S: annotation_queues_create_queue_item_builder::State>
+    AnnotationQueuesCreateQueueItemBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: annotation_queues_create_queue_item_builder::IsSet,
+    S::QueueId: annotation_queues_create_queue_item_builder::IsSet,
+    S::CreateAnnotationQueueItemRequest: annotation_queues_create_queue_item_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::AnnotationQueueItem, Error<AnnotationQueuesCreateQueueItemError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete an assignment for a user to an annotation queue
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_delete_queue_assignment_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_delete_queue_assignment(
     configuration: &configuration::Configuration,
     queue_id: &str,
@@ -506,8 +559,28 @@ pub async fn annotation_queues_delete_queue_assignment(
     }
 }
 
+#[allow(deprecated)]
+impl<S: annotation_queues_delete_queue_assignment_builder::State>
+    AnnotationQueuesDeleteQueueAssignmentBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: annotation_queues_delete_queue_assignment_builder::IsSet,
+    S::QueueId: annotation_queues_delete_queue_assignment_builder::IsSet,
+    S::AnnotationQueueAssignmentRequest: annotation_queues_delete_queue_assignment_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::DeleteAnnotationQueueAssignmentResponse,
+        Error<AnnotationQueuesDeleteQueueAssignmentError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Remove an item from an annotation queue
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_delete_queue_item_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_delete_queue_item(
     configuration: &configuration::Configuration,
     queue_id: &str,
@@ -600,8 +673,28 @@ pub async fn annotation_queues_delete_queue_item(
     }
 }
 
+#[allow(deprecated)]
+impl<S: annotation_queues_delete_queue_item_builder::State>
+    AnnotationQueuesDeleteQueueItemBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: annotation_queues_delete_queue_item_builder::IsSet,
+    S::QueueId: annotation_queues_delete_queue_item_builder::IsSet,
+    S::ItemId: annotation_queues_delete_queue_item_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::DeleteAnnotationQueueItemResponse,
+        Error<AnnotationQueuesDeleteQueueItemError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Get an annotation queue by ID
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_get_queue_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_get_queue(
     configuration: &configuration::Configuration,
     queue_id: &str,
@@ -690,8 +783,23 @@ pub async fn annotation_queues_get_queue(
     }
 }
 
+#[allow(deprecated)]
+impl<S: annotation_queues_get_queue_builder::State> AnnotationQueuesGetQueueBuilder<'_, '_, '_, S>
+where
+    S::Configuration: annotation_queues_get_queue_builder::IsSet,
+    S::QueueId: annotation_queues_get_queue_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::AnnotationQueue, Error<AnnotationQueuesGetQueueError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a specific item from an annotation queue
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_get_queue_item_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_get_queue_item(
     configuration: &configuration::Configuration,
     queue_id: &str,
@@ -783,8 +891,25 @@ pub async fn annotation_queues_get_queue_item(
     }
 }
 
+#[allow(deprecated)]
+impl<S: annotation_queues_get_queue_item_builder::State>
+    AnnotationQueuesGetQueueItemBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: annotation_queues_get_queue_item_builder::IsSet,
+    S::QueueId: annotation_queues_get_queue_item_builder::IsSet,
+    S::ItemId: annotation_queues_get_queue_item_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::AnnotationQueueItem, Error<AnnotationQueuesGetQueueItemError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get items for a specific annotation queue
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_list_queue_items_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_list_queue_items(
     configuration: &configuration::Configuration,
     queue_id: &str,
@@ -888,8 +1013,25 @@ pub async fn annotation_queues_list_queue_items(
     }
 }
 
+#[allow(deprecated)]
+impl<S: annotation_queues_list_queue_items_builder::State>
+    AnnotationQueuesListQueueItemsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: annotation_queues_list_queue_items_builder::IsSet,
+    S::QueueId: annotation_queues_list_queue_items_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::PaginatedAnnotationQueueItems, Error<AnnotationQueuesListQueueItemsError>>
+    {
+        self.call_internal().await
+    }
+}
+
 /// Get all annotation queues
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_list_queues_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_list_queues(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -982,8 +1124,22 @@ pub async fn annotation_queues_list_queues(
     }
 }
 
+#[allow(deprecated)]
+impl<S: annotation_queues_list_queues_builder::State> AnnotationQueuesListQueuesBuilder<'_, '_, S>
+where
+    S::Configuration: annotation_queues_list_queues_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::PaginatedAnnotationQueues, Error<AnnotationQueuesListQueuesError>> {
+        self.call_internal().await
+    }
+}
+
 /// Update an annotation queue item
-#[bon::builder]
+#[bon::builder(state_mod = annotation_queues_update_queue_item_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn annotation_queues_update_queue_item(
     configuration: &configuration::Configuration,
     queue_id: &str,
@@ -1075,5 +1231,23 @@ pub async fn annotation_queues_update_queue_item(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: annotation_queues_update_queue_item_builder::State>
+    AnnotationQueuesUpdateQueueItemBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: annotation_queues_update_queue_item_builder::IsSet,
+    S::QueueId: annotation_queues_update_queue_item_builder::IsSet,
+    S::ItemId: annotation_queues_update_queue_item_builder::IsSet,
+    S::UpdateAnnotationQueueItemRequest: annotation_queues_update_queue_item_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::AnnotationQueueItem, Error<AnnotationQueuesUpdateQueueItemError>> {
+        self.call_internal().await
     }
 }

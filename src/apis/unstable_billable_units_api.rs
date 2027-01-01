@@ -29,7 +29,7 @@ pub enum UnstableBillableUnitsGetError {
 }
 
 /// Unstable: the shape may change without notice.  Billable units of the organization's projects, per UTC time bucket and project. These are the numbers of the organization's Usage settings tab. Requires an organization-scoped API key.  Units are counted by ingestion time in `[fromTimestamp, toTimestamp)` as approximate distinct units per bucket (about 0.3% error on large counts, small counts are exact). A unit counts once in every bucket it appears in, so the counts stay close to, but are not exactly, what is billed. Deployments still in the v3 `legacy` write mode count the rows of the traces, observations and scores tables instead.  Buckets start at UTC hour, day, Monday or month boundaries. The first and last bucket cover only the part inside the range, and a `toTimestamp` in the future is cut off at now. Buckets and projects without usage are left out, and so are deleted projects.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_billable_units_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_billable_units_get(
     configuration: &configuration::Configuration,
     from_timestamp: jiff::Timestamp,
@@ -129,5 +129,21 @@ pub async fn unstable_billable_units_get(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: unstable_billable_units_get_builder::State> UnstableBillableUnitsGetBuilder<'_, '_, S>
+where
+    S::Configuration: unstable_billable_units_get_builder::IsSet,
+    S::FromTimestamp: unstable_billable_units_get_builder::IsSet,
+    S::ToTimestamp: unstable_billable_units_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableBillableUnitsResponse, Error<UnstableBillableUnitsGetError>> {
+        self.call_internal().await
     }
 }

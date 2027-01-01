@@ -232,7 +232,7 @@ pub enum UnstableTopicsUpdateMapError {
 }
 
 /// Unstable: Topics is in public beta. The shape may change without notice.  Create a custom facet without attaching it to a live map or processing traces. To find unattached facets in the list, pass `active=false`. Requires `topics:read` and `topics:CUD` in a configured Topics project.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_create_facet_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_create_facet(
     configuration: &configuration::Configuration,
     unstable_create_topic_facet_request: &models::UnstableCreateTopicFacetRequest,
@@ -330,8 +330,23 @@ pub async fn unstable_topics_create_facet(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_create_facet_builder::State> UnstableTopicsCreateFacetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_create_facet_builder::IsSet,
+    S::UnstableCreateTopicFacetRequest: unstable_topics_create_facet_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicFacetDetail, Error<UnstableTopicsCreateFacetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  Create a live map for future traces without backfilling, or a one-off snapshot over a fixed window. Live maps follow the latest facet versions; snapshots pin saved versions and reuse summaries by default. Processing traces and naming topics may incur model charges. Requires Topics setup. Do not mix live and snapshot fields. Requires `topics:read` and `topics:CUD`. A project-wide pause allows snapshots without resuming automatic intake. A provider block rejects snapshots with 409 `conflict`.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_create_map_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_create_map(
     configuration: &configuration::Configuration,
     unstable_create_topic_map_request: &models::UnstableCreateTopicMapRequest,
@@ -426,8 +441,23 @@ pub async fn unstable_topics_create_map(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_create_map_builder::State> UnstableTopicsCreateMapBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_create_map_builder::IsSet,
+    S::UnstableCreateTopicMapRequest: unstable_topics_create_map_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicMapDetail, Error<UnstableTopicsCreateMapError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  Delete a live map or snapshot and its runs. Shared summaries, source traces and past charges are unaffected. Returns 409 if the map is busy, the snapshot queue state cannot be verified, or `ifRevision` is stale. Requires `topics:read` and `topics:CUD`.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_delete_map_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_delete_map(
     configuration: &configuration::Configuration,
     map_id: &str,
@@ -528,8 +558,24 @@ pub async fn unstable_topics_delete_map(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_delete_map_builder::State> UnstableTopicsDeleteMapBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_delete_map_builder::IsSet,
+    S::MapId: unstable_topics_delete_map_builder::IsSet,
+    S::UnstableDeleteTopicMapRequest: unstable_topics_delete_map_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableDeleteTopicMapResponse, Error<UnstableTopicsDeleteMapError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  Get one topic by its stable id. Retired topics are not found. When no map filter is passed, searches live maps first and falls back to snapshots.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_get(
     configuration: &configuration::Configuration,
     topic_stable_id: &str,
@@ -649,8 +695,23 @@ pub async fn unstable_topics_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_get_builder::State> UnstableTopicsGetBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_get_builder::IsSet,
+    S::TopicStableId: unstable_topics_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicWithStatus, Error<UnstableTopicsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  Get one Topics facet by id, including inactive facets. Check `liveMapIds` before editing and pass `revision` as `ifRevision` to update it. Requires `topics:read` in the selected project.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_get_facet_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_get_facet(
     configuration: &configuration::Configuration,
     facet_id: &str,
@@ -745,8 +806,23 @@ pub async fn unstable_topics_get_facet(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_get_facet_builder::State> UnstableTopicsGetFacetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_get_facet_builder::IsSet,
+    S::FacetId: unstable_topics_get_facet_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicFacetDetail, Error<UnstableTopicsGetFacetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  Get one topic map by id (`live_<id>` for a live map or `snapshot_<id>` for a snapshot). Use its `revision` for edits or deletion. Live maps also report manual refresh availability. Poll snapshot detail for the latest status, including interrupted jobs reported as `failed`. Requires `topics:read` in the selected project.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_get_map_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_get_map(
     configuration: &configuration::Configuration,
     map_id: &str,
@@ -846,8 +922,23 @@ pub async fn unstable_topics_get_map(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_get_map_builder::State> UnstableTopicsGetMapBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_get_map_builder::IsSet,
+    S::MapId: unstable_topics_get_map_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicMapDetail, Error<UnstableTopicsGetMapError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  List the topics of each matched map's current serving runs, with the number of traces currently assigned to each topic in the window. Retired topics are not listed. `facets` holds per-(map, facet) trace counts by topic status.  When no map filter (`mapId`, `mapName`, `mapKind`) is passed, defaults to all live maps only. `mapName` searches both live maps and snapshots and returns results for all matching maps. `mapName` and `mapKind` match at most the newest 100 snapshots; pass `mapId` for older ones.  The window applies to the trace start time. It defaults to the last 7 days for live maps (at most 30 days) or each snapshot's fixed window when querying snapshots. When matched maps use different windows and no explicit timestamps are passed, top-level `window` is `null` and each entry in `facets` carries its own `window`.  Top-level query parameters (`mapId`, `mapName`, `mapKind`, `facetId`, `facetName`) are ANDed with `filter`. `filter` is a JSON array of filter conditions combined with AND. String matching is case-insensitive. Columns: `mapId` (stringOptions), `mapKind` (stringOptions), `mapName` (string, stringOptions), `facetId` (stringOptions), `facetName` (string, stringOptions), `stableId` (stringOptions), `name` (string, stringOptions).
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_list(
     configuration: &configuration::Configuration,
     from_timestamp: Option<jiff::Timestamp>,
@@ -991,8 +1082,21 @@ pub async fn unstable_topics_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_list_builder::State>
+    UnstableTopicsListBuilder<'_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::UnstableTopicList, Error<UnstableTopicsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  List the current topic assignment per trace, facet, and map: `assigned` with its topic, or `outlier` when no topic fits. Defaults to all live maps unless `mapId`, `mapName`, or `mapKind` targets a snapshot. Summarized traces that are not assigned yet are not listed; find them through `GET /topic-summaries` with `assignmentStatus`.  The window applies to the trace start time. It defaults to the last 7 days for live maps (at most 30 days, floored by the plan's data access window) or each snapshot's fixed window when querying snapshots. Without `fromTimestamp` and `toTimestamp`, a `traceId` filter reads the listed traces at their own start time within the last 93 days. Without timestamps, matched maps must share one window; maps with different windows (for example several snapshots) return 400 `invalid_query` with the candidate `mapId`s. `mapName` and `mapKind` match at most the newest 100 snapshots; pass `mapId` for older ones.  Each request scans a bounded number of candidate rows. A page shorter than `limit` (even an empty one) with a `meta.cursor` does not indicate completion; continue with the cursor until it is null.  Top-level query parameters (`mapId`, `mapName`, `mapKind`, `facetId`, `facetName`, `topicStableId`, `topicName`, `traceId`, `status`) are ANDed with `filter`. `filter` is a JSON array of filter conditions combined with AND, with at most 100 `traceId` values. Columns: `traceId`, `mapId`, `mapKind`, `mapName`, `facetId`, `facetName`, `environment`, `topicStableId`, `topicName` (stringOptions; `mapName` also supports string), `status` (stringOptions, `any of` only: `assigned`, `outlier`), `timestamp`, `createdAt` (datetime).
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_list_assignments_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_list_assignments(
     configuration: &configuration::Configuration,
     from_timestamp: Option<jiff::Timestamp>,
@@ -1159,8 +1263,24 @@ pub async fn unstable_topics_list_assignments(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_list_assignments_builder::State>
+    UnstableTopicsListAssignmentsBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_list_assignments_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicAssignmentList, Error<UnstableTopicsListAssignmentsError>>
+    {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  List the project's Topics facets. Only active facets (included in a live map) are returned unless `active` is passed or `filter` contains an `active` condition.  Top-level query parameters (`name`, `active`) are ANDed with `filter`. `filter` is a JSON array of filter conditions combined with AND. String matching is case-insensitive. Columns: `id` (stringOptions), `name` (string, stringOptions), `description` (string), `isBuiltIn` (boolean), `active` (boolean).
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_list_facets_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_list_facets(
     configuration: &configuration::Configuration,
     name: Option<&str>,
@@ -1277,8 +1397,23 @@ pub async fn unstable_topics_list_facets(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_list_facets_builder::State>
+    UnstableTopicsListFacetsBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_list_facets_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicFacetList, Error<UnstableTopicsListFacetsError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  List the project's topic maps: both continuous live maps (`live_<id>`) and one-off snapshot analyses (`snapshot_<id>`). Each map selects traces with a filter and clusters them across its configured facets.  Top-level query parameters (`kind`, `name`, `enabled`, `status`) are ANDed with `filter`. `filter` is a JSON array of filter conditions combined with AND. String matching is case-insensitive. Columns: `id` (stringOptions), `kind` (stringOptions), `name` (string, stringOptions), `enabled` (boolean), `status` (stringOptions).
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_list_maps_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_list_maps(
     configuration: &configuration::Configuration,
     kind: Option<models::UnstableTopicMapKind>,
@@ -1402,8 +1537,23 @@ pub async fn unstable_topics_list_maps(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_list_maps_builder::State>
+    UnstableTopicsListMapsBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_list_maps_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicMapList, Error<UnstableTopicsListMapsError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  List the current Topics summary per trace and facet: what the trace is about from the facet's perspective. A trace that was re-summarized lists only its latest summary.  The window applies to the trace start time. It defaults to the last 7 days for live maps (at most 30 days, floored by the plan's data access window) or each snapshot's fixed window when querying snapshots. Without `fromTimestamp` and `toTimestamp`, a `traceId` filter reads the listed traces at their own start time within the last 93 days. Without timestamps, matched maps must share one window; maps with different windows (for example several snapshots) return 400 `invalid_query` with the candidate `mapId`s. `mapName` and `mapKind` match at most the newest 100 snapshots; pass `mapId` for older ones.  Each request scans a bounded number of candidate rows. A page shorter than `limit` (even an empty one) with a `meta.cursor` does not indicate completion; continue with the cursor until it is null.  Top-level query parameters (`mapId`, `mapName`, `mapKind`, `facetId`, `facetName`, `topicStableId`, `topicName`, `traceId`, `state`, `assignmentStatus`) are ANDed with `filter`. `filter` is a JSON array of filter conditions combined with AND, with at most 100 `traceId` values. Columns: `traceId`, `mapId`, `mapKind`, `mapName`, `facetId`, `facetName`, `environment` (stringOptions; `mapName` also supports string), `timestamp`, `createdAt` (datetime), `state`, `topicStableId`, `topicName` (stringOptions), `assignmentStatus` (stringOptions, `any of` only).
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_list_summaries_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_list_summaries(
     configuration: &configuration::Configuration,
     from_timestamp: Option<jiff::Timestamp>,
@@ -1580,8 +1730,23 @@ pub async fn unstable_topics_list_summaries(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_list_summaries_builder::State>
+    UnstableTopicsListSummariesBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_list_summaries_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicSummaryList, Error<UnstableTopicsListSummariesError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  Estimate matching and sampled trace counts without saving a map or calling a model. Set `sampleLimit` to return real sampled trace references. Supply saved facet versions to estimate how many sampled traces already have a reusable summary. Totals and coverage are estimates. A preview does not reserve traces or change which traces a map processes. If the query exceeds resource limits, narrow the time window or add filters and retry. Requires `topics:read`, `traces:read` and a configured Topics project.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_preview_map_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_preview_map(
     configuration: &configuration::Configuration,
     unstable_preview_topic_map_request: &models::UnstablePreviewTopicMapRequest,
@@ -1679,8 +1844,23 @@ pub async fn unstable_topics_preview_map(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_preview_map_builder::State> UnstableTopicsPreviewMapBuilder<'_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_preview_map_builder::IsSet,
+    S::UnstablePreviewTopicMapRequest: unstable_topics_preview_map_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstablePreviewTopicMapResponse, Error<UnstableTopicsPreviewMapError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  Start a new clustering run for each facet of a live map using existing summaries and embeddings. Naming topics may incur model charges. A 202 response means accepted, not published. Poll the map for serving run ids. Returns 409 if busy or 429 during the 15-minute refresh cooldown. Requires `topics:read` and `topics:CUD`. An enabled map may be refreshed while project-wide processing is paused, unless the provider is blocked.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_refresh_map_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_refresh_map(
     configuration: &configuration::Configuration,
     map_id: &str,
@@ -1781,8 +1961,25 @@ pub async fn unstable_topics_refresh_map(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_refresh_map_builder::State>
+    UnstableTopicsRefreshMapBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_refresh_map_builder::IsSet,
+    S::MapId: unstable_topics_refresh_map_builder::IsSet,
+    S::UnstableRefreshTopicMapRequest: unstable_topics_refresh_map_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableRefreshTopicMapResponse, Error<UnstableTopicsRefreshMapError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  Change a facet's prompt, label definition or output configuration. Prompt and label changes create a new version for future traces on every connected live map, without backfill. Snapshots keep their pinned versions. Clustering and display settings do not create a version. Built-in definitions cannot be edited. A stale `ifRevision` returns 409. Requires `topics:read` and `topics:CUD` in a configured Topics project.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_update_facet_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_update_facet(
     configuration: &configuration::Configuration,
     facet_id: &str,
@@ -1883,8 +2080,25 @@ pub async fn unstable_topics_update_facet(
     }
 }
 
+#[allow(deprecated)]
+impl<S: unstable_topics_update_facet_builder::State>
+    UnstableTopicsUpdateFacetBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_update_facet_builder::IsSet,
+    S::FacetId: unstable_topics_update_facet_builder::IsSet,
+    S::UnstableUpdateTopicFacetRequest: unstable_topics_update_facet_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicFacetDetail, Error<UnstableTopicsUpdateFacetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Unstable: Topics is in public beta. The shape may change without notice.  Update a live map. Omitted fields stay unchanged; supplied lists replace the entire list. Disabling the map retains its results. A stale `ifRevision` returns 409. Snapshots cannot be edited. Requires `topics:read` and `topics:CUD`.
-#[bon::builder]
+#[bon::builder(state_mod = unstable_topics_update_map_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn unstable_topics_update_map(
     configuration: &configuration::Configuration,
     map_id: &str,
@@ -1982,5 +2196,21 @@ pub async fn unstable_topics_update_map(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: unstable_topics_update_map_builder::State> UnstableTopicsUpdateMapBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: unstable_topics_update_map_builder::IsSet,
+    S::MapId: unstable_topics_update_map_builder::IsSet,
+    S::UnstableUpdateTopicMapRequest: unstable_topics_update_map_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::UnstableTopicMapDetail, Error<UnstableTopicsUpdateMapError>> {
+        self.call_internal().await
     }
 }

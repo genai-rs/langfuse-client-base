@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_refresh_topic_map_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableRefreshTopicMapResponse {
     #[serde(rename = "mapId")]
     pub map_id: String,
@@ -33,6 +34,19 @@ impl UnstableRefreshTopicMapResponse {
             available_at,
             runs,
         }
+    }
+}
+
+impl<S: unstable_refresh_topic_map_response_builder::State>
+    UnstableRefreshTopicMapResponseBuilder<S>
+where
+    S::MapId: unstable_refresh_topic_map_response_builder::IsSet,
+    S::Runs: unstable_refresh_topic_map_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableRefreshTopicMapResponse {
+        self.build_internal()
     }
 }
 

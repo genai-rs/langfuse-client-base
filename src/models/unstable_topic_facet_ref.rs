@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_ref_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetRef {
     #[serde(rename = "id")]
     pub id: String,
@@ -24,6 +25,19 @@ pub struct UnstableTopicFacetRef {
 impl UnstableTopicFacetRef {
     pub fn new(id: String, name: String, version: i64) -> UnstableTopicFacetRef {
         UnstableTopicFacetRef { id, name, version }
+    }
+}
+
+impl<S: unstable_topic_facet_ref_builder::State> UnstableTopicFacetRefBuilder<S>
+where
+    S::Id: unstable_topic_facet_ref_builder::IsSet,
+    S::Name: unstable_topic_facet_ref_builder::IsSet,
+    S::Version: unstable_topic_facet_ref_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetRef {
+        self.build_internal()
     }
 }
 

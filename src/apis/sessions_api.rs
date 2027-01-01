@@ -40,7 +40,7 @@ pub enum SessionsListError {
 
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. In Langfuse v4, read session data via `GET /api/public/v2/observations?filter=<urlencoded sessionId filter>&fromStartTime=<from>&toStartTime=<to>`. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get a session.  Please note that `traces` on this endpoint are not paginated. For large sessions or new data extraction workflows, use the v2 observations endpoint with a URL-encoded `sessionId` filter and a bounded time range: `GET /api/public/v2/observations?filter=<sessionId filter>&fromStartTime=<from>&toStartTime=<to>`.
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = sessions_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn sessions_get(
     configuration: &configuration::Configuration,
     session_id: &str,
@@ -129,9 +129,22 @@ pub async fn sessions_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: sessions_get_builder::State> SessionsGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: sessions_get_builder::IsSet,
+    S::SessionId: sessions_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::SessionWithTraces, Error<SessionsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. In Langfuse v4, read session data via `GET /api/public/v2/observations?filter=<urlencoded sessionId filter>&fromStartTime=<from>&toStartTime=<to>`. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get sessions.  This legacy endpoint is not recommended for new data extraction workflows. Use the v2 observations endpoint with a bounded time range and group rows by `sessionId` instead: `GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>`.
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = sessions_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn sessions_list(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -239,5 +252,17 @@ pub async fn sessions_list(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: sessions_list_builder::State> SessionsListBuilder<'_, '_, S>
+where
+    S::Configuration: sessions_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::PaginatedSessions, Error<SessionsListError>> {
+        self.call_internal().await
     }
 }

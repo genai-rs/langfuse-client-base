@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = score_subject_v3_score_subject_trace_v3_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScoreSubjectV3ScoreSubjectTraceV3 {
     /// The trace ID.
     #[serde(rename = "id")]
@@ -23,6 +24,19 @@ pub struct ScoreSubjectV3ScoreSubjectTraceV3 {
 impl ScoreSubjectV3ScoreSubjectTraceV3 {
     pub fn new(id: String, kind: Kind) -> ScoreSubjectV3ScoreSubjectTraceV3 {
         ScoreSubjectV3ScoreSubjectTraceV3 { id, kind }
+    }
+}
+
+impl<S: score_subject_v3_score_subject_trace_v3_builder::State>
+    ScoreSubjectV3ScoreSubjectTraceV3Builder<S>
+where
+    S::Id: score_subject_v3_score_subject_trace_v3_builder::IsSet,
+    S::Kind: score_subject_v3_score_subject_trace_v3_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScoreSubjectV3ScoreSubjectTraceV3 {
+        self.build_internal()
     }
 }
 

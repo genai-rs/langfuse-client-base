@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_map_preview_trace_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicMapPreviewTrace {
     #[serde(rename = "traceId")]
     pub trace_id: String,
@@ -25,6 +26,18 @@ impl UnstableTopicMapPreviewTrace {
             trace_id,
             start_time,
         }
+    }
+}
+
+impl<S: unstable_topic_map_preview_trace_builder::State> UnstableTopicMapPreviewTraceBuilder<S>
+where
+    S::TraceId: unstable_topic_map_preview_trace_builder::IsSet,
+    S::StartTime: unstable_topic_map_preview_trace_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicMapPreviewTrace {
+        self.build_internal()
     }
 }
 

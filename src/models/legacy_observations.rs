@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = legacy_observations_builder, finish_fn(vis = "", name = build_internal))]
 pub struct LegacyObservations {
     #[serde(rename = "data")]
     pub data: Vec<models::Observation>,
@@ -26,6 +27,18 @@ impl LegacyObservations {
         meta: models::UtilsMetaResponse,
     ) -> LegacyObservations {
         LegacyObservations { data, meta }
+    }
+}
+
+impl<S: legacy_observations_builder::State> LegacyObservationsBuilder<S>
+where
+    S::Data: legacy_observations_builder::IsSet,
+    S::Meta: legacy_observations_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> LegacyObservations {
+        self.build_internal()
     }
 }
 

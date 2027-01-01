@@ -39,7 +39,7 @@ pub enum ExperimentsListItemsError {
 }
 
 /// List experiments with cursor-based pagination. Results are ordered by latest experiment activity descending.
-#[bon::builder]
+#[bon::builder(state_mod = experiments_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn experiments_list(
     configuration: &configuration::Configuration,
     from_start_time: jiff::Timestamp,
@@ -170,8 +170,21 @@ pub async fn experiments_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: experiments_list_builder::State> ExperimentsListBuilder<'_, '_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: experiments_list_builder::IsSet,
+    S::FromStartTime: experiments_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ExperimentsResponse, Error<ExperimentsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// List experiment items with cursor-based pagination. Use this endpoint to export experiment item inputs, outputs, expected outputs, metadata, and optionally item/trace scores. Results are ordered by time descending.
-#[bon::builder]
+#[bon::builder(state_mod = experiments_list_items_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn experiments_list_items(
     configuration: &configuration::Configuration,
     from_start_time: jiff::Timestamp,
@@ -304,5 +317,21 @@ pub async fn experiments_list_items(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: experiments_list_items_builder::State>
+    ExperimentsListItemsBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: experiments_list_items_builder::IsSet,
+    S::FromStartTime: experiments_list_items_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::ExperimentItemsResponse, Error<ExperimentsListItemsError>> {
+        self.call_internal().await
     }
 }

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = patch_media_body_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PatchMediaBody {
     /// The date and time when the media record was uploaded
     #[serde(rename = "uploadedAt")]
@@ -45,6 +46,18 @@ impl PatchMediaBody {
             upload_http_error: None,
             upload_time_ms: None,
         }
+    }
+}
+
+impl<S: patch_media_body_builder::State> PatchMediaBodyBuilder<S>
+where
+    S::UploadedAt: patch_media_body_builder::IsSet,
+    S::UploadHttpStatus: patch_media_body_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PatchMediaBody {
+        self.build_internal()
     }
 }
 

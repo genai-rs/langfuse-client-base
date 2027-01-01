@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = update_event_body_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpdateEventBody {
     #[serde(
         rename = "traceId",
@@ -106,6 +107,17 @@ impl UpdateEventBody {
             environment: None,
             id,
         }
+    }
+}
+
+impl<S: update_event_body_builder::State> UpdateEventBodyBuilder<S>
+where
+    S::Id: update_event_body_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpdateEventBody {
+        self.build_internal()
     }
 }
 

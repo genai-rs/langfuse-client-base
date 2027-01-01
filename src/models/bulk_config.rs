@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = bulk_config_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BulkConfig {
     #[serde(rename = "supported")]
     pub supported: bool,
@@ -28,6 +29,19 @@ impl BulkConfig {
             max_operations,
             max_payload_size,
         }
+    }
+}
+
+impl<S: bulk_config_builder::State> BulkConfigBuilder<S>
+where
+    S::Supported: bulk_config_builder::IsSet,
+    S::MaxOperations: bulk_config_builder::IsSet,
+    S::MaxPayloadSize: bulk_config_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> BulkConfig {
+        self.build_internal()
     }
 }
 

@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstablePublicApiErrorDetails : Optional structured context attached to an error.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_public_api_error_details_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstablePublicApiErrorDetails {
     #[serde(
         rename = "issues",
@@ -102,6 +103,14 @@ impl UnstablePublicApiErrorDetails {
             remaining: None,
             reset_at: None,
         }
+    }
+}
+
+impl<S: unstable_public_api_error_details_builder::State> UnstablePublicApiErrorDetailsBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstablePublicApiErrorDetails {
+        self.build_internal()
     }
 }
 

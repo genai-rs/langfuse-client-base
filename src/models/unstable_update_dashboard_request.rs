@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_update_dashboard_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableUpdateDashboardRequest {
     #[serde(
         rename = "name",
@@ -56,6 +57,14 @@ impl UnstableUpdateDashboardRequest {
             filters: None,
             default_date_range: None,
         }
+    }
+}
+
+impl<S: unstable_update_dashboard_request_builder::State> UnstableUpdateDashboardRequestBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableUpdateDashboardRequest {
+        self.build_internal()
     }
 }
 

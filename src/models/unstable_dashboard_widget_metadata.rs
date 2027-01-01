@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_metadata_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidgetMetadata {
     /// Optimistic edit revision. Classic widgets begin at zero.
     #[serde(
@@ -49,6 +50,21 @@ impl UnstableDashboardWidgetMetadata {
             name,
             description,
         }
+    }
+}
+
+impl<S: unstable_dashboard_widget_metadata_builder::State> UnstableDashboardWidgetMetadataBuilder<S>
+where
+    S::Id: unstable_dashboard_widget_metadata_builder::IsSet,
+    S::CreatedAt: unstable_dashboard_widget_metadata_builder::IsSet,
+    S::UpdatedAt: unstable_dashboard_widget_metadata_builder::IsSet,
+    S::Name: unstable_dashboard_widget_metadata_builder::IsSet,
+    S::Description: unstable_dashboard_widget_metadata_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidgetMetadata {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_output_definition_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetOutputDefinition {
     #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
     pub labels: Option<models::UnstableTopicFacetLabels>,
@@ -21,6 +22,16 @@ pub struct UnstableTopicFacetOutputDefinition {
 impl UnstableTopicFacetOutputDefinition {
     pub fn new() -> UnstableTopicFacetOutputDefinition {
         UnstableTopicFacetOutputDefinition { labels: None }
+    }
+}
+
+impl<S: unstable_topic_facet_output_definition_builder::State>
+    UnstableTopicFacetOutputDefinitionBuilder<S>
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetOutputDefinition {
+        self.build_internal()
     }
 }
 

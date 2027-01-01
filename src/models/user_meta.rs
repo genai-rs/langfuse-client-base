@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = user_meta_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UserMeta {
     #[serde(rename = "resourceType")]
     pub resource_type: String,
@@ -38,6 +39,17 @@ impl UserMeta {
             created: None,
             last_modified: None,
         }
+    }
+}
+
+impl<S: user_meta_builder::State> UserMetaBuilder<S>
+where
+    S::ResourceType: user_meta_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UserMeta {
+        self.build_internal()
     }
 }
 

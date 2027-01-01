@@ -99,7 +99,7 @@ pub enum SkillsUpdateError {
 }
 
 /// Create skill version
-#[bon::builder]
+#[bon::builder(state_mod = skills_create_version_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn skills_create_version(
     configuration: &configuration::Configuration,
     create_skill_version_request: &models::CreateSkillVersionRequest,
@@ -185,8 +185,21 @@ pub async fn skills_create_version(
     }
 }
 
+#[allow(deprecated)]
+impl<S: skills_create_version_builder::State> SkillsCreateVersionBuilder<'_, '_, '_, S>
+where
+    S::Configuration: skills_create_version_builder::IsSet,
+    S::CreateSkillVersionRequest: skills_create_version_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::SkillVersion, Error<SkillsCreateVersionError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete one immutable skill version. Unreferenced blobs are retained for asynchronous cleanup.
-#[bon::builder]
+#[bon::builder(state_mod = skills_delete_version_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn skills_delete_version(
     configuration: &configuration::Configuration,
     skill_name: &str,
@@ -278,8 +291,24 @@ pub async fn skills_delete_version(
     }
 }
 
+#[allow(deprecated)]
+impl<S: skills_delete_version_builder::State> SkillsDeleteVersionBuilder<'_, '_, '_, S>
+where
+    S::Configuration: skills_delete_version_builder::IsSet,
+    S::SkillName: skills_delete_version_builder::IsSet,
+    S::SkillVersion: skills_delete_version_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeleteSkillVersionResponse, Error<SkillsDeleteVersionError>> {
+        self.call_internal().await
+    }
+}
+
 /// Resolve a skill's metadata and file manifest by version or label. Defaults to the production label. Set includeContent to return file contents inline, or use each file's sha256Hash with getFileContents.
-#[bon::builder]
+#[bon::builder(state_mod = skills_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn skills_get(
     configuration: &configuration::Configuration,
     skill_name: &str,
@@ -383,8 +412,21 @@ pub async fn skills_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: skills_get_builder::State> SkillsGetBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: skills_get_builder::IsSet,
+    S::SkillName: skills_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::SkillVersion, Error<SkillsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Read a batch of text contents by canonical base64-encoded SHA-256 hashes.
-#[bon::builder]
+#[bon::builder(state_mod = skills_get_file_contents_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn skills_get_file_contents(
     configuration: &configuration::Configuration,
     sha256_hashes: &str,
@@ -473,8 +515,23 @@ pub async fn skills_get_file_contents(
     }
 }
 
+#[allow(deprecated)]
+impl<S: skills_get_file_contents_builder::State> SkillsGetFileContentsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: skills_get_file_contents_builder::IsSet,
+    S::Sha256Hashes: skills_get_file_contents_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::SkillFileContentsResponse, Error<SkillsGetFileContentsError>> {
+        self.call_internal().await
+    }
+}
+
 /// List skills with metadata and timestamps from their latest version, shared tags, and the version assigned to production when present.
-#[bon::builder]
+#[bon::builder(state_mod = skills_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn skills_list(
     configuration: &configuration::Configuration,
     name: Option<&str>,
@@ -592,8 +649,20 @@ pub async fn skills_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: skills_list_builder::State> SkillsListBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: skills_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::SkillMetaListResponse, Error<SkillsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// Replace the labels on a skill version and atomically move them from other versions.
-#[bon::builder]
+#[bon::builder(state_mod = skills_set_labels_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn skills_set_labels(
     configuration: &configuration::Configuration,
     skill_name: &str,
@@ -688,8 +757,23 @@ pub async fn skills_set_labels(
     }
 }
 
+#[allow(deprecated)]
+impl<S: skills_set_labels_builder::State> SkillsSetLabelsBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: skills_set_labels_builder::IsSet,
+    S::SkillName: skills_set_labels_builder::IsSet,
+    S::SkillVersion: skills_set_labels_builder::IsSet,
+    S::UpdateSkillLabelsRequest: skills_set_labels_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::SkillVersion, Error<SkillsSetLabelsError>> {
+        self.call_internal().await
+    }
+}
+
 /// Replace the shared tags across all versions of a skill. An empty tags list clears all tags. Returns the latest skill version with the updated tags.
-#[bon::builder]
+#[bon::builder(state_mod = skills_update_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn skills_update(
     configuration: &configuration::Configuration,
     skill_name: &str,
@@ -778,5 +862,19 @@ pub async fn skills_update(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: skills_update_builder::State> SkillsUpdateBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: skills_update_builder::IsSet,
+    S::SkillName: skills_update_builder::IsSet,
+    S::UpdateSkillRequest: skills_update_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::SkillVersion, Error<SkillsUpdateError>> {
+        self.call_internal().await
     }
 }

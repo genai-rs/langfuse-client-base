@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = dataset_item_media_reference_media_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DatasetItemMediaReferenceMedia {
     /// The unique langfuse identifier of the media record
     #[serde(rename = "mediaId")]
@@ -45,6 +46,21 @@ impl DatasetItemMediaReferenceMedia {
             url,
             url_expiry,
         }
+    }
+}
+
+impl<S: dataset_item_media_reference_media_builder::State> DatasetItemMediaReferenceMediaBuilder<S>
+where
+    S::MediaId: dataset_item_media_reference_media_builder::IsSet,
+    S::ContentType: dataset_item_media_reference_media_builder::IsSet,
+    S::ContentLength: dataset_item_media_reference_media_builder::IsSet,
+    S::Url: dataset_item_media_reference_media_builder::IsSet,
+    S::UrlExpiry: dataset_item_media_reference_media_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DatasetItemMediaReferenceMedia {
+        self.build_internal()
     }
 }
 

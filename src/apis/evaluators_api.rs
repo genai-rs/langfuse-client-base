@@ -102,7 +102,7 @@ pub enum EvaluatorsUpdateError {
 }
 
 /// Create an evaluator in the authenticated project.  An evaluator defines **how** Langfuse should score data. LLM-as-a-judge evaluators define a prompt, expected structured output, and optional model configuration. Code evaluators define source code and a runtime language. Decision-model evaluators define typed questions, a decision-model configuration, and a mapping from observation or trace data to state keys.  This always creates a new evaluator with version `1`. Names are not identifiers and do not need to be unique.
-#[bon::builder]
+#[bon::builder(state_mod = evaluators_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluators_create(
     configuration: &configuration::Configuration,
     create_evaluator_request: &models::CreateEvaluatorRequest,
@@ -197,8 +197,21 @@ pub async fn evaluators_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: evaluators_create_builder::State> EvaluatorsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: evaluators_create_builder::IsSet,
+    S::CreateEvaluatorRequest: evaluators_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Evaluator, Error<EvaluatorsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete an evaluator and all of its stored versions.  Associated evaluation-rule assignments are also removed. Scores already produced by the evaluator are preserved.
-#[bon::builder]
+#[bon::builder(state_mod = evaluators_delete_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluators_delete(
     configuration: &configuration::Configuration,
     evaluator_id: &str,
@@ -293,8 +306,21 @@ pub async fn evaluators_delete(
     }
 }
 
+#[allow(deprecated)]
+impl<S: evaluators_delete_builder::State> EvaluatorsDeleteBuilder<'_, '_, '_, S>
+where
+    S::Configuration: evaluators_delete_builder::IsSet,
+    S::EvaluatorId: evaluators_delete_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::DeletedEvaluator, Error<EvaluatorsDeleteError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get one evaluator by its stable identifier.  The response includes the evaluator's latest definition and version metadata flattened into the evaluator object, plus associated evaluation rules. Use the version-history endpoint when older definitions are needed.
-#[bon::builder]
+#[bon::builder(state_mod = evaluators_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluators_get(
     configuration: &configuration::Configuration,
     evaluator_id: &str,
@@ -389,8 +415,21 @@ pub async fn evaluators_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: evaluators_get_builder::State> EvaluatorsGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: evaluators_get_builder::IsSet,
+    S::EvaluatorId: evaluators_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Evaluator, Error<EvaluatorsGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// List evaluators in newest-first creation order.  Every evaluator includes its latest definition and version metadata flattened into the evaluator object, plus associated evaluation rules. Treat the cursor as opaque and return it unchanged.
-#[bon::builder]
+#[bon::builder(state_mod = evaluators_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluators_list(
     configuration: &configuration::Configuration,
     limit: Option<i64>,
@@ -489,8 +528,20 @@ pub async fn evaluators_list(
     }
 }
 
+#[allow(deprecated)]
+impl<S: evaluators_list_builder::State> EvaluatorsListBuilder<'_, '_, '_, S>
+where
+    S::Configuration: evaluators_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::EvaluatorsPage, Error<EvaluatorsListError>> {
+        self.call_internal().await
+    }
+}
+
 /// List an evaluator's version history in newest-first order.  This endpoint is intended for history and audit use cases. Ordinary clients can use the flattened `version` and definition fields on the evaluator response.
-#[bon::builder]
+#[bon::builder(state_mod = evaluators_list_versions_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluators_list_versions(
     configuration: &configuration::Configuration,
     evaluator_id: &str,
@@ -595,8 +646,23 @@ pub async fn evaluators_list_versions(
     }
 }
 
+#[allow(deprecated)]
+impl<S: evaluators_list_versions_builder::State> EvaluatorsListVersionsBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: evaluators_list_versions_builder::IsSet,
+    S::EvaluatorId: evaluators_list_versions_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::EvaluatorVersionsPage, Error<EvaluatorsListVersionsError>> {
+        self.call_internal().await
+    }
+}
+
 /// Update an evaluator by its stable identifier.  Provide only the top-level fields to change. Metadata-only changes do not create a version. Evaluator type cannot change.  Definition fields are flattened into the request. To replace a definition, include `type` and every definition field for that type. Definition fields are replaced as a complete unit rather than merged. For LLM-as-a-judge evaluators, omitting or setting `modelConfig` to `null` selects the project's default evaluation model. Decision-model evaluators always require `modelConfig`.  Replacing a definition automatically returns an evaluator paused by an invalid or missing model configuration to `active`, while preserving its id and evaluation-rule assignments. Pauses caused by provider authentication, billing, connectivity, account state, or an unknown legacy reason remain paused until the explicit reactivation check succeeds.
-#[bon::builder]
+#[bon::builder(state_mod = evaluators_update_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn evaluators_update(
     configuration: &configuration::Configuration,
     evaluator_id: &str,
@@ -697,5 +763,19 @@ pub async fn evaluators_update(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: evaluators_update_builder::State> EvaluatorsUpdateBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: evaluators_update_builder::IsSet,
+    S::EvaluatorId: evaluators_update_builder::IsSet,
+    S::UpdateEvaluatorRequest: evaluators_update_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::Evaluator, Error<EvaluatorsUpdateError>> {
+        self.call_internal().await
     }
 }

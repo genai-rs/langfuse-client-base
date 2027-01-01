@@ -51,7 +51,7 @@ pub enum MediaPatchError {
 }
 
 /// Get a media record
-#[bon::builder]
+#[bon::builder(state_mod = media_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn media_get(
     configuration: &configuration::Configuration,
     media_id: &str,
@@ -140,8 +140,21 @@ pub async fn media_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: media_get_builder::State> MediaGetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: media_get_builder::IsSet,
+    S::MediaId: media_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::GetMediaResponse, Error<MediaGetError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a presigned upload URL for a media record
-#[bon::builder]
+#[bon::builder(state_mod = media_get_upload_url_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn media_get_upload_url(
     configuration: &configuration::Configuration,
     get_media_upload_url_request: &models::GetMediaUploadUrlRequest,
@@ -227,8 +240,23 @@ pub async fn media_get_upload_url(
     }
 }
 
+#[allow(deprecated)]
+impl<S: media_get_upload_url_builder::State> MediaGetUploadUrlBuilder<'_, '_, '_, S>
+where
+    S::Configuration: media_get_upload_url_builder::IsSet,
+    S::GetMediaUploadUrlRequest: media_get_upload_url_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::GetMediaUploadUrlResponse, Error<MediaGetUploadUrlError>> {
+        self.call_internal().await
+    }
+}
+
 /// Patch a media record
-#[bon::builder]
+#[bon::builder(state_mod = media_patch_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn media_patch(
     configuration: &configuration::Configuration,
     media_id: &str,
@@ -306,5 +334,19 @@ pub async fn media_patch(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: media_patch_builder::State> MediaPatchBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: media_patch_builder::IsSet,
+    S::MediaId: media_patch_builder::IsSet,
+    S::PatchMediaBody: media_patch_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<(), Error<MediaPatchError>> {
+        self.call_internal().await
     }
 }

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_create_dashboard_placement_request_unstable_create_widget_placement_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableCreateDashboardPlacementRequestUnstableCreateWidgetPlacement {
     /// Server-generated when omitted.
     #[serde(
@@ -73,6 +74,22 @@ impl UnstableCreateDashboardPlacementRequestUnstableCreateWidgetPlacement {
             height: None,
             r#type,
         }
+    }
+}
+
+impl<
+        S: unstable_create_dashboard_placement_request_unstable_create_widget_placement_builder::State,
+    > UnstableCreateDashboardPlacementRequestUnstableCreateWidgetPlacementBuilder<S>
+where
+    S::WidgetId:
+        unstable_create_dashboard_placement_request_unstable_create_widget_placement_builder::IsSet,
+    S::Type:
+        unstable_create_dashboard_placement_request_unstable_create_widget_placement_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableCreateDashboardPlacementRequestUnstableCreateWidgetPlacement {
+        self.build_internal()
     }
 }
 

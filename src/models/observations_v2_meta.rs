@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = observations_v2_meta_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ObservationsV2Meta {
     /// Opaque cursor for the next page. Omitted when there is no next page.
     #[serde(
@@ -37,6 +38,14 @@ impl ObservationsV2Meta {
             cursor: None,
             comment: None,
         }
+    }
+}
+
+impl<S: observations_v2_meta_builder::State> ObservationsV2MetaBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ObservationsV2Meta {
+        self.build_internal()
     }
 }
 

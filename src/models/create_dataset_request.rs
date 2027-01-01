@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_dataset_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateDatasetRequest {
     #[serde(rename = "name")]
     pub name: String,
@@ -56,6 +57,17 @@ impl CreateDatasetRequest {
             input_schema: None,
             expected_output_schema: None,
         }
+    }
+}
+
+impl<S: create_dataset_request_builder::State> CreateDatasetRequestBuilder<S>
+where
+    S::Name: create_dataset_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateDatasetRequest {
+        self.build_internal()
     }
 }
 

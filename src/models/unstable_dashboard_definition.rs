@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_definition_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardDefinition {
     #[serde(rename = "widgets")]
     pub widgets: Vec<models::UnstableDashboardPlacement>,
@@ -21,6 +22,17 @@ pub struct UnstableDashboardDefinition {
 impl UnstableDashboardDefinition {
     pub fn new(widgets: Vec<models::UnstableDashboardPlacement>) -> UnstableDashboardDefinition {
         UnstableDashboardDefinition { widgets }
+    }
+}
+
+impl<S: unstable_dashboard_definition_builder::State> UnstableDashboardDefinitionBuilder<S>
+where
+    S::Widgets: unstable_dashboard_definition_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardDefinition {
+        self.build_internal()
     }
 }
 

@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// ObservationsV2Response : Response containing observations with field-group-based filtering and cursor-based pagination.  The `data` array contains observation objects with only the requested field groups included. Use the `cursor` in `meta` to retrieve the next page of results. The array may contain fewer than the requested `limit` items, or be empty, while a cursor is present. Continue until the cursor is absent.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = observations_v2_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ObservationsV2Response {
     /// Array of observation objects. Fields included depend on the `fields` parameter in the request.
     #[serde(rename = "data")]
@@ -29,6 +30,18 @@ impl ObservationsV2Response {
         meta: models::ObservationsV2Meta,
     ) -> ObservationsV2Response {
         ObservationsV2Response { data, meta }
+    }
+}
+
+impl<S: observations_v2_response_builder::State> ObservationsV2ResponseBuilder<S>
+where
+    S::Data: observations_v2_response_builder::IsSet,
+    S::Meta: observations_v2_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ObservationsV2Response {
+        self.build_internal()
     }
 }
 

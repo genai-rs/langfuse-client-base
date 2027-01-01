@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = skill_file_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SkillFile {
     #[serde(rename = "id")]
     pub id: String,
@@ -53,6 +54,22 @@ impl SkillFile {
             content_length,
             content: None,
         }
+    }
+}
+
+impl<S: skill_file_builder::State> SkillFileBuilder<S>
+where
+    S::Id: skill_file_builder::IsSet,
+    S::Path: skill_file_builder::IsSet,
+    S::BlobId: skill_file_builder::IsSet,
+    S::Sha256Hash: skill_file_builder::IsSet,
+    S::ContentType: skill_file_builder::IsSet,
+    S::ContentLength: skill_file_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SkillFile {
+        self.build_internal()
     }
 }
 

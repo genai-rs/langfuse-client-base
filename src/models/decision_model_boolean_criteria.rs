@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// DecisionModelBooleanCriteria : Optional descriptions of the two answers of a `boolean` question. The answer is always `true` or `false`; these descriptions only tell the model when each one applies.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = decision_model_boolean_criteria_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DecisionModelBooleanCriteria {
     #[serde(rename = "true", skip_serializing_if = "Option::is_none")]
     pub r#true: Option<models::DecisionModelBooleanCriterion>,
@@ -28,6 +29,14 @@ impl DecisionModelBooleanCriteria {
             r#true: None,
             r#false: None,
         }
+    }
+}
+
+impl<S: decision_model_boolean_criteria_builder::State> DecisionModelBooleanCriteriaBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DecisionModelBooleanCriteria {
+        self.build_internal()
     }
 }
 

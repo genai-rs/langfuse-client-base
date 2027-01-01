@@ -201,6 +201,22 @@ class ComparePublicApiTests(unittest.TestCase):
         self.assert_only(report, public_types_with_trait_impl_changes=1, public_trait_impls_added=1)
         self.assertEqual(report["public_trait_impl_changes"][0]["added"], ["impl From<String> for UploadBody"])
 
+    def test_an_attribute_after_the_derive_does_not_hide_it(self):
+        # timvw-rust 0.40.0 puts #[builder(...)] between the derive and the struct.
+        code, report = self.compare(
+            **{
+                "models/upload_body.rs": (
+                    "#[serde(untagged)]\n",
+                    '#[builder(state_mod = b, finish_fn(vis = "", name = build_internal))]\n#[serde(untagged)]\n',
+                )
+            }
+        )
+        self.assertEqual(code, 0)
+        self.assert_only(report)
+        code, report = self.compare(**{"models/upload_body.rs": ("#[derive(Clone, Debug,", "#[derive(Debug,")})
+        self.assertEqual(code, 1)
+        self.assert_only(report, public_derive_changes=1)
+
     def test_impls_on_private_types_and_inherent_impls_are_ignored(self):
         code, report = self.compare(
             **{

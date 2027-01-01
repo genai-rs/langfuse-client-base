@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UnstableUpdateTopicMapRequest : Supply at least one change in addition to `ifRevision`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_update_topic_map_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableUpdateTopicMapRequest {
     #[serde(rename = "ifRevision")]
     pub if_revision: String,
@@ -63,6 +64,17 @@ impl UnstableUpdateTopicMapRequest {
             enabled: None,
             facet_ids: None,
         }
+    }
+}
+
+impl<S: unstable_update_topic_map_request_builder::State> UnstableUpdateTopicMapRequestBuilder<S>
+where
+    S::IfRevision: unstable_update_topic_map_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableUpdateTopicMapRequest {
+        self.build_internal()
     }
 }
 

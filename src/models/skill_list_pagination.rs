@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = skill_list_pagination_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SkillListPagination {
     /// current page number
     #[serde(rename = "page")]
@@ -44,6 +45,21 @@ impl SkillListPagination {
             total_pages,
             has_next_page,
         }
+    }
+}
+
+impl<S: skill_list_pagination_builder::State> SkillListPaginationBuilder<S>
+where
+    S::Page: skill_list_pagination_builder::IsSet,
+    S::Limit: skill_list_pagination_builder::IsSet,
+    S::TotalItems: skill_list_pagination_builder::IsSet,
+    S::TotalPages: skill_list_pagination_builder::IsSet,
+    S::HasNextPage: skill_list_pagination_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SkillListPagination {
+        self.build_internal()
     }
 }
 

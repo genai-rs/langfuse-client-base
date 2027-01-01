@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = get_scores_response_data_get_scores_response_data_correction_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GetScoresResponseDataGetScoresResponseDataCorrection {
     #[serde(rename = "id")]
     pub id: String,
@@ -132,6 +133,27 @@ impl GetScoresResponseDataGetScoresResponseDataCorrection {
             trace: None,
             data_type,
         }
+    }
+}
+
+impl<S: get_scores_response_data_get_scores_response_data_correction_builder::State>
+    GetScoresResponseDataGetScoresResponseDataCorrectionBuilder<S>
+where
+    S::Id: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+    S::Name: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+    S::Source: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+    S::Timestamp: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+    S::CreatedAt: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+    S::UpdatedAt: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+    S::Environment: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+    S::Value: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+    S::StringValue: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+    S::DataType: get_scores_response_data_get_scores_response_data_correction_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> GetScoresResponseDataGetScoresResponseDataCorrection {
+        self.build_internal()
     }
 }
 

@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = trace_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Trace {
     /// The unique identifier of a trace
     #[serde(rename = "id")]
@@ -97,6 +98,21 @@ impl Trace {
             public,
             environment,
         }
+    }
+}
+
+impl<S: trace_builder::State> TraceBuilder<S>
+where
+    S::Id: trace_builder::IsSet,
+    S::Timestamp: trace_builder::IsSet,
+    S::Tags: trace_builder::IsSet,
+    S::Public: trace_builder::IsSet,
+    S::Environment: trace_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Trace {
+        self.build_internal()
     }
 }
 

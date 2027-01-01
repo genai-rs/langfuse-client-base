@@ -40,7 +40,7 @@ pub enum DatasetRunItemsListError {
 
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. In Langfuse v4, create experiment data via the SDK experiment runner or the OpenTelemetry endpoint at POST /api/public/otel/v1/traces. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Create a dataset run item
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = dataset_run_items_create_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn dataset_run_items_create(
     configuration: &configuration::Configuration,
     create_dataset_run_item_request: &models::CreateDatasetRunItemRequest,
@@ -126,9 +126,22 @@ pub async fn dataset_run_items_create(
     }
 }
 
+#[allow(deprecated)]
+impl<S: dataset_run_items_create_builder::State> DatasetRunItemsCreateBuilder<'_, '_, '_, S>
+where
+    S::Configuration: dataset_run_items_create_builder::IsSet,
+    S::CreateDatasetRunItemRequest: dataset_run_items_create_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::DatasetRunItem, Error<DatasetRunItemsCreateError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. In Langfuse v4, dataset run items are replaced by experiment items; use `GET /api/public/experiment-items?fromStartTime=<from>&toStartTime=<to>` instead. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  List dataset run items
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = dataset_run_items_list_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn dataset_run_items_list(
     configuration: &configuration::Configuration,
     dataset_id: &str,
@@ -224,5 +237,21 @@ pub async fn dataset_run_items_list(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: dataset_run_items_list_builder::State> DatasetRunItemsListBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: dataset_run_items_list_builder::IsSet,
+    S::DatasetId: dataset_run_items_list_builder::IsSet,
+    S::RunName: dataset_run_items_list_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::PaginatedDatasetRunItems, Error<DatasetRunItemsListError>> {
+        self.call_internal().await
     }
 }

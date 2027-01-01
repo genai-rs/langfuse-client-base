@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_name_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimName {
     #[serde(
         rename = "formatted",
@@ -25,6 +26,14 @@ pub struct ScimName {
 impl ScimName {
     pub fn new() -> ScimName {
         ScimName { formatted: None }
+    }
+}
+
+impl<S: scim_name_builder::State> ScimNameBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimName {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = llm_as_judge_evaluator_version_builder, finish_fn(vis = "", name = build_internal))]
 pub struct LlmAsJudgeEvaluatorVersion {
     /// Stable identifier of this evaluator version.
     #[serde(rename = "id")]
@@ -68,6 +69,25 @@ impl LlmAsJudgeEvaluatorVersion {
             model_config,
             output_definition,
         }
+    }
+}
+
+impl<S: llm_as_judge_evaluator_version_builder::State> LlmAsJudgeEvaluatorVersionBuilder<S>
+where
+    S::Id: llm_as_judge_evaluator_version_builder::IsSet,
+    S::Version: llm_as_judge_evaluator_version_builder::IsSet,
+    S::CreatedAt: llm_as_judge_evaluator_version_builder::IsSet,
+    S::CreatedBy: llm_as_judge_evaluator_version_builder::IsSet,
+    S::Type: llm_as_judge_evaluator_version_builder::IsSet,
+    S::Prompt: llm_as_judge_evaluator_version_builder::IsSet,
+    S::Variables: llm_as_judge_evaluator_version_builder::IsSet,
+    S::ModelConfig: llm_as_judge_evaluator_version_builder::IsSet,
+    S::OutputDefinition: llm_as_judge_evaluator_version_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> LlmAsJudgeEvaluatorVersion {
+        self.build_internal()
     }
 }
 

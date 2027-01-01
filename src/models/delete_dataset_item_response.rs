@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = delete_dataset_item_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DeleteDatasetItemResponse {
     /// Success message after deletion
     #[serde(rename = "message")]
@@ -21,6 +22,17 @@ pub struct DeleteDatasetItemResponse {
 impl DeleteDatasetItemResponse {
     pub fn new(message: String) -> DeleteDatasetItemResponse {
         DeleteDatasetItemResponse { message }
+    }
+}
+
+impl<S: delete_dataset_item_response_builder::State> DeleteDatasetItemResponseBuilder<S>
+where
+    S::Message: delete_dataset_item_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DeleteDatasetItemResponse {
+        self.build_internal()
     }
 }
 

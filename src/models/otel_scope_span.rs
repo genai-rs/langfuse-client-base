@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// OtelScopeSpan : Collection of spans from a single instrumentation scope
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = otel_scope_span_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OtelScopeSpan {
     #[serde(rename = "scope", skip_serializing_if = "Option::is_none")]
     pub scope: Option<models::OtelScope>,
@@ -34,6 +35,14 @@ impl OtelScopeSpan {
             scope: None,
             spans: None,
         }
+    }
+}
+
+impl<S: otel_scope_span_builder::State> OtelScopeSpanBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OtelScopeSpan {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = annotation_queue_item_builder, finish_fn(vis = "", name = build_internal))]
 pub struct AnnotationQueueItem {
     #[serde(rename = "id")]
     pub id: String,
@@ -57,6 +58,23 @@ impl AnnotationQueueItem {
             created_at,
             updated_at,
         }
+    }
+}
+
+impl<S: annotation_queue_item_builder::State> AnnotationQueueItemBuilder<S>
+where
+    S::Id: annotation_queue_item_builder::IsSet,
+    S::QueueId: annotation_queue_item_builder::IsSet,
+    S::ObjectId: annotation_queue_item_builder::IsSet,
+    S::ObjectType: annotation_queue_item_builder::IsSet,
+    S::Status: annotation_queue_item_builder::IsSet,
+    S::CreatedAt: annotation_queue_item_builder::IsSet,
+    S::UpdatedAt: annotation_queue_item_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> AnnotationQueueItem {
+        self.build_internal()
     }
 }
 

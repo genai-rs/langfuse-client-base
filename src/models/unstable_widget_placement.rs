@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_widget_placement_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableWidgetPlacement {
     #[serde(rename = "id")]
     pub id: String,
@@ -44,6 +45,22 @@ impl UnstableWidgetPlacement {
             width,
             height,
         }
+    }
+}
+
+impl<S: unstable_widget_placement_builder::State> UnstableWidgetPlacementBuilder<S>
+where
+    S::Id: unstable_widget_placement_builder::IsSet,
+    S::WidgetId: unstable_widget_placement_builder::IsSet,
+    S::X: unstable_widget_placement_builder::IsSet,
+    S::Y: unstable_widget_placement_builder::IsSet,
+    S::Width: unstable_widget_placement_builder::IsSet,
+    S::Height: unstable_widget_placement_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableWidgetPlacement {
+        self.build_internal()
     }
 }
 

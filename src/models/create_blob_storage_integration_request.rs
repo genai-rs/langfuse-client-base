@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_blob_storage_integration_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateBlobStorageIntegrationRequest {
     /// ID of the project in which to configure the blob storage integration
     #[serde(rename = "projectId")]
@@ -140,6 +141,26 @@ impl CreateBlobStorageIntegrationRequest {
             export_source: None,
             export_field_groups: None,
         }
+    }
+}
+
+impl<S: create_blob_storage_integration_request_builder::State>
+    CreateBlobStorageIntegrationRequestBuilder<S>
+where
+    S::ProjectId: create_blob_storage_integration_request_builder::IsSet,
+    S::Type: create_blob_storage_integration_request_builder::IsSet,
+    S::BucketName: create_blob_storage_integration_request_builder::IsSet,
+    S::Region: create_blob_storage_integration_request_builder::IsSet,
+    S::ExportFrequency: create_blob_storage_integration_request_builder::IsSet,
+    S::Enabled: create_blob_storage_integration_request_builder::IsSet,
+    S::ForcePathStyle: create_blob_storage_integration_request_builder::IsSet,
+    S::FileType: create_blob_storage_integration_request_builder::IsSet,
+    S::ExportMode: create_blob_storage_integration_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateBlobStorageIntegrationRequest {
+        self.build_internal()
     }
 }
 

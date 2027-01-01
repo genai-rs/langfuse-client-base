@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = experiment_item_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ExperimentItem {
     #[serde(rename = "id")]
     pub id: String,
@@ -148,6 +149,24 @@ impl ExperimentItem {
             experiment_description: None,
             scores: None,
         }
+    }
+}
+
+impl<S: experiment_item_builder::State> ExperimentItemBuilder<S>
+where
+    S::Id: experiment_item_builder::IsSet,
+    S::TraceId: experiment_item_builder::IsSet,
+    S::StartTime: experiment_item_builder::IsSet,
+    S::Level: experiment_item_builder::IsSet,
+    S::Environment: experiment_item_builder::IsSet,
+    S::ExperimentId: experiment_item_builder::IsSet,
+    S::ExperimentName: experiment_item_builder::IsSet,
+    S::ExperimentItemId: experiment_item_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ExperimentItem {
+        self.build_internal()
     }
 }
 

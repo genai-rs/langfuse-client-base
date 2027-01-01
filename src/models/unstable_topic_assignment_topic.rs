@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_assignment_topic_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicAssignmentTopic {
     /// Stable topic id.
     #[serde(rename = "stableId")]
@@ -34,6 +35,19 @@ impl UnstableTopicAssignmentTopic {
             version_id,
             name,
         }
+    }
+}
+
+impl<S: unstable_topic_assignment_topic_builder::State> UnstableTopicAssignmentTopicBuilder<S>
+where
+    S::StableId: unstable_topic_assignment_topic_builder::IsSet,
+    S::VersionId: unstable_topic_assignment_topic_builder::IsSet,
+    S::Name: unstable_topic_assignment_topic_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicAssignmentTopic {
+        self.build_internal()
     }
 }
 

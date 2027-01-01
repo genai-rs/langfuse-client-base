@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// DeletedEvaluationRule : Confirmation returned after successful evaluation-rule deletion.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = deleted_evaluation_rule_builder, finish_fn(vis = "", name = build_internal))]
 pub struct DeletedEvaluationRule {
     /// Identifier of the deleted evaluation rule.
     #[serde(rename = "id")]
@@ -23,6 +24,17 @@ impl DeletedEvaluationRule {
     /// Confirmation returned after successful evaluation-rule deletion.
     pub fn new(id: String) -> DeletedEvaluationRule {
         DeletedEvaluationRule { id }
+    }
+}
+
+impl<S: deleted_evaluation_rule_builder::State> DeletedEvaluationRuleBuilder<S>
+where
+    S::Id: deleted_evaluation_rule_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> DeletedEvaluationRule {
+        self.build_internal()
     }
 }
 

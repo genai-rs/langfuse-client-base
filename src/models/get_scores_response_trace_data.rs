@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = get_scores_response_trace_data_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GetScoresResponseTraceData {
     /// The user ID associated with the trace referenced by score
     #[serde(
@@ -55,6 +56,14 @@ impl GetScoresResponseTraceData {
             environment: None,
             session_id: None,
         }
+    }
+}
+
+impl<S: get_scores_response_trace_data_builder::State> GetScoresResponseTraceDataBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> GetScoresResponseTraceData {
+        self.build_internal()
     }
 }
 

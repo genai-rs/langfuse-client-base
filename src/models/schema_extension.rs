@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = schema_extension_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SchemaExtension {
     #[serde(rename = "schema")]
     pub schema: String,
@@ -22,6 +23,18 @@ pub struct SchemaExtension {
 impl SchemaExtension {
     pub fn new(schema: String, required: bool) -> SchemaExtension {
         SchemaExtension { schema, required }
+    }
+}
+
+impl<S: schema_extension_builder::State> SchemaExtensionBuilder<S>
+where
+    S::Schema: schema_extension_builder::IsSet,
+    S::Required: schema_extension_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> SchemaExtension {
+        self.build_internal()
     }
 }
 

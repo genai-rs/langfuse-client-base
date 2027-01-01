@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluator_assignment_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluatorAssignment {
     /// Stable identifier of the evaluator associated with this rule.
     #[serde(rename = "evaluatorId")]
@@ -31,6 +32,17 @@ impl EvaluatorAssignment {
             evaluator_id,
             variable_mapping,
         }
+    }
+}
+
+impl<S: evaluator_assignment_builder::State> EvaluatorAssignmentBuilder<S>
+where
+    S::EvaluatorId: evaluator_assignment_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluatorAssignment {
+        self.build_internal()
     }
 }
 

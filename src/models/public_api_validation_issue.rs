@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// PublicApiValidationIssue : One request validation issue.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = public_api_validation_issue_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PublicApiValidationIssue {
     /// Validator issue code.
     #[serde(rename = "code")]
@@ -37,6 +38,19 @@ impl PublicApiValidationIssue {
             message,
             path,
         }
+    }
+}
+
+impl<S: public_api_validation_issue_builder::State> PublicApiValidationIssueBuilder<S>
+where
+    S::Code: public_api_validation_issue_builder::IsSet,
+    S::Message: public_api_validation_issue_builder::IsSet,
+    S::Path: public_api_validation_issue_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PublicApiValidationIssue {
+        self.build_internal()
     }
 }
 

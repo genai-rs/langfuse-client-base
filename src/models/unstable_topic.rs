@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopic {
     /// Stable topic id, kept across map updates.
     #[serde(rename = "stableId")]
@@ -67,6 +68,26 @@ impl UnstableTopic {
             clustering_run_id,
             trace_count,
         }
+    }
+}
+
+impl<S: unstable_topic_builder::State> UnstableTopicBuilder<S>
+where
+    S::StableId: unstable_topic_builder::IsSet,
+    S::VersionId: unstable_topic_builder::IsSet,
+    S::Name: unstable_topic_builder::IsSet,
+    S::Description: unstable_topic_builder::IsSet,
+    S::Facet: unstable_topic_builder::IsSet,
+    S::MapId: unstable_topic_builder::IsSet,
+    S::MapKind: unstable_topic_builder::IsSet,
+    S::MapName: unstable_topic_builder::IsSet,
+    S::ClusteringRunId: unstable_topic_builder::IsSet,
+    S::TraceCount: unstable_topic_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopic {
+        self.build_internal()
     }
 }
 

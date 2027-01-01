@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_groups_list_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimGroupsListResponse {
     #[serde(rename = "schemas")]
     pub schemas: Vec<String>,
@@ -41,6 +42,21 @@ impl ScimGroupsListResponse {
             items_per_page,
             resources,
         }
+    }
+}
+
+impl<S: scim_groups_list_response_builder::State> ScimGroupsListResponseBuilder<S>
+where
+    S::Schemas: scim_groups_list_response_builder::IsSet,
+    S::TotalResults: scim_groups_list_response_builder::IsSet,
+    S::StartIndex: scim_groups_list_response_builder::IsSet,
+    S::ItemsPerPage: scim_groups_list_response_builder::IsSet,
+    S::Resources: scim_groups_list_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimGroupsListResponse {
+        self.build_internal()
     }
 }
 

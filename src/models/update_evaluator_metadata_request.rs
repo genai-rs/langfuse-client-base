@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 
 /// UpdateEvaluatorMetadataRequest : Metadata-only update. At least one field must be provided.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = update_evaluator_metadata_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpdateEvaluatorMetadataRequest {
     /// New human-readable evaluator name.
     #[serde(
@@ -39,6 +40,14 @@ impl UpdateEvaluatorMetadataRequest {
             name: None,
             description: None,
         }
+    }
+}
+
+impl<S: update_evaluator_metadata_request_builder::State> UpdateEvaluatorMetadataRequestBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpdateEvaluatorMetadataRequest {
+        self.build_internal()
     }
 }
 

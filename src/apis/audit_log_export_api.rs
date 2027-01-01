@@ -51,7 +51,7 @@ pub enum AuditLogExportUpsertAuditLogExportError {
 }
 
 /// Delete the audit log export of the organization (requires organization-scoped API key). Returns 404 when the organization has none.
-#[bon::builder]
+#[bon::builder(state_mod = audit_log_export_delete_audit_log_export_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn audit_log_export_delete_audit_log_export(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -138,8 +138,26 @@ pub async fn audit_log_export_delete_audit_log_export(
     }
 }
 
+#[allow(deprecated)]
+impl<S: audit_log_export_delete_audit_log_export_builder::State>
+    AuditLogExportDeleteAuditLogExportBuilder<'_, '_, S>
+where
+    S::Configuration: audit_log_export_delete_audit_log_export_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::BlobStorageIntegrationDeletionResponse,
+        Error<AuditLogExportDeleteAuditLogExportError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Get the audit log export of the organization (requires organization-scoped API key). Returns 404 when the organization has none.
-#[bon::builder]
+#[bon::builder(state_mod = audit_log_export_get_audit_log_export_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn audit_log_export_get_audit_log_export(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -223,8 +241,23 @@ pub async fn audit_log_export_get_audit_log_export(
     }
 }
 
+#[allow(deprecated)]
+impl<S: audit_log_export_get_audit_log_export_builder::State>
+    AuditLogExportGetAuditLogExportBuilder<'_, '_, S>
+where
+    S::Configuration: audit_log_export_get_audit_log_export_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::AuditLogExportResponse, Error<AuditLogExportGetAuditLogExportError>> {
+        self.call_internal().await
+    }
+}
+
 /// Create or update the audit log export of the organization (requires organization-scoped API key). The export writes the audit log events of the organization and all of its projects to the configured bucket. Requires the audit-logs and scheduled-blob-exports entitlements.
-#[bon::builder]
+#[bon::builder(state_mod = audit_log_export_upsert_audit_log_export_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn audit_log_export_upsert_audit_log_export(
     configuration: &configuration::Configuration,
     upsert_audit_log_export_request: &models::UpsertAuditLogExportRequest,
@@ -310,5 +343,22 @@ pub async fn audit_log_export_upsert_audit_log_export(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: audit_log_export_upsert_audit_log_export_builder::State>
+    AuditLogExportUpsertAuditLogExportBuilder<'_, '_, '_, S>
+where
+    S::Configuration: audit_log_export_upsert_audit_log_export_builder::IsSet,
+    S::UpsertAuditLogExportRequest: audit_log_export_upsert_audit_log_export_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::AuditLogExportResponse, Error<AuditLogExportUpsertAuditLogExportError>>
+    {
+        self.call_internal().await
     }
 }

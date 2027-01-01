@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = trace_body_builder, finish_fn(vis = "", name = build_internal))]
 pub struct TraceBody {
     #[serde(
         rename = "id",
@@ -124,6 +125,14 @@ impl TraceBody {
             environment: None,
             public: None,
         }
+    }
+}
+
+impl<S: trace_body_builder::State> TraceBodyBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> TraceBody {
+        self.build_internal()
     }
 }
 

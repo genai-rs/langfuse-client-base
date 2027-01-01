@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_facet_output_config_input_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicFacetOutputConfigInput {
     #[serde(rename = "clustering", skip_serializing_if = "Option::is_none")]
     pub clustering: Option<models::UnstableTopicFacetClusteringInput>,
@@ -26,6 +27,16 @@ impl UnstableTopicFacetOutputConfigInput {
             clustering: None,
             display: None,
         }
+    }
+}
+
+impl<S: unstable_topic_facet_output_config_input_builder::State>
+    UnstableTopicFacetOutputConfigInputBuilder<S>
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicFacetOutputConfigInput {
+        self.build_internal()
     }
 }
 

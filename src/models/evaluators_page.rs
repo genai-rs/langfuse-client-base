@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = evaluators_page_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EvaluatorsPage {
     /// Evaluators for this page.
     #[serde(rename = "data")]
@@ -24,6 +25,18 @@ pub struct EvaluatorsPage {
 impl EvaluatorsPage {
     pub fn new(data: Vec<models::Evaluator>, meta: models::CursorMeta) -> EvaluatorsPage {
         EvaluatorsPage { data, meta }
+    }
+}
+
+impl<S: evaluators_page_builder::State> EvaluatorsPageBuilder<S>
+where
+    S::Data: evaluators_page_builder::IsSet,
+    S::Meta: evaluators_page_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> EvaluatorsPage {
+        self.build_internal()
     }
 }
 

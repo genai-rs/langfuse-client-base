@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_model_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateModelRequest {
     /// Name of the model definition. If multiple with the same name exist, they are applied in the following order: (1) custom over built-in, (2) newest according to startTime where model.startTime<observation.startTime
     #[serde(rename = "modelName")]
@@ -92,6 +93,19 @@ impl CreateModelRequest {
             tokenizer_id: None,
             tokenizer_config: None,
         }
+    }
+}
+
+impl<S: create_model_request_builder::State> CreateModelRequestBuilder<S>
+where
+    S::ModelName: create_model_request_builder::IsSet,
+    S::MatchPattern: create_model_request_builder::IsSet,
+    S::Unit: create_model_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateModelRequest {
+        self.build_internal()
     }
 }
 

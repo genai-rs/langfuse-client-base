@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// GetMediaUploadUrlRequest : Request a presigned media upload URL. Provide exactly one context: a trace (traceId, optionally observationId) or a dataset item (datasetId + datasetItemId). field is required and must match the chosen context.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = get_media_upload_url_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GetMediaUploadUrlRequest {
     /// The trace the media is associated with. Null for dataset item media uploads.
     #[serde(
@@ -78,6 +79,20 @@ impl GetMediaUploadUrlRequest {
             sha256_hash,
             field,
         }
+    }
+}
+
+impl<S: get_media_upload_url_request_builder::State> GetMediaUploadUrlRequestBuilder<S>
+where
+    S::ContentType: get_media_upload_url_request_builder::IsSet,
+    S::ContentLength: get_media_upload_url_request_builder::IsSet,
+    S::Sha256Hash: get_media_upload_url_request_builder::IsSet,
+    S::Field: get_media_upload_url_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> GetMediaUploadUrlRequest {
+        self.build_internal()
     }
 }
 

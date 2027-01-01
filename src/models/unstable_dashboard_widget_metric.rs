@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_dashboard_widget_metric_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableDashboardWidgetMetric {
     #[serde(rename = "measure")]
     pub measure: String,
@@ -26,6 +27,18 @@ impl UnstableDashboardWidgetMetric {
         agg: models::UnstableDashboardWidgetMetricAggregation,
     ) -> UnstableDashboardWidgetMetric {
         UnstableDashboardWidgetMetric { measure, agg }
+    }
+}
+
+impl<S: unstable_dashboard_widget_metric_builder::State> UnstableDashboardWidgetMetricBuilder<S>
+where
+    S::Measure: unstable_dashboard_widget_metric_builder::IsSet,
+    S::Agg: unstable_dashboard_widget_metric_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableDashboardWidgetMetric {
+        self.build_internal()
     }
 }
 

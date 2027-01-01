@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// PricingTier : Pricing tier definition with conditional pricing based on usage thresholds or observation attributes.  Pricing tiers enable accurate cost tracking for LLM providers that charge different rates based on usage patterns or request attributes. For example, some providers charge higher rates when context size exceeds certain thresholds or when an accelerated service tier is selected.  How tier matching works: 1. Tiers are evaluated in ascending priority order (priority 1 before priority 2, etc.) 2. The first tier where ALL conditions match is selected 3. If no conditional tiers match, the default tier is used as a fallback 4. The default tier has priority 0 and no conditions  Why priorities matter: - Lower priority numbers are evaluated first, allowing you to define specific cases before general ones - Example: Priority 1 for \"high usage\" (>200K tokens), Priority 2 for \"medium usage\" (>100K tokens), Priority 0 for default - Without proper ordering, a less specific condition might match before a more specific one  Every model must have exactly one default tier to ensure cost calculation always succeeds.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = pricing_tier_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PricingTier {
     /// Unique identifier for the pricing tier
     #[serde(rename = "id")]
@@ -53,6 +54,22 @@ impl PricingTier {
             conditions,
             prices,
         }
+    }
+}
+
+impl<S: pricing_tier_builder::State> PricingTierBuilder<S>
+where
+    S::Id: pricing_tier_builder::IsSet,
+    S::Name: pricing_tier_builder::IsSet,
+    S::IsDefault: pricing_tier_builder::IsSet,
+    S::Priority: pricing_tier_builder::IsSet,
+    S::Conditions: pricing_tier_builder::IsSet,
+    S::Prices: pricing_tier_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PricingTier {
+        self.build_internal()
     }
 }
 

@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = opentelemetry_export_traces_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OpentelemetryExportTracesRequest {
     /// Array of resource spans containing trace data as defined in the OTLP specification
     #[serde(rename = "resourceSpans")]
@@ -22,6 +23,18 @@ pub struct OpentelemetryExportTracesRequest {
 impl OpentelemetryExportTracesRequest {
     pub fn new(resource_spans: Vec<models::OtelResourceSpan>) -> OpentelemetryExportTracesRequest {
         OpentelemetryExportTracesRequest { resource_spans }
+    }
+}
+
+impl<S: opentelemetry_export_traces_request_builder::State>
+    OpentelemetryExportTracesRequestBuilder<S>
+where
+    S::ResourceSpans: opentelemetry_export_traces_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OpentelemetryExportTracesRequest {
+        self.build_internal()
     }
 }
 

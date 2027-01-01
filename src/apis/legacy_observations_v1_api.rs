@@ -40,7 +40,7 @@ pub enum LegacyObservationsV1GetManyError {
 
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. Use `GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>` instead. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get a observation
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = legacy_observations_v1_get_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn legacy_observations_v1_get(
     configuration: &configuration::Configuration,
     observation_id: &str,
@@ -129,9 +129,24 @@ pub async fn legacy_observations_v1_get(
     }
 }
 
+#[allow(deprecated)]
+impl<S: legacy_observations_v1_get_builder::State> LegacyObservationsV1GetBuilder<'_, '_, '_, S>
+where
+    S::Configuration: legacy_observations_v1_get_builder::IsSet,
+    S::ObservationId: legacy_observations_v1_get_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::ObservationsViewSingle, Error<LegacyObservationsV1GetError>> {
+        self.call_internal().await
+    }
+}
+
 /// **Deprecated:** On Langfuse Cloud, Langfuse v3 is deprecated and this endpoint will be removed on November 16, 2026. Use `GET /api/public/v2/observations?fromStartTime=<from>&toStartTime=<to>` instead. Self-hosted deployments are unaffected by this date; the endpoint becomes unavailable when they upgrade to Langfuse v4. See the [Langfuse v3 to v4 upgrade guide](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4).  Get a list of observations.  Consider using the [v2 observations endpoint](/api-reference#tag/observationsv2/GET/api/public/v2/observations) for cursor-based pagination and field selection.
 #[deprecated]
-#[bon::builder]
+#[bon::builder(state_mod = legacy_observations_v1_get_many_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn legacy_observations_v1_get_many(
     configuration: &configuration::Configuration,
     page: Option<i64>,
@@ -279,5 +294,20 @@ pub async fn legacy_observations_v1_get_many(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: legacy_observations_v1_get_many_builder::State>
+    LegacyObservationsV1GetManyBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+where
+    S::Configuration: legacy_observations_v1_get_many_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::LegacyObservationsViews, Error<LegacyObservationsV1GetManyError>> {
+        self.call_internal().await
     }
 }

@@ -195,7 +195,7 @@ pub enum ScimReplaceUserError {
 }
 
 /// Create a group in the organization (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_create_group_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_create_group(
     configuration: &configuration::Configuration,
     scim_group_request: &models::ScimGroupRequest,
@@ -281,8 +281,21 @@ pub async fn scim_create_group(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_create_group_builder::State> ScimCreateGroupBuilder<'_, '_, '_, S>
+where
+    S::Configuration: scim_create_group_builder::IsSet,
+    S::ScimGroupRequest: scim_create_group_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimGroup, Error<ScimCreateGroupError>> {
+        self.call_internal().await
+    }
+}
+
 /// Create a new user in the organization (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_create_user_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_create_user(
     configuration: &configuration::Configuration,
     scim_create_user_request: &models::ScimCreateUserRequest,
@@ -368,8 +381,21 @@ pub async fn scim_create_user(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_create_user_builder::State> ScimCreateUserBuilder<'_, '_, '_, S>
+where
+    S::Configuration: scim_create_user_builder::IsSet,
+    S::ScimCreateUserRequest: scim_create_user_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimUser, Error<ScimCreateUserError>> {
+        self.call_internal().await
+    }
+}
+
 /// Delete a group from the organization (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_delete_group_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_delete_group(
     configuration: &configuration::Configuration,
     group_id: &str,
@@ -458,8 +484,21 @@ pub async fn scim_delete_group(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_delete_group_builder::State> ScimDeleteGroupBuilder<'_, '_, '_, S>
+where
+    S::Configuration: scim_delete_group_builder::IsSet,
+    S::GroupId: scim_delete_group_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<serde_json::Value, Error<ScimDeleteGroupError>> {
+        self.call_internal().await
+    }
+}
+
 /// Remove a user from the organization (requires organization-scoped API key). Note that this only removes the user from the organization but does not delete the user entity itself.
-#[bon::builder]
+#[bon::builder(state_mod = scim_delete_user_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_delete_user(
     configuration: &configuration::Configuration,
     user_id: &str,
@@ -548,8 +587,21 @@ pub async fn scim_delete_user(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_delete_user_builder::State> ScimDeleteUserBuilder<'_, '_, '_, S>
+where
+    S::Configuration: scim_delete_user_builder::IsSet,
+    S::UserId: scim_delete_user_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<serde_json::Value, Error<ScimDeleteUserError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a specific group by ID (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_get_group_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_get_group(
     configuration: &configuration::Configuration,
     group_id: &str,
@@ -643,8 +695,21 @@ pub async fn scim_get_group(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_get_group_builder::State> ScimGetGroupBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: scim_get_group_builder::IsSet,
+    S::GroupId: scim_get_group_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimGroup, Error<ScimGetGroupError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get SCIM Resource Types (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_get_resource_types_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_get_resource_types(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -725,8 +790,22 @@ pub async fn scim_get_resource_types(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_get_resource_types_builder::State> ScimGetResourceTypesBuilder<'_, '_, S>
+where
+    S::Configuration: scim_get_resource_types_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::ResourceTypesResponse, Error<ScimGetResourceTypesError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get SCIM Schemas (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_get_schemas_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_get_schemas(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -807,8 +886,20 @@ pub async fn scim_get_schemas(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_get_schemas_builder::State> ScimGetSchemasBuilder<'_, '_, S>
+where
+    S::Configuration: scim_get_schemas_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::SchemasResponse, Error<ScimGetSchemasError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get SCIM Service Provider Configuration (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_get_service_provider_config_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_get_service_provider_config(
     configuration: &configuration::Configuration,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -892,8 +983,23 @@ pub async fn scim_get_service_provider_config(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_get_service_provider_config_builder::State>
+    ScimGetServiceProviderConfigBuilder<'_, '_, S>
+where
+    S::Configuration: scim_get_service_provider_config_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::ServiceProviderConfig, Error<ScimGetServiceProviderConfigError>> {
+        self.call_internal().await
+    }
+}
+
 /// Get a specific user by ID (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_get_user_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_get_user(
     configuration: &configuration::Configuration,
     user_id: &str,
@@ -982,8 +1088,21 @@ pub async fn scim_get_user(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_get_user_builder::State> ScimGetUserBuilder<'_, '_, '_, S>
+where
+    S::Configuration: scim_get_user_builder::IsSet,
+    S::UserId: scim_get_user_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimUser, Error<ScimGetUserError>> {
+        self.call_internal().await
+    }
+}
+
 /// List groups in the organization (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_list_groups_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_list_groups(
     configuration: &configuration::Configuration,
     filter: Option<&str>,
@@ -1086,8 +1205,20 @@ pub async fn scim_list_groups(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_list_groups_builder::State> ScimListGroupsBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: scim_list_groups_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimGroupsListResponse, Error<ScimListGroupsError>> {
+        self.call_internal().await
+    }
+}
+
 /// List users in the organization (requires organization-scoped API key)
-#[bon::builder]
+#[bon::builder(state_mod = scim_list_users_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_list_users(
     configuration: &configuration::Configuration,
     filter: Option<&str>,
@@ -1185,8 +1316,20 @@ pub async fn scim_list_users(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_list_users_builder::State> ScimListUsersBuilder<'_, '_, '_, S>
+where
+    S::Configuration: scim_list_users_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimUsersListResponse, Error<ScimListUsersError>> {
+        self.call_internal().await
+    }
+}
+
 /// Update a group with a SCIM PatchOp (requires organization-scoped API key). Supports `add`, `remove` and `replace` on `members`, `displayName` and `externalId`, `remove` on `members[value eq \"<userId>\"]`, and operations without a path whose value is a partial group.
-#[bon::builder]
+#[bon::builder(state_mod = scim_patch_group_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_patch_group(
     configuration: &configuration::Configuration,
     group_id: &str,
@@ -1283,8 +1426,22 @@ pub async fn scim_patch_group(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_patch_group_builder::State> ScimPatchGroupBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: scim_patch_group_builder::IsSet,
+    S::GroupId: scim_patch_group_builder::IsSet,
+    S::ScimPatchRequest: scim_patch_group_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimGroup, Error<ScimPatchGroupError>> {
+        self.call_internal().await
+    }
+}
+
 /// Update a user's organization membership with a SCIM PatchOp (requires organization-scoped API key). Acts on `active` and `roles` in `add` or `replace` operations, set with a `path` or a pathless object value; other attributes and `remove` operations are ignored. `active: true` adds the user to the organization with the `NONE` role if they are not a member yet, `roles` sets the organization role, and `active: false` removes the user and returns 204 No Content.
-#[bon::builder]
+#[bon::builder(state_mod = scim_patch_user_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_patch_user(
     configuration: &configuration::Configuration,
     user_id: &str,
@@ -1376,8 +1533,22 @@ pub async fn scim_patch_user(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_patch_user_builder::State> ScimPatchUserBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: scim_patch_user_builder::IsSet,
+    S::UserId: scim_patch_user_builder::IsSet,
+    S::ScimPatchRequest: scim_patch_user_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimUser, Error<ScimPatchUserError>> {
+        self.call_internal().await
+    }
+}
+
 /// Replace a group's display name, external ID and members (requires organization-scoped API key). Members not listed are removed from the group.
-#[bon::builder]
+#[bon::builder(state_mod = scim_replace_group_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_replace_group(
     configuration: &configuration::Configuration,
     group_id: &str,
@@ -1474,8 +1645,22 @@ pub async fn scim_replace_group(
     }
 }
 
+#[allow(deprecated)]
+impl<S: scim_replace_group_builder::State> ScimReplaceGroupBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: scim_replace_group_builder::IsSet,
+    S::GroupId: scim_replace_group_builder::IsSet,
+    S::ScimGroupRequest: scim_replace_group_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimGroup, Error<ScimReplaceGroupError>> {
+        self.call_internal().await
+    }
+}
+
 /// Replace a user's organization membership (requires organization-scoped API key). `active: true` adds the user to the organization, `active: false` removes them. When `roles` is set, the first valid role is applied to the membership; when it is omitted, an existing membership keeps its role and a new one gets the `NONE` role. A request that sends `roles` without `active` updates the role of an existing member. Other user attributes are ignored.
-#[bon::builder]
+#[bon::builder(state_mod = scim_replace_user_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn scim_replace_user(
     configuration: &configuration::Configuration,
     user_id: &str,
@@ -1564,5 +1749,19 @@ pub async fn scim_replace_user(
             entity,
             headers,
         })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: scim_replace_user_builder::State> ScimReplaceUserBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: scim_replace_user_builder::IsSet,
+    S::UserId: scim_replace_user_builder::IsSet,
+    S::ScimReplaceUserRequest: scim_replace_user_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::ScimUser, Error<ScimReplaceUserError>> {
+        self.call_internal().await
     }
 }

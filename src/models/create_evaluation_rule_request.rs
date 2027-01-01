@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = create_evaluation_rule_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateEvaluationRuleRequest {
     /// Human-readable rule name. Names are not identifiers and do not need to be unique.
     #[serde(rename = "name")]
@@ -57,6 +58,19 @@ impl CreateEvaluationRuleRequest {
             filter: None,
             evaluator_assignments,
         }
+    }
+}
+
+impl<S: create_evaluation_rule_request_builder::State> CreateEvaluationRuleRequestBuilder<S>
+where
+    S::Name: create_evaluation_rule_request_builder::IsSet,
+    S::Enabled: create_evaluation_rule_request_builder::IsSet,
+    S::EvaluatorAssignments: create_evaluation_rule_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> CreateEvaluationRuleRequest {
+        self.build_internal()
     }
 }
 

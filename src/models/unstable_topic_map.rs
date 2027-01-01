@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = unstable_topic_map_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UnstableTopicMap {
     /// Prefixed map identifier (`live_<id>` for a live map or `snapshot_<id>` for a snapshot).
     #[serde(rename = "id")]
@@ -100,6 +101,23 @@ impl UnstableTopicMap {
             updated_at,
             facets,
         }
+    }
+}
+
+impl<S: unstable_topic_map_builder::State> UnstableTopicMapBuilder<S>
+where
+    S::Id: unstable_topic_map_builder::IsSet,
+    S::Kind: unstable_topic_map_builder::IsSet,
+    S::Name: unstable_topic_map_builder::IsSet,
+    S::Filter: unstable_topic_map_builder::IsSet,
+    S::FacetIds: unstable_topic_map_builder::IsSet,
+    S::UpdatedAt: unstable_topic_map_builder::IsSet,
+    S::Facets: unstable_topic_map_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UnstableTopicMap {
+        self.build_internal()
     }
 }
 

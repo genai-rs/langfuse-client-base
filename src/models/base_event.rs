@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = base_event_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BaseEvent {
     /// UUID v4 that identifies the event
     #[serde(rename = "id")]
@@ -36,6 +37,18 @@ impl BaseEvent {
             timestamp,
             metadata: None,
         }
+    }
+}
+
+impl<S: base_event_builder::State> BaseEventBuilder<S>
+where
+    S::Id: base_event_builder::IsSet,
+    S::Timestamp: base_event_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> BaseEvent {
+        self.build_internal()
     }
 }
 

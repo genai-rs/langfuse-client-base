@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = trace_event_builder, finish_fn(vis = "", name = build_internal))]
 pub struct TraceEvent {
     /// UUID v4 that identifies the event
     #[serde(rename = "id")]
@@ -40,6 +41,19 @@ impl TraceEvent {
             metadata: None,
             body,
         }
+    }
+}
+
+impl<S: trace_event_builder::State> TraceEventBuilder<S>
+where
+    S::Id: trace_event_builder::IsSet,
+    S::Timestamp: trace_event_builder::IsSet,
+    S::Body: trace_event_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> TraceEvent {
+        self.build_internal()
     }
 }
 

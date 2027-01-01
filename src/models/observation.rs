@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = observation_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Observation {
     /// The unique identifier of the observation
     #[serde(rename = "id")]
@@ -128,6 +129,24 @@ impl Observation {
             cost_details,
             environment,
         }
+    }
+}
+
+impl<S: observation_builder::State> ObservationBuilder<S>
+where
+    S::Id: observation_builder::IsSet,
+    S::Type: observation_builder::IsSet,
+    S::StartTime: observation_builder::IsSet,
+    S::Usage: observation_builder::IsSet,
+    S::Level: observation_builder::IsSet,
+    S::UsageDetails: observation_builder::IsSet,
+    S::CostDetails: observation_builder::IsSet,
+    S::Environment: observation_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Observation {
+        self.build_internal()
     }
 }
 

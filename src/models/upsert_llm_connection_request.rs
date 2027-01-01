@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// UpsertLlmConnectionRequest : Request to create or update an LLM connection (upsert)
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = upsert_llm_connection_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpsertLlmConnectionRequest {
     /// Provider name (e.g., 'openai', 'my-gateway'). Must be unique in project, used for upserting.
     #[serde(rename = "provider")]
@@ -82,6 +83,19 @@ impl UpsertLlmConnectionRequest {
             extra_headers: None,
             config: None,
         }
+    }
+}
+
+impl<S: upsert_llm_connection_request_builder::State> UpsertLlmConnectionRequestBuilder<S>
+where
+    S::Provider: upsert_llm_connection_request_builder::IsSet,
+    S::Adapter: upsert_llm_connection_request_builder::IsSet,
+    S::SecretKey: upsert_llm_connection_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> UpsertLlmConnectionRequest {
+        self.build_internal()
     }
 }
 

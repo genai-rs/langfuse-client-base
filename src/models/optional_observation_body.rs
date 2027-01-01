@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = optional_observation_body_builder, finish_fn(vis = "", name = build_internal))]
 pub struct OptionalObservationBody {
     #[serde(
         rename = "traceId",
@@ -103,6 +104,14 @@ impl OptionalObservationBody {
             version: None,
             environment: None,
         }
+    }
+}
+
+impl<S: optional_observation_body_builder::State> OptionalObservationBodyBuilder<S> {
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> OptionalObservationBody {
+        self.build_internal()
     }
 }
 

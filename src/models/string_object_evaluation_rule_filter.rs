@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = string_object_evaluation_rule_filter_builder, finish_fn(vis = "", name = build_internal))]
 pub struct StringObjectEvaluationRuleFilter {
     /// Object-valued column to filter on. Currently only `metadata` is supported.
     #[serde(rename = "column")]
@@ -40,6 +41,21 @@ impl StringObjectEvaluationRuleFilter {
             operator,
             value,
         }
+    }
+}
+
+impl<S: string_object_evaluation_rule_filter_builder::State>
+    StringObjectEvaluationRuleFilterBuilder<S>
+where
+    S::Column: string_object_evaluation_rule_filter_builder::IsSet,
+    S::Key: string_object_evaluation_rule_filter_builder::IsSet,
+    S::Operator: string_object_evaluation_rule_filter_builder::IsSet,
+    S::Value: string_object_evaluation_rule_filter_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> StringObjectEvaluationRuleFilter {
+        self.build_internal()
     }
 }
 

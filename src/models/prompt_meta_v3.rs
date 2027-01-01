@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// PromptMetaV3 : A prompt with its latest and production version. Filters select prompts with at least one matching version; the returned fields always describe the latest and the production version. Fetch a version with `GET /api/public/v2/prompts/{promptName}` for its content and config.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = prompt_meta_v3_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PromptMetaV3 {
     #[serde(rename = "name")]
     pub name: String,
@@ -54,6 +55,21 @@ impl PromptMetaV3 {
             production_version,
             production_version_created_at,
         }
+    }
+}
+
+impl<S: prompt_meta_v3_builder::State> PromptMetaV3Builder<S>
+where
+    S::Name: prompt_meta_v3_builder::IsSet,
+    S::Type: prompt_meta_v3_builder::IsSet,
+    S::Tags: prompt_meta_v3_builder::IsSet,
+    S::LatestVersion: prompt_meta_v3_builder::IsSet,
+    S::LatestVersionCreatedAt: prompt_meta_v3_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> PromptMetaV3 {
+        self.build_internal()
     }
 }
 

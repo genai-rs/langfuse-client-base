@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = scim_create_user_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ScimCreateUserRequest {
     /// User's email address (required)
     #[serde(rename = "userName")]
@@ -55,6 +56,18 @@ impl ScimCreateUserRequest {
             active: None,
             password: None,
         }
+    }
+}
+
+impl<S: scim_create_user_request_builder::State> ScimCreateUserRequestBuilder<S>
+where
+    S::UserName: scim_create_user_request_builder::IsSet,
+    S::Name: scim_create_user_request_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ScimCreateUserRequest {
+        self.build_internal()
     }
 }
 

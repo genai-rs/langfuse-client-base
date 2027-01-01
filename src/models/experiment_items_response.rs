@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = experiment_items_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ExperimentItemsResponse {
     #[serde(rename = "data")]
     pub data: Vec<models::ExperimentItem>,
@@ -26,6 +27,18 @@ impl ExperimentItemsResponse {
         meta: models::ExperimentsResponseMeta,
     ) -> ExperimentItemsResponse {
         ExperimentItemsResponse { data, meta }
+    }
+}
+
+impl<S: experiment_items_response_builder::State> ExperimentItemsResponseBuilder<S>
+where
+    S::Data: experiment_items_response_builder::IsSet,
+    S::Meta: experiment_items_response_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ExperimentItemsResponse {
+        self.build_internal()
     }
 }
 

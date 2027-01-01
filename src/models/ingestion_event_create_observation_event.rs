@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = ingestion_event_create_observation_event_builder, finish_fn(vis = "", name = build_internal))]
 pub struct IngestionEventCreateObservationEvent {
     /// UUID v4 that identifies the event
     #[serde(rename = "id")]
@@ -48,6 +49,21 @@ impl IngestionEventCreateObservationEvent {
             body,
             r#type,
         }
+    }
+}
+
+impl<S: ingestion_event_create_observation_event_builder::State>
+    IngestionEventCreateObservationEventBuilder<S>
+where
+    S::Id: ingestion_event_create_observation_event_builder::IsSet,
+    S::Timestamp: ingestion_event_create_observation_event_builder::IsSet,
+    S::Body: ingestion_event_create_observation_event_builder::IsSet,
+    S::Type: ingestion_event_create_observation_event_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> IngestionEventCreateObservationEvent {
+        self.build_internal()
     }
 }
 

@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 
 /// ObservationV2 : An observation from the v2 API with field-group-based selection. Core fields are always present. Other fields are included only when their field group is requested.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = observation_v2_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ObservationV2 {
     /// The unique identifier of the observation
     #[serde(rename = "id")]
@@ -351,6 +352,20 @@ impl ObservationV2 {
             tags: None,
             release: None,
         }
+    }
+}
+
+impl<S: observation_v2_builder::State> ObservationV2Builder<S>
+where
+    S::Id: observation_v2_builder::IsSet,
+    S::StartTime: observation_v2_builder::IsSet,
+    S::ProjectId: observation_v2_builder::IsSet,
+    S::Type: observation_v2_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> ObservationV2 {
+        self.build_internal()
     }
 }
 

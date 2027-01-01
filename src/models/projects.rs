@@ -13,6 +13,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[builder(state_mod = projects_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Projects {
     #[serde(rename = "data")]
     pub data: Vec<models::Project>,
@@ -21,6 +22,17 @@ pub struct Projects {
 impl Projects {
     pub fn new(data: Vec<models::Project>) -> Projects {
         Projects { data }
+    }
+}
+
+impl<S: projects_builder::State> ProjectsBuilder<S>
+where
+    S::Data: projects_builder::IsSet,
+{
+    /// Finish building and return the requested object
+    #[inline(always)]
+    pub fn build(self) -> Projects {
+        self.build_internal()
     }
 }
 
