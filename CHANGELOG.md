@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.29.1+langfuse.4.107.0.20261230](https://github.com/genai-rs/langfuse-client-base/compare/v0.29.0+langfuse.4.107.0.20261230...v0.29.1+langfuse.4.107.0.20261230) - 2027-01-01
+
+### Other
+
+- Renovate finds new timvw-rust versions and leaves openapi-generator alone
+
 ## [0.29.0+langfuse.4.107.0.20261230](https://github.com/genai-rs/langfuse-client-base/compare/v0.28.0+langfuse.4.101.0.20261219...v0.29.0+langfuse.4.107.0.20261230) - 2026-12-31
 
 ### Added
